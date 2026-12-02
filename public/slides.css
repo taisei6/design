@@ -1,0 +1,50 @@
+/*
+  スライドの値（TK Design Book の「スライド」の層）
+  https://taisei6.github.io/design/slides.css
+
+  読み込む順番：tokens.css（共通の値）→ slides.css（スライドの値）→ その発表だけの CSS。
+  色と書体は tokens.css の役割をそのまま使う。このファイルには、スライドにしかない寸法だけを置く。
+
+  格子（2026-12-02 決定）
+  - 画面は 1920×1080。
+  - 単位は 8px。Web の尺度（4px）のちょうど2倍。位置と大きさは、すべて 8 の倍数にする。
+  - 12列。左右の余白 112、列 112、列の間 32。n 列の幅 = 144n − 32。
+    112 + 112×12 + 32×11 + 112 = 1920
+  - 版面の上下は y104〜976（上下の余白 104）。
+  - すべての要素の左端と右端を、列の境目にそろえる。
+  - 縦の格子（行）、文字の段、余白の段は、これから決める。
+*/
+
+.slide {
+  /* 画面 */
+  --slide-width: 1920px;
+  --slide-height: 1080px;
+
+  /* 単位 */
+  --slide-unit: 8px;
+
+  /* 格子 */
+  --slide-margin-x: 112px;
+  --slide-margin-top: 104px;
+  --slide-margin-bottom: 104px;
+  --slide-columns: 12;
+  --slide-column: 112px;
+  --slide-gutter: 32px;
+  --slide-content-width: 1696px;   /* 1920 − 112×2 */
+  --slide-content-height: 872px;   /* 976 − 104 */
+
+  width: var(--slide-width);
+  height: var(--slide-height);
+  box-sizing: border-box;
+  padding: var(--slide-margin-top) var(--slide-margin-x) var(--slide-margin-bottom);
+  background: var(--elevation-surface);
+  color: var(--color-text);
+  font-family: var(--family-sans);
+}
+
+/* 12列の格子。子の要素は grid-column: 1 / 7 のように列の番号で置く */
+.slide-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--slide-columns), var(--slide-column));
+  column-gap: var(--slide-gutter);
+}
