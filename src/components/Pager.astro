@@ -1,0 +1,28 @@
+---
+// 前後のページ
+interface Link { title: string; href: string }
+interface Props { prev?: Link; next?: Link }
+const { prev, next } = Astro.props;
+---
+{(prev || next) && (
+  <nav class="pager" aria-label="前後のページ">
+    {prev ? <a href={prev.href}><small>前のページ</small><b>{prev.title}</b></a> : <span />}
+    {next ? <a href={next.href} class="next"><small>次のページ</small><b>{next.title}</b></a> : <span />}
+  </nav>
+)}
+
+<style>
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-16); }
+  a {
+    display: block;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-8);
+    padding: var(--space-4) var(--space-5);
+    text-decoration: none;
+  }
+  a:hover { background: var(--color-bg-band); }
+  small { display: block; font: var(--font-caption); color: var(--color-text-muted); }
+  b { font-weight: 600; }
+  .next { text-align: right; }
+  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
+</style>

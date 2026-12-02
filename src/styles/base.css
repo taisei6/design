@@ -1,0 +1,51 @@
+/* 全体の土台。値は public/tokens.css の「役割」の段だけを使う。 */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; scroll-padding-top: calc(var(--layout-header) + var(--space-6)); }
+body { background: var(--color-bg-outside); color: var(--color-text); font: var(--font-body); }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+
+/* ===== 本文（Markdown から作られる部分） ===== */
+.prose > * + * { margin-top: var(--gap-paragraph); }
+.prose h2 {
+  font: var(--font-h2);
+  margin-top: var(--gap-section);
+  padding-top: var(--gap-section);
+  border-top: 1px solid var(--color-border-layout);
+}
+.prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose h3 { font: var(--font-h3); margin-top: var(--gap-block); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--gap-heading-to-text); }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: var(--space-1); }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--color-text-muted); }
+.prose a:hover { text-decoration-color: var(--color-text); }
+.prose code { font: 0.8125em var(--family-mono); background: var(--color-bg-chip); border-radius: var(--radius-4); padding: 2px 5px; }
+.prose pre { font: var(--size-13) / 1.6 var(--family-mono); background: var(--color-bg-band); border: 1px solid var(--color-border-card); border-radius: var(--radius-8); padding: var(--space-4); overflow-x: auto; }
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+.prose strong { font-weight: 700; }
+
+/* 表：横線だけ（Atlassian） */
+.prose table { width: 100%; border-collapse: collapse; font: var(--font-ui); margin-top: var(--gap-text-to-figure); }
+.prose th { text-align: left; font-weight: 600; color: var(--color-text-secondary); padding: 10px var(--space-2); border-bottom: 1px solid var(--color-border-layout); }
+.prose td { padding: 14px var(--space-2); border-bottom: 1px solid var(--color-border-layout); vertical-align: top; }
+
+/* 見本・図はまわりより少し離す */
+.prose .figure-gap { margin-top: var(--gap-text-to-figure); }
+
+/* 根拠の印（——Research などを rehype-evidence.mjs が変える） */
+.prose .ev {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  font: 500 var(--size-12) / 20px var(--family-sans);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.prose .ev-draft { background: none; border: 1px dashed var(--color-text-muted); line-height: 18px; }

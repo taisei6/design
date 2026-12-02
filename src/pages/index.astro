@@ -1,0 +1,56 @@
+---
+// 表紙：題名の帯 ＋ 6つの章を線の格子で並べる（Vercel の表紙の形）
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import { CHAPTERS, SITE_TITLE, SITE_DESCRIPTION, url } from '../site';
+import { orderedRules, chapterOf } from '../nav';
+
+const rules = await orderedRules();
+const chapters = CHAPTERS.map((ch) => ({ ...ch, pages: rules.filter((r) => chapterOf(r) === ch.id) }));
+---
+<Base>
+  <main>
+    <Band title={SITE_TITLE} lead={SITE_DESCRIPTION} />
+    <div class="grid">
+      {chapters.map((ch, i) => (
+        <section class="cell">
+          <p class="num">{String(i + 1).padStart(2, '0')}</p>
+          <h2>{ch.pages[0] ? <a href={url(`${ch.pages[0].id}/`)}>{ch.title}</a> : ch.title}</h2>
+          <p class="lead">{ch.lead}</p>
+          {ch.pages.length > 0 && (
+            <ul>{ch.pages.map((p) => <li><a href={url(`${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+          )}
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cell {
+    padding: var(--layout-gutter);
+    border-bottom: 1px solid var(--color-border-layout);
+    border-right: 1px solid var(--color-border-layout);
+  }
+  .cell:nth-child(3n) { border-right: 0; }
+  .num { font: var(--font-caption); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  h2 { font: var(--font-h2); margin-top: var(--space-2); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .lead { font: var(--font-ui); color: var(--color-text-secondary); margin-top: var(--space-1); }
+  ul { list-style: none; margin-top: var(--space-4); display: grid; gap: var(--space-1); }
+  li a { font: var(--font-ui); color: var(--color-text-secondary); text-decoration: none; }
+  li a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .cell { padding: var(--layout-gutter-tablet); }
+    .cell:nth-child(3n) { border-right: 1px solid var(--color-border-layout); }
+    .cell:nth-child(2n) { border-right: 0; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .cell { padding: var(--space-8) var(--layout-gutter-mobile); border-right: 0 !important; }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Doc from '../layouts/Doc.astro';
+import { CHAPTERS, url } from '../site';
+import { orderedRules, chapterOf } from '../nav';
+
+export async function getStaticPaths() {
+  const rules = await orderedRules();
+  return rules.map((rule, i) => ({
+    params: { slug: rule.id },
+    props: { rule, prev: rules[i - 1], next: rules[i + 1] },
+  }));
+}
+
+const { rule, prev, next } = Astro.props;
+const { Content, headings } = await render(rule);
+const chapter = CHAPTERS.find((c) => c.id === chapterOf(rule));
+const crumbs = [chapter?.title ?? '', ...(rule.data.group?.split('/') ?? [])];
+const link = (r?: typeof rule) => (r ? { title: r.data.title, href: url(`${r.id}/`) } : undefined);
+---
+<Doc
+  title={rule.data.title}
+  lead={rule.data.lead}
+  crumbs={crumbs}
+  updated={rule.data.updated}
+  headings={headings}
+  prev={link(prev)}
+  next={link(next)}
+>
+  <Content />
+</Doc>

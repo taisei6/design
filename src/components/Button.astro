@@ -1,0 +1,32 @@
+---
+// ボタン。種類（主・副・控えめ）と大きさ（24・32・40・48）。
+interface Props { variant?: 'primary' | 'secondary' | 'ghost'; size?: 'sm' | 'md' | 'lg' | 'touch' }
+const { variant = 'secondary', size = 'md' } = Astro.props;
+---
+<button type="button" class:list={['btn', variant, size]}><slot /></button>
+
+<style>
+  .btn {
+    /* 部品の値（component tokens） */
+    --button-height: 32px;
+    --button-padding: var(--space-3);
+    --button-radius: var(--radius-6);
+    --button-font-size: var(--size-14);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--button-height);
+    padding: 0 var(--button-padding);
+    border-radius: var(--button-radius);
+    font: 500 var(--button-font-size) / 1 var(--family-sans);
+    white-space: nowrap;
+  }
+  .sm { --button-height: 24px; --button-padding: var(--space-2); --button-radius: var(--radius-4); --button-font-size: var(--size-12); }
+  .lg { --button-height: 40px; --button-padding: var(--space-4); --button-radius: var(--radius-8); --button-font-size: var(--size-16); }
+  .touch { --button-height: 48px; --button-padding: var(--space-5); --button-radius: var(--radius-full); --button-font-size: var(--size-16); }
+
+  .primary { background: var(--color-action-primary); color: var(--color-text-inverse); }
+  .secondary { background: var(--color-bg); border: 1px solid var(--color-border-card); box-shadow: 0 1px 0 var(--color-border-card); }
+  .ghost:hover { background: var(--color-bg-hover); }
+</style>

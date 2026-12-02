@@ -1,0 +1,56 @@
+---
+// ルールのページ：左ナビ ＋（題名の帯 ／ 本文の列 ＋ 目次）
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import SideNav from '../components/SideNav.astro';
+import Band from '../components/Band.astro';
+import Toc from '../components/Toc.astro';
+import Pager from '../components/Pager.astro';
+
+interface Link { title: string; href: string }
+interface Props {
+  title: string;
+  lead: string;
+  crumbs?: string[];
+  updated?: Date;
+  headings?: MarkdownHeading[];
+  prev?: Link;
+  next?: Link;
+}
+const { title, lead, crumbs, updated, headings = [], prev, next } = Astro.props;
+---
+<Base title={title} description={lead} hasNav>
+  <div class="body">
+    <SideNav />
+    <main>
+      <Band title={title} lead={lead} crumbs={crumbs} updated={updated} />
+      <div class="content">
+        <article class="prose"><slot /><Pager prev={prev} next={next} /></article>
+        <Toc headings={headings} />
+      </div>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .body { display: grid; grid-template-columns: var(--layout-nav) minmax(0, 1fr); }
+  main { min-width: 0; }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, var(--layout-measure)) var(--layout-toc);
+    justify-content: space-between;
+    gap: var(--layout-gutter);
+    padding: var(--layout-gutter);
+  }
+  @media (max-width: 1100px) {
+    .content { grid-template-columns: minmax(0, var(--layout-measure)); }
+    .content :global(.toc) { display: none; }
+  }
+  @media (max-width: 900px) {
+    .body { grid-template-columns: 1fr; }
+    .content { padding: var(--layout-gutter-tablet); }
+  }
+  @media (max-width: 600px) {
+    .content { padding: var(--space-8) var(--layout-gutter-mobile); }
+  }
+</style>

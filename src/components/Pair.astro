@@ -1,0 +1,9 @@
+---
+// 2つを横に並べる（よい例・悪い例など）。狭い画面では縦に積む。
+---
+<div class="pair"><slot /></div>
+
+<style>
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--gap-text-to-figure); }
+  @media (max-width: 600px) { .pair { grid-template-columns: 1fr; } }
+</style>

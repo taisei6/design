@@ -1,0 +1,87 @@
+---
+// 左ナビ（Vercel の形）。章 → まとまり → ページ。現在地は灰色の面。
+import { CHAPTERS, url } from '../site';
+import { orderedRules, chapterOf } from '../nav';
+
+const rules = await orderedRules();
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+
+type Row = { kind: 'group'; label: string; depth: number } | { kind: 'page'; title: string; href: string; depth: number; current: boolean };
+
+const chapters = CHAPTERS.map((ch) => {
+  const rows: Row[] = [];
+  let prev: string[] = [];
+  for (const r of rules.filter((r) => chapterOf(r) === ch.id)) {
+    const path = r.data.group ? r.data.group.split('/') : [];
+    // まとまりが変わったところで見出しを出す
+    path.forEach((label, i) => {
+      if (prev[i] !== label) rows.push({ kind: 'group', label, depth: i });
+    });
+    prev = path;
+    const href = url(`${r.id}/`);
+    rows.push({ kind: 'page', title: r.data.title, href, depth: path.length, current: here === href });
+  }
+  return { ...ch, rows };
+}).filter((ch) => ch.rows.length > 0);
+---
+<nav class="sidenav" id="sidenav" aria-label="ルールブックの目次">
+  {chapters.map((ch) => (
+    <section>
+      <h2>{ch.title}</h2>
+      <ul>
+        {ch.rows.map((row) =>
+          row.kind === 'group' ? (
+            <li class="group" style={`--depth:${row.depth}`}>{row.label}</li>
+          ) : (
+            <li style={`--depth:${row.depth}`}>
+              <a href={row.href} aria-current={row.current ? 'page' : undefined}>{row.title}</a>
+            </li>
+          )
+        )}
+      </ul>
+    </section>
+  ))}
+</nav>
+
+<style>
+  .sidenav {
+    position: sticky;
+    top: var(--layout-header);
+    height: calc(100vh - var(--layout-header));
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-4) var(--space-8);
+    border-right: 1px solid var(--color-border-layout);
+  }
+  section + section { margin-top: var(--space-2); }
+  h2 { font: 600 var(--size-14) / 20px var(--family-sans); padding: 10px var(--space-3) 6px; }
+  ul { list-style: none; display: grid; gap: 2px; }
+  li { --indent: calc(var(--space-3) + var(--depth) * var(--space-4)); }
+  a {
+    display: block;
+    font: var(--font-ui);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--indent);
+    border-radius: var(--radius-6);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+  a:hover { background: var(--color-bg-hover); }
+  a[aria-current='page'] { background: var(--color-bg-hover); color: var(--color-text); font-weight: 600; }
+  .group {
+    font: 600 var(--size-12) / 20px var(--family-sans);
+    color: var(--color-text-muted);
+    padding: var(--space-2) var(--space-3) 2px var(--indent);
+  }
+
+  @media (max-width: 900px) {
+    .sidenav {
+      display: none;
+      position: fixed;
+      inset: var(--layout-header) 0 0 0;
+      height: auto;
+      z-index: 15;
+      background: var(--color-bg);
+      border-right: 0;
+    }
+    :global(body.nav-open) .sidenav { display: block; }
+  }
+</style>

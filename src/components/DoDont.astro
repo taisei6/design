@@ -1,0 +1,49 @@
+---
+// よい例・悪い例（Atlassian の形）。2つ並べて使う。
+// 使い方：<DoDont kind="do" caption="…">図</DoDont>
+interface Props { kind: 'do' | 'dont'; caption: string }
+const { kind, caption } = Astro.props;
+const label = kind === 'do' ? 'よい' : 'よくない';
+---
+<figure class:list={['dd', kind]}>
+  <div class="fig"><slot /></div>
+  <figcaption>
+    <span class="title"><i aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</i>{label}</span>
+    <span class="text">{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .dd { --dd-radius: var(--radius-12); --dd-line: 4px; display: flex; flex-direction: column; }
+  .fig {
+    flex: 1;
+    min-height: 168px;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: var(--color-bg-surface);
+    border-radius: var(--dd-radius) var(--dd-radius) 0 0;
+  }
+  figcaption {
+    border-top: var(--dd-line) solid var(--color-text);
+    background: var(--color-bg-band);
+    border-radius: 0 0 var(--dd-radius) var(--dd-radius);
+    padding: 14px var(--space-4) var(--space-4);
+  }
+  /* 配色は次の段階。今は線の濃さで区別する */
+  .dont figcaption { border-top-color: var(--color-text-muted); }
+  .title { display: flex; align-items: center; gap: var(--space-2); font: 700 var(--size-16) / 1.5 var(--family-sans); }
+  i {
+    font-style: normal;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: var(--size-12);
+    background: var(--color-text);
+    color: var(--color-text-inverse);
+  }
+  .dont i { background: var(--color-text-muted); }
+  .text { display: block; font: var(--font-ui); line-height: 1.7; color: var(--color-text-secondary); margin-top: var(--space-1); }
+</style>

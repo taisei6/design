@@ -1,0 +1,87 @@
+---
+title: ボタン
+lead: 押すと、その場で何かが起きる部品。保存する、送る、開くなどの動作に使う。
+order: 3
+group: 操作
+updated: 2026-12-02
+---
+import Button from '../../../components/Button.astro';
+import Example from '../../../components/Example.astro';
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+ボタンは「この画面でできること」を示す。数が多いと、どれを押せばよいか迷う。だから、一番大事な動作だけを主ボタンにして、ほかは控えめにする。
+
+### 主ボタンは1つの区画に1つ
+
+主ボタンが2つ以上あると、どちらも目立ち合って、次に何をするかが伝わらない。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="主ボタンは1つ。もう1つは控えめな形にする。">
+    <span style="display:flex;gap:6px"><Button size="sm">やめる</Button><Button variant="primary" size="sm">保存</Button></span>
+  </DoDont>
+  <DoDont kind="dont" caption="主ボタンを並べると、どちらが大事かわからない。">
+    <span style="display:flex;gap:6px"><Button variant="primary" size="sm">やめる</Button><Button variant="primary" size="sm">保存</Button></span>
+  </DoDont>
+</Pair>
+
+### 動作にはボタン、移動にはリンク
+
+その場で何かが起きるならボタン、別のページへ行くならリンクにする。見た目が似ていても、役割を混ぜない。支援技術はボタンとリンクを別のものとして読み上げる。——Standard
+
+## 詳細
+
+### 種類
+
+役割の強さで3つに分ける。危険な動作（消すなど）は、色の役割を決めるときに加える。
+
+<Example code={`<Button variant="primary">主ボタン</Button>\n<Button>副ボタン</Button>\n<Button variant="ghost">控えめ</Button>`}>
+  <Button variant="primary">主ボタン</Button>
+  <Button>副ボタン</Button>
+  <Button variant="ghost">控えめ</Button>
+</Example>
+
+### 大きさ
+
+ふだんは 32。画面の主な動作は 40。指で押すスマホの主な動作は 48 のピル形にする。——Draft
+
+<Example code={`<Button size="sm">保存</Button>\n<Button>保存</Button>\n<Button size="lg">保存</Button>\n<Button size="touch">保存する</Button>`}>
+  <Button variant="primary" size="sm">保存</Button>
+  <Button variant="primary">保存</Button>
+  <Button variant="primary" size="lg">保存</Button>
+  <Button variant="primary" size="touch">保存する</Button>
+</Example>
+
+## 媒体ごとの違い
+
+### スマホ
+
+指で押すので、押せる範囲は 44 以上にする。——Standard
+
+### 文書・スライド
+
+ボタンは使わない。押せない場所にボタンの形を描くと、押せると誤解される。——Convention
+
+## 値
+
+| 名前 | 値 | 補足 |
+|---|---|---|
+| `--button-height` | 24 / 32 / 40 / 48px | sm / md / lg / touch |
+| `--button-radius` | 4 / 6 / 8px / 完全な丸み | 大きさに合わせる |
+| `--button-font-size` | 12 / 14 / 16 / 16px | 太さは 500 |
+| `--color-action-primary` | `--gray-900` | 主ボタンの面。配色の段階で見直す |
+
+## 根拠と出典
+
+- [Atlassian Design System — Button](https://atlassian.design/components/button/usage)：主ボタンは1つ、よい例・悪い例の見せ方
+- [Vercel Geist — Button](https://vercel.com/geist/button)：大きさ 32・36・40 と角の丸み
+- [Apple HIG — Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)：押せる範囲 44pt
+- [WCAG 2.2 — 2.5.8 Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)：押せる範囲の最低限
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版（ルールブックの型の見本として書いた） |
