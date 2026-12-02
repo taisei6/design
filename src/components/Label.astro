@@ -1,0 +1,26 @@
+---
+// 小さなラベル。tag（分類、色なし）と lozenge（状態、色あり）の2種類。
+// 使い方：<Label>色</Label>（tag） / <Label kind="success">公開中</Label>（lozenge）
+type Kind = 'tag' | 'neutral' | 'information' | 'success' | 'warning' | 'danger' | 'discovery';
+interface Props { kind?: Kind }
+const { kind = 'tag' } = Astro.props;
+---
+<span class={`label ${kind}`}><slot /></span>
+
+<style>
+  .label {
+    display: inline-block; height: 20px; padding: 0 var(--space-1);
+    font: 400 var(--size-12) / 18px var(--family-sans);
+    border: 1px solid; border-radius: var(--radius-4);
+    white-space: nowrap; vertical-align: middle;
+  }
+  /* tag：縁だけ。文字はふつうの色 */
+  .tag { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+  /* lozenge：薄い地＋飾りの縁＋濃い文字 */
+  .neutral { border-color: var(--color-border); color: var(--color-text); background: var(--color-background-neutral); }
+  .information { border-color: var(--color-border-information-subtle); color: var(--color-text-information-bolder); background: var(--color-background-information-subtler); }
+  .success { border-color: var(--color-border-success-subtle); color: var(--color-text-success-bolder); background: var(--color-background-success-subtler); }
+  .warning { border-color: var(--color-border-warning-subtle); color: var(--color-text-warning-bolder); background: var(--color-background-warning-subtler); }
+  .danger { border-color: var(--color-border-danger-subtle); color: var(--color-text-danger-bolder); background: var(--color-background-danger-subtler); }
+  .discovery { border-color: var(--color-border-discovery-subtle); color: var(--color-text-discovery-bolder); background: var(--color-background-discovery-subtler); }
+</style>

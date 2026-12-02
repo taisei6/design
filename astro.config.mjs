@@ -7,7 +7,8 @@ export default defineConfig({
   site: 'https://taisei6.github.io',
   base: '/design',
   trailingSlash: 'always',
-  integrations: [mdx()],
+  // MDX でも表（GFM）を使えるようにする。指定しないと .mdx の表が文字のまま出る
+  integrations: [mdx({ gfm: true })],
   // コードの色分けは明るい地の github-light にする（地の色は base.css で sunken に上書き）
   markdown: { rehypePlugins: [rehypeEvidence], shikiConfig: { theme: 'github-light' } },
   devToolbar: { enabled: false },

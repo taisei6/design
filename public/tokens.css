@@ -12,7 +12,9 @@
   （Apache-2.0、既定のテーマ「brand refresh」）から取った。役割の名前も Atlassian のトークン名に合わせ、
   color.text.subtle → --color-text-subtle のように「.」を「-」に変えて書く。
   役割の意味と使い方：https://atlassian.design/foundations/color
-  ダークモードの値はまだ入れていない（Atlassian の dark テーマに対応する値がある）。
+  ダークモードの値は、ファイルの最後の :root[data-color-mode="dark"] にまとめた（Atlassian の dark テーマの値）。
+  使う側が <html data-color-mode="dark"> を付けたときだけ切り替わる（OS の設定では自動で切り替えない）。
+  いつダークにするかは媒体ごとに決める。
 
   書体（2026-12-02 決定）
   - 欧文：Helvetica Neue。ない端末（Windows、Android など）は Inter。
@@ -65,22 +67,47 @@
   --blue-700: #1868DB;
   --blue-800: #1558BC;
   --blue-850: #144794;
+  --blue-900: #123263;
 
+  --purple-100: #F8EEFE;
+  --purple-200: #EED7FC;
+  --purple-300: #D8A0F7;
+  --purple-500: #BF63F3;
+  --purple-600: #AF59E1;
+  --purple-700: #964AC0;
   --purple-800: #803FA5;
   --purple-900: #48245D;
 
   --lime-100: #EFFFD6;
+  --lime-200: #D3F1A7;
+  --lime-300: #B3DF72;
+  --lime-500: #82B536;
   --lime-600: #6A9A23;
+  --lime-700: #5B7F24;
   --lime-800: #4C6B1F;
+  --lime-900: #37471F;
 
   --red-100: #FFECEB;
+  --red-200: #FFD5D2;
+  --red-300: #FD9891;
   --red-600: #E2483D;
   --red-700: #C9372C;
   --red-800: #AE2E24;
+  --red-850: #872821;
+  --red-900: #5D1F1A;
 
   --orange-100: #FFF5DB;
+  --orange-200: #FCE4A6;
+  --orange-300: #FBC828;
+  --orange-500: #F68909;
   --orange-600: #E06C00;
+  --orange-700: #BD5B00;
   --orange-800: #9E4C00;
+  --orange-900: #693200;
+
+  --yellow-200: #F5E989;
+
+  --teal-500: #42B2D7;
 
   /* 余白の尺度（4 の倍数） */
   --space-1: 4px;
@@ -131,6 +158,7 @@
   --color-text-subtlest: var(--neutral-700);    /* 補足、パンくず、目次、日付 */
   --color-text-inverse: var(--neutral-0);       /* 濃い面の上の文字 */
   --color-text-selected: var(--blue-700);       /* 選択中・現在地の文字 */
+  --color-text-brand: var(--blue-700);          /* 強調したい語（太字と組にする。多用しない） */
 
   /* リンク（文中では下線も付ける） */
   --color-link: var(--blue-700);
@@ -152,6 +180,17 @@
   --color-background-danger: var(--red-100);                       /* よくない例の説明 */
   --color-background-warning: var(--orange-100);
   --color-background-information: var(--blue-100);                 /* 注記 */
+  --color-background-discovery: var(--purple-100);                 /* 新しいこと */
+
+  /* 小さなラベル（lozenge）の地。状態を示すときだけ */
+  --color-background-success-subtler: var(--lime-200);
+  --color-background-warning-subtler: var(--orange-200);
+  --color-background-danger-subtler: var(--red-200);
+  --color-background-information-subtler: var(--blue-200);
+  --color-background-discovery-subtler: var(--purple-200);
+
+  /* 意味のない色（accent）。文中のハイライト（==語==）に使う */
+  --color-background-accent-yellow-subtler: var(--yellow-200);
 
   /* 線 */
   --color-border: var(--neutral-300a);          /* 骨格の区切り、部品の縁 */
@@ -160,17 +199,59 @@
   --color-border-selected: var(--blue-700);     /* 選択中のタブの下線など。2px と組にする */
   --color-border-success: var(--lime-600);
   --color-border-danger: var(--red-600);
+  --color-border-warning: var(--orange-600);
+  --color-border-information: var(--blue-600);
+  --color-border-discovery: var(--purple-600);
+
+  /* 小さなラベル（lozenge）の縁。飾りの線なので 3:1 は要らない */
+  --color-border-success-subtle: var(--lime-300);
+  --color-border-warning-subtle: var(--orange-300);
+  --color-border-danger-subtle: var(--red-300);
+  --color-border-information-subtle: var(--blue-300);
+  --color-border-discovery-subtle: var(--purple-300);
 
   /* アイコン（意味のある色） */
   --color-icon-success: var(--lime-600);
   --color-icon-danger: var(--red-700);
   --color-icon-warning: var(--orange-600);
   --color-icon-information: var(--blue-600);
+  --color-icon-discovery: var(--purple-600);
 
   /* 状態の文字（薄い面の上で使う） */
   --color-text-success: var(--lime-800);
   --color-text-danger: var(--red-800);
   --color-text-warning: var(--orange-800);
+  --color-text-information: var(--blue-800);
+  --color-text-discovery: var(--purple-800);
+
+  /* 小さなラベル（lozenge）の文字 */
+  --color-text-success-bolder: var(--lime-900);
+  --color-text-warning-bolder: var(--orange-900);
+  --color-text-danger-bolder: var(--red-900);
+  --color-text-information-bolder: var(--blue-900);
+  --color-text-discovery-bolder: var(--purple-900);
+
+  /* グラフ（印だけに使う。軸・目盛・凡例は文字と線の役割を使う） */
+  --color-chart-brand: var(--blue-600);          /* 1色で足りるときの色 */
+  --color-chart-neutral: var(--neutral-500);     /* 強調しないもの、基準線 */
+  --color-chart-categorical-1: var(--blue-600);  /* 分類の色は 1 から順に使う */
+  --color-chart-categorical-2: var(--lime-500);
+  --color-chart-categorical-3: var(--purple-500);
+  --color-chart-categorical-4: var(--orange-500);
+  --color-chart-categorical-5: var(--blue-800);
+  --color-chart-categorical-6: var(--purple-700);
+  --color-chart-categorical-7: var(--teal-500);
+  --color-chart-categorical-8: var(--orange-700);
+  --color-chart-success: var(--lime-500);
+  --color-chart-success-bold: var(--lime-700);
+  --color-chart-warning: var(--orange-500);
+  --color-chart-warning-bold: var(--orange-700);
+  --color-chart-danger: var(--red-600);
+  --color-chart-danger-bold: var(--red-850);
+  --color-chart-information: var(--blue-600);
+  --color-chart-information-bold: var(--blue-800);
+  --color-chart-discovery: var(--purple-500);
+  --color-chart-discovery-bold: var(--purple-800);
 
   /* 線の太さ */
   --border-width: 1px;
@@ -203,4 +284,112 @@
   --gap-text-to-figure: var(--space-6);    /* 本文 → 図・見本 */
   --gap-block: var(--space-8);             /* まとまりの間（h3 の前） */
   --gap-section: var(--space-12);          /* 区画の間（h2 の前、線あり） */
+}
+
+/*
+  ===== ダークモード =====
+  Atlassian の dark テーマ（@atlaskit/tokens 20.15.0 の atlassian-dark）の値。
+  役割の名前は明るいときと同じ。部品やページは役割だけを使っているので、ここを切り替えれば全体が変わる。
+  ダーク用の素の値は増やさず、16進数を直接書く（かっこ内は Atlassian のパレット名）。
+*/
+:root[data-color-mode="dark"] {
+  color-scheme: dark;
+
+  /* 面 */
+  --elevation-surface: #1F1F21;            /* DN100 */
+  --elevation-surface-hovered: #242528;    /* DN200 */
+  --elevation-surface-sunken: #18191A;     /* DN0 */
+
+  /* 文字 */
+  --color-text: #CECFD2;                   /* DN1000 */
+  --color-text-subtle: #A9ABAF;            /* DN800 */
+  --color-text-subtlest: #96999E;          /* DN700 */
+  --color-text-inverse: #1F1F21;           /* DN100 */
+  --color-text-selected: #669DF1;          /* B400 */
+  --color-text-brand: #669DF1;             /* B400 */
+
+  /* リンク */
+  --color-link: #669DF1;                   /* B400 */
+  --color-link-pressed: #8FB8F6;           /* B300 */
+  --color-link-visited: #D8A0F7;           /* P300 */
+  --color-link-visited-pressed: #EED7FC;   /* P200 */
+
+  /* 背景 */
+  --color-background-neutral: #CECED912;                  /* DN200A */
+  --color-background-neutral-subtle-hovered: #CECED912;   /* DN200A */
+  --color-background-neutral-subtle-pressed: #E3E4F21F;   /* DN300A */
+  --color-background-brand-bold: #669DF1;                 /* B400 */
+  --color-background-brand-bold-hovered: #8FB8F6;         /* B300 */
+  --color-background-brand-bold-pressed: #ADCBFB;         /* B250 */
+  --color-background-selected: #1C2B42;                   /* B1000 */
+  --color-background-selected-hovered: #123263;           /* B900 */
+  --color-background-selected-bold: #669DF1;              /* B400 */
+  --color-background-success: #28311B;                    /* Lime1000 */
+  --color-background-danger: #42221F;                     /* R1000 */
+  --color-background-warning: #3A2C1F;                    /* O1000 */
+  --color-background-information: #1C2B42;                /* B1000 */
+  --color-background-discovery: #35243F;                  /* P1000 */
+  --color-background-success-subtler: #37471F;            /* Lime900 */
+  --color-background-warning-subtler: #693200;            /* O900 */
+  --color-background-danger-subtler: #5D1F1A;             /* R900 */
+  --color-background-information-subtler: #123263;        /* B900 */
+  --color-background-discovery-subtler: #48245D;          /* P900 */
+  --color-background-accent-yellow-subtler: #533F04;      /* Y900 */
+
+  /* 線 */
+  --color-border: #E3E4F21F;               /* DN300A */
+  --color-border-bold: #7E8188;            /* DN600 */
+  --color-border-focused: #8FB8F6;         /* B300 */
+  --color-border-selected: #669DF1;        /* B400 */
+  --color-border-success: #82B536;         /* Lime500 */
+  --color-border-danger: #F15B50;          /* R500 */
+  --color-border-warning: #F68909;         /* O500 */
+  --color-border-information: #4688EC;     /* B500 */
+  --color-border-discovery: #BF63F3;       /* P500 */
+  --color-border-success-subtle: #4C6B1F;      /* Lime800 */
+  --color-border-warning-subtle: #9E4C00;      /* O800 */
+  --color-border-danger-subtle: #AE2E24;       /* R800 */
+  --color-border-information-subtle: #1558BC;  /* B800 */
+  --color-border-discovery-subtle: #803FA5;    /* P800 */
+
+  /* アイコン */
+  --color-icon-success: #82B536;           /* Lime500 */
+  --color-icon-danger: #F15B50;            /* R500 */
+  --color-icon-warning: #FBC828;           /* O300 */
+  --color-icon-information: #4688EC;       /* B500 */
+  --color-icon-discovery: #BF63F3;         /* P500 */
+
+  /* 状態の文字 */
+  --color-text-success: #B3DF72;           /* Lime300 */
+  --color-text-danger: #FD9891;            /* R300 */
+  --color-text-warning: #FBC828;           /* O300 */
+  --color-text-information: #8FB8F6;       /* B300 */
+  --color-text-discovery: #D8A0F7;         /* P300 */
+  --color-text-success-bolder: #D3F1A7;        /* Lime200 */
+  --color-text-warning-bolder: #FCE4A6;        /* O200 */
+  --color-text-danger-bolder: #FFD5D2;         /* R200 */
+  --color-text-information-bolder: #CFE1FD;    /* B200 */
+  --color-text-discovery-bolder: #EED7FC;      /* P200 */
+
+  /* グラフ */
+  --color-chart-brand: #4688EC;            /* B500 */
+  --color-chart-neutral: #7E8188;          /* DN600 */
+  --color-chart-categorical-1: #4688EC;    /* B500 */
+  --color-chart-categorical-2: #94C748;    /* Lime400 */
+  --color-chart-categorical-3: #C97CF4;    /* P400 */
+  --color-chart-categorical-4: #FCA700;    /* O400 */
+  --color-chart-categorical-5: #1558BC;    /* B800 */
+  --color-chart-categorical-6: #964AC0;    /* P700 */
+  --color-chart-categorical-7: #42B2D7;    /* Teal500 */
+  --color-chart-categorical-8: #E06C00;    /* O600 */
+  --color-chart-success: #82B536;          /* Lime500 */
+  --color-chart-success-bold: #B3DF72;     /* Lime300 */
+  --color-chart-warning: #F68909;          /* O500 */
+  --color-chart-warning-bold: #FBC828;     /* O300 */
+  --color-chart-danger: #E2483D;           /* R600 */
+  --color-chart-danger-bold: #FFB8B2;      /* R250 */
+  --color-chart-information: #4688EC;      /* B500 */
+  --color-chart-information-bold: #8FB8F6; /* B300 */
+  --color-chart-discovery: #BF63F3;        /* P500 */
+  --color-chart-discovery-bold: #D8A0F7;   /* P300 */
 }

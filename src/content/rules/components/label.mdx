@@ -1,0 +1,90 @@
+---
+title: 小さなラベル
+nav: Tag and lozenge
+lead: 分類を示す tag と、状態を示す lozenge。
+order: 2.6
+group: Content
+updated: 2026-12-02
+---
+import Label from '../../../components/Label.astro';
+import Example from '../../../components/Example.astro';
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+小さなラベルには、役割の違う2つがある。分類（何についてか）と状態（いまどうなっているか）。同じ見た目にすると、どちらを示しているかわからなくなる。だから、分類は控えめな tag、状態は色の付いた lozenge と、形を分ける。
+
+### 分類には tag、状態には lozenge
+
+tag は縁だけで、色を付けない。lozenge は薄い地と濃い文字で、状態の意味の色を付ける。——Convention
+
+<Example>
+  <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <Label>色</Label><Label>レイアウト</Label><Label>Web</Label>
+    <span style="width:24px"></span>
+    <Label kind="neutral">下書き</Label>
+    <Label kind="information">作業中</Label>
+    <Label kind="success">公開中</Label>
+    <Label kind="warning">要確認</Label>
+    <Label kind="danger">古い</Label>
+    <Label kind="discovery">新しい</Label>
+  </span>
+</Example>
+
+<Pair>
+  <DoDont kind="do" caption="分類は色なしの tag。たくさん並んでもうるさくない。">
+    <span style="display:flex;gap:6px"><Label>色</Label><Label>図</Label><Label>Web</Label></span>
+  </DoDont>
+  <DoDont kind="dont" caption="分類に色を付けると、状態の意味があるように見える。">
+    <span style="display:flex;gap:6px"><Label kind="success">色</Label><Label kind="danger">図</Label><Label kind="information">Web</Label></span>
+  </DoDont>
+</Pair>
+
+### 色は強さの順に使い分ける
+
+色の強さは大事さに合わせる。弱い順に、tag（縁だけ）、lozenge（薄い地）、注記の箱（薄い地の広い面）、主ボタン（濃い地）。——Convention
+
+### 言葉で状態を書く
+
+色だけで状態を伝えない。ラベルの言葉そのものが状態を表すようにする。——Standard
+
+## 詳細
+
+### 形
+
+高さ 20px、角の丸み 4px、左右の余白 4px、文字 12px。文は文頭だけ大文字にし、全部を大文字にしない。——Convention
+
+### 本文の中には置かない
+
+tag も lozenge も、文の途中に入れない。ページの題名の下や、表の列など、決まった場所に置く。——Convention
+
+## 媒体ごとの違い
+
+### Wiki（Quartz）
+
+ページのタグ（#色 など）は tag にする。ページの状態（書きかけ、古いなど）を示すときだけ lozenge を使う。——Draft
+
+## 値
+
+| 種類 | 地 | 縁 | 文字 |
+|---|---|---|---|
+| tag | 透明 | `--color-border` | `--color-text` |
+| 中立 | `--color-background-neutral` | `--color-border` | `--color-text` |
+| 情報 | `--color-background-information-subtler` `#CFE1FD` | `--color-border-information-subtle` `#8FB8F6` | `--color-text-information-bolder` `#123263` |
+| 成功 | `--color-background-success-subtler` `#D3F1A7` | `--color-border-success-subtle` `#B3DF72` | `--color-text-success-bolder` `#37471F` |
+| 注意 | `--color-background-warning-subtler` `#FCE4A6` | `--color-border-warning-subtle` `#FBC828` | `--color-text-warning-bolder` `#693200` |
+| 危険 | `--color-background-danger-subtler` `#FFD5D2` | `--color-border-danger-subtle` `#FD9891` | `--color-text-danger-bolder` `#5D1F1A` |
+| 新しいこと | `--color-background-discovery-subtler` `#EED7FC` | `--color-border-discovery-subtle` `#D8A0F7` | `--color-text-discovery-bolder` `#48245D` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Tag](https://atlassian.design/components/tag/usage)：分類には tag、状態には使わない
+- [Atlassian Design System — Lozenge](https://atlassian.design/components/lozenge/usage)：状態のラベル、地・縁・文字の組み合わせ
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Tag と Lozenge をそのまま使う |

@@ -1,0 +1,35 @@
+---
+// 注記の箱（Atlassian の Section message）。
+// 地は薄い色、文字はふつうの色、色が付くのはアイコンだけ。枠線はない。
+// 使い方：<SectionMessage kind="warning" title="注意">本文</SectionMessage>
+type Kind = 'information' | 'success' | 'warning' | 'danger' | 'discovery';
+interface Props { kind?: Kind; title?: string }
+const { kind = 'information', title } = Astro.props;
+// 色だけに頼らないよう、形の違うアイコンと、読み上げ用の言葉を付ける
+const ICON: Record<Kind, string> = { information: 'i', success: '✓', warning: '!', danger: '×', discovery: '★' };
+const WORD: Record<Kind, string> = { information: '情報', success: '成功', warning: '注意', danger: '危険', discovery: '新しいこと' };
+---
+<div class={`msg ${kind}`} role="note">
+  <span class="icon" aria-hidden="true">{ICON[kind]}</span>
+  <div class="body">
+    <span class="sr">{WORD[kind]}：</span>
+    {title && <p class="title">{title}</p>}
+    <div class="text"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .msg { display: flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-8); color: var(--color-text); font: var(--font-ui); }
+  .icon {
+    flex: none; width: 20px; height: 20px; border-radius: var(--radius-full);
+    display: grid; place-items: center;
+    font: 700 12px/1 var(--family-sans); color: var(--color-text-inverse);
+  }
+  .title { font-weight: 700; margin-bottom: var(--space-1); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .information { background: var(--color-background-information); } .information .icon { background: var(--color-icon-information); }
+  .success { background: var(--color-background-success); } .success .icon { background: var(--color-icon-success); }
+  .warning { background: var(--color-background-warning); } .warning .icon { background: var(--color-icon-warning); }
+  .danger { background: var(--color-background-danger); } .danger .icon { background: var(--color-icon-danger); }
+  .discovery { background: var(--color-background-discovery); } .discovery .icon { background: var(--color-icon-discovery); }
+</style>

@@ -36,7 +36,7 @@ https://taisei6.github.io/design/
 
 ## いまの状態
 
-骨格と目次ができた段階。多くのページはこれから書く。色は Atlassian Design System の値と役割をそのまま使う（ダークモードはまだ）。
+骨格と目次ができた段階。多くのページはこれから書く。色は Atlassian Design System の値と役割をそのまま使う。ダークモードの値は tokens.css にあるが、このサイトはまだ明るい表示だけ。
 
 ## ファイルの置き場所
 

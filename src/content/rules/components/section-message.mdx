@@ -1,0 +1,111 @@
+---
+title: 注記の箱
+nav: Section message
+lead: 本文の流れの中で、読む人に知らせておきたいことを囲んで示す。
+order: 2.5
+group: Content
+updated: 2026-12-02
+---
+import SectionMessage from '../../../components/SectionMessage.astro';
+import Example from '../../../components/Example.astro';
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+注記の箱は、本文の中で「ここは読み飛ばさないで」と知らせる部品。数が増えると、どれも目立たなくなる。だから種類を5つに絞り、本当に必要な場所にだけ置く。
+
+### 種類は5つだけ
+
+意味で選ぶ。見た目の好みで選ばない。——Convention
+
+| 種類 | 使う場面 |
+|---|---|
+| 情報（information） | 補足、手順の前提、作業中であること |
+| 成功（success） | うまくいったこと、よい結果 |
+| 注意（warning） | 間違いを防ぐための注意 |
+| 危険（danger） | 取り返しのつかないこと、重大なエラー |
+| 新しいこと（discovery） | 新しく加わったこと、初めて使う人への案内 |
+
+<Example>
+  <div style="display:grid;gap:12px;width:100%">
+    <SectionMessage kind="information" title="情報">このページの値は tokens.css から読み込んでいる。</SectionMessage>
+    <SectionMessage kind="success" title="成功">公開できた。</SectionMessage>
+    <SectionMessage kind="warning" title="注意">Git で管理していないファイルは、上書きすると戻せない。</SectionMessage>
+    <SectionMessage kind="danger" title="危険">この操作はやり直せない。</SectionMessage>
+    <SectionMessage kind="discovery" title="新しいこと">ダークモードの値を加えた。</SectionMessage>
+  </div>
+</Example>
+
+### 色だけで種類を伝えない
+
+アイコンの形と、題名や本文の言葉でも種類がわかるようにする。色の見分けにくい人がいるため。——Standard
+
+### 文字に色を付けない
+
+色が付くのは地とアイコンだけ。題名と本文はふつうの文字の色にする。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="地は薄く、文字はふつうの色。">
+    <SectionMessage kind="warning" title="注意">戻せない操作がある。</SectionMessage>
+  </DoDont>
+  <DoDont kind="dont" caption="文字まで色を付けると、読みにくく、うるさい。">
+    <div style="display:flex;gap:12px;padding:16px;border-radius:8px;background:var(--color-background-warning);color:var(--color-text-warning);border:1px solid var(--color-border-warning);font:var(--font-ui)"><b>注意</b>戻せない操作がある。</div>
+  </DoDont>
+</Pair>
+
+## 詳細
+
+### 形
+
+角の丸み 8px、内側の余白 16px、枠線なし。アイコンと文字の間は 12px。——Convention
+
+### ほかの知らせ方との使い分け
+
+強さは範囲と重さで決める。注記の箱は真ん中の強さ。——Convention
+
+| 部品 | 範囲 | 色の強さ |
+|---|---|---|
+| 文中の小さな知らせ（inline message） | 1つの項目 | アイコンだけに色 |
+| 注記の箱（section message） | 1つの区画 | 薄い地 |
+| 画面上部の帯（banner） | サイト全体 | 濃い地。危険と注意だけ |
+
+## 媒体ごとの違い
+
+### Wiki（Quartz）
+
+Quartz の注記（callout）は12種類以上ある。次のように5つにまとめて、同じ見た目にする。——Draft
+
+| Quartz の種類 | まとめる先 |
+|---|---|
+| note, info, abstract, summary, tldr, todo, tip, hint, important, question, help, faq, example, quote, cite | 情報 |
+| success, check, done | 成功 |
+| warning, caution, attention | 注意 |
+| danger, error, failure, fail, missing, bug | 危険 |
+| （新しく足すときだけ）new | 新しいこと |
+
+### スライド
+
+囲みの地として使ってよい。アイコンは文字の大きさに合わせて大きくする。——Draft
+
+## 値
+
+| 種類 | 地 | アイコン |
+|---|---|---|
+| 情報 | `--color-background-information` `#E9F2FE` | `--color-icon-information` `#357DE8` |
+| 成功 | `--color-background-success` `#EFFFD6` | `--color-icon-success` `#6A9A23` |
+| 注意 | `--color-background-warning` `#FFF5DB` | `--color-icon-warning` `#E06C00` |
+| 危険 | `--color-background-danger` `#FFECEB` | `--color-icon-danger` `#C9372C` |
+| 新しいこと | `--color-background-discovery` `#F8EEFE` | `--color-icon-discovery` `#AF59E1` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Section message](https://atlassian.design/components/section-message/usage)：5種類、地と色の付け方
+- [Atlassian Design System — Color](https://atlassian.design/foundations/color)：役割（information, success, warning, danger, discovery）の意味
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Section message をそのまま使う。Quartz の注記を5種類にまとめた |
