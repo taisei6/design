@@ -8,7 +8,29 @@
   3. 部品（component）：その部品だけの値。各部品の CSS に置く（このファイルには置かない）。
 
   色はまだ灰色だけ。役割ごとの配色は次の段階で決める。
+
+  書体（2026-12-02 決定）
+  - 欧文：Helvetica Neue。ない端末（Windows、Android など）は Inter。
+  - 和文：游ゴシック体。ない端末（iPhone、Android など）は IBM Plex Sans JP。
+  Inter と IBM Plex Sans JP は Web フォント。読み込みの <link> は使う側の HTML に置く：
+  https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=IBM+Plex+Sans+JP:wght@400;700&display=swap
+  手前の書体で表示できない文字があるときだけダウンロードされる（Mac では両方とも読み込まれない）。
 */
+
+/*
+  游ゴシック体を「本文＝Medium、太字＝Bold」で使うための別名。
+  游ゴシック体の Regular は画面で細くかすれて見えるので使わない（Mac には Medium と Bold しかない）。
+*/
+@font-face {
+  font-family: "YuGo";
+  src: local("YuGo-Medium"), local("YuGothic-Medium"), local("Yu Gothic Medium");
+  font-weight: 100 500;
+}
+@font-face {
+  font-family: "YuGo";
+  src: local("YuGo-Bold"), local("YuGothic-Bold"), local("Yu Gothic Bold");
+  font-weight: 600 900;
+}
 
 :root {
   /* ===== 1. 素の値 ===== */
@@ -58,7 +80,8 @@
   --radius-full: 999px;
 
   /* 書体 */
-  --family-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  /* 欧文を先、和文を後に書く。Helvetica（Neue なし）は Windows で Arial に置き換わるので書かない */
+  --family-sans: "Helvetica Neue", Inter, "YuGo", YuGothic, "IBM Plex Sans JP", sans-serif;
   --family-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* ===== 2. 役割 ===== */
