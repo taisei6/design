@@ -99,7 +99,7 @@
 .slide-body { font: var(--slide-font-body); }
 .slide-note { font: var(--slide-font-note); color: var(--color-text-subtlest); }
 .slide-label { font: var(--slide-font-label); color: var(--color-text-subtlest); }
-/* 欧文の小見出し（例：METHOD）。和文のラベルには付けない */
+/* 小見出し（例：POCORHYTHM / ISSUES）。欧文だけで書く。区切りは前後に空白を置いた半角の「/」 */
 .slide-kicker { font: var(--slide-font-label); color: var(--color-text-subtlest); letter-spacing: var(--slide-kicker-tracking); text-transform: uppercase; }
 
 /* 本文の格子（12列×6行）。子の要素は grid-column: 1 / 7; grid-row: 1 / 4 のように番号で置く */
