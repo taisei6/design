@@ -1,5 +1,6 @@
 ---
 title: 図
+nav: Figures
 lead: 学びを助ける図と、グラフの作り方。
 order: 6
 updated: 2026-12-02

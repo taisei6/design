@@ -19,18 +19,19 @@ const chapters = CHAPTERS.map((ch) => {
     });
     prev = path;
     const href = url(`${r.id}/`);
-    rows.push({ kind: 'page', title: r.data.title, href, depth: path.length, current: here === href });
+    rows.push({ kind: 'page', title: r.data.nav ?? r.data.title, href, depth: path.length, current: here === href });
   }
   return { ...ch, rows };
 }).filter((ch) => ch.rows.length > 0);
 ---
 <nav class="sidenav" id="sidenav" aria-label="ルールブックの目次">
+  <div lang="en">
   <ul class="top">
     <li style="--depth:0"><a href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>
   </ul>
   {chapters.map((ch) => (
     <section>
-      <h2>{ch.title}</h2>
+      <h2>{ch.nav}</h2>
       <ul>
         {ch.rows.map((row) =>
           row.kind === 'group' ? (
@@ -44,6 +45,7 @@ const chapters = CHAPTERS.map((ch) => {
       </ul>
     </section>
   ))}
+  </div>
 </nav>
 
 <style>

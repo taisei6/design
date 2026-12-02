@@ -15,7 +15,8 @@ export async function getStaticPaths() {
 const { rule, prev, next } = Astro.props;
 const { Content, headings } = await render(rule);
 const chapter = CHAPTERS.find((c) => c.id === chapterOf(rule));
-const crumbs = [chapter?.title ?? '', ...(rule.data.group?.split('/') ?? [])];
+// パンくずは左ナビと同じ英語の名前
+const crumbs = [chapter?.nav ?? '', ...(rule.data.group?.split('/') ?? [])];
 const link = (r?: typeof rule) => (r ? { title: r.data.title, href: url(`${r.id}/`) } : undefined);
 ---
 <Doc

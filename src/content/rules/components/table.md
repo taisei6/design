@@ -1,8 +1,9 @@
 ---
 title: 表
+nav: Table
 lead: 値や比較を、行と列で見せる。
 order: 2
-group: 内容を見せる
+group: Content
 updated: 2026-12-02
 ---
 

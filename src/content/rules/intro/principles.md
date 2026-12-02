@@ -1,5 +1,6 @@
 ---
 title: 考え方
+nav: Principles
 lead: このルールブックが何を大事にしているか。
 order: 1
 updated: 2026-12-02

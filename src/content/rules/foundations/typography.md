@@ -1,5 +1,6 @@
 ---
 title: 文字
+nav: Typography
 lead: 書体、大きさ、行送り、1行の長さ。
 order: 2
 updated: 2026-12-02

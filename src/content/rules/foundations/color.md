@@ -1,5 +1,6 @@
 ---
 title: 色
+nav: Color
 lead: 役割ごとの色。形が決まった後に決める。
 order: 5
 updated: 2026-12-02

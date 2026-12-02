@@ -1,5 +1,6 @@
 ---
 title: 余白
+nav: Spacing
 lead: 余白の尺度と、どこにどの余白を使うか。
 order: 3
 updated: 2026-12-02

@@ -1,5 +1,6 @@
 ---
 title: 根拠の印
+nav: Evidence
 lead: ルールの末尾に付ける印。そのルールが何に裏づけられているかを示す。
 order: 2
 updated: 2026-12-02

@@ -1,5 +1,6 @@
 ---
 title: 一覧
+nav: Overview
 lead: 好きなデザインを観点ごとに集め、測った値と学んだことを残す。
 order: 0
 updated: 2026-12-02

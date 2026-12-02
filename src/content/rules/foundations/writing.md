@@ -1,5 +1,6 @@
 ---
 title: 書き方
+nav: Writing
 lead: 原稿の書き方と、情報の階層。
 order: 7
 updated: 2026-12-02

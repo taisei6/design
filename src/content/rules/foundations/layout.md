@@ -1,5 +1,6 @@
 ---
 title: レイアウト
+nav: Layout
 lead: 枠・ナビ・本文の列・目次の寸法と、画面幅ごとの変わり方。
 order: 1
 updated: 2026-12-02

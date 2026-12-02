@@ -1,5 +1,6 @@
 ---
 title: ページの種類
+nav: Page types
 lead: ページの種類ごとに、決まった組み方を使う。
 order: 2
 updated: 2026-12-02
