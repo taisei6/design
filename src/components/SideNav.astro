@@ -25,6 +25,9 @@ const chapters = CHAPTERS.map((ch) => {
 }).filter((ch) => ch.rows.length > 0);
 ---
 <nav class="sidenav" id="sidenav" aria-label="ルールブックの目次">
+  <ul class="top">
+    <li style="--depth:0"><a href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>
+  </ul>
   {chapters.map((ch) => (
     <section>
       <h2>{ch.title}</h2>
@@ -52,7 +55,7 @@ const chapters = CHAPTERS.map((ch) => {
     padding: var(--space-4) var(--space-4) var(--space-8);
     border-right: 1px solid var(--color-border-layout);
   }
-  section + section { margin-top: var(--space-2); }
+  section + section, .top + section { margin-top: var(--space-2); }
   h2 { font: 600 var(--size-14) / 20px var(--family-sans); padding: 10px var(--space-3) 6px; }
   ul { list-style: none; display: grid; gap: 2px; }
   li { --indent: calc(var(--space-3) + var(--depth) * var(--space-4)); }

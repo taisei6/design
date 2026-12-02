@@ -24,7 +24,7 @@ const link = (r?: typeof rule) => (r ? { title: r.data.title, href: url(`${r.id}
   crumbs={crumbs}
   updated={rule.data.updated}
   headings={headings}
-  prev={link(prev)}
+  prev={link(prev) ?? { title: 'README', href: url() }}
   next={link(next)}
 >
   <Content />

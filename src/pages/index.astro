@@ -1,56 +1,26 @@
 ---
-// 表紙：題名の帯 ＋ 6つの章を線の格子で並べる（Vercel の表紙の形）
-import Base from '../layouts/Base.astro';
-import Band from '../components/Band.astro';
-import { CHAPTERS, SITE_TITLE, SITE_DESCRIPTION, url } from '../site';
-import { orderedRules, chapterOf } from '../nav';
+// トップページ：リポジトリの README.md をそのまま表示する（GitHub とサイトで同じ文章）。
+// README の h1 と最初の段落は、題名の帯と重なるので隠す。
+import Doc from '../layouts/Doc.astro';
+import { SITE_DESCRIPTION, url } from '../site';
+import { orderedRules } from '../nav';
+import { Content, getHeadings } from '../../README.md';
 
-const rules = await orderedRules();
-const chapters = CHAPTERS.map((ch) => ({ ...ch, pages: rules.filter((r) => chapterOf(r) === ch.id) }));
+const [first] = await orderedRules();
 ---
-<Base>
-  <main>
-    <Band title={SITE_TITLE} lead={SITE_DESCRIPTION} />
-    <div class="grid">
-      {chapters.map((ch, i) => (
-        <section class="cell">
-          <p class="num">{String(i + 1).padStart(2, '0')}</p>
-          <h2>{ch.pages[0] ? <a href={url(`${ch.pages[0].id}/`)}>{ch.title}</a> : ch.title}</h2>
-          <p class="lead">{ch.lead}</p>
-          {ch.pages.length > 0 && (
-            <ul>{ch.pages.map((p) => <li><a href={url(`${p.id}/`)}>{p.data.title}</a></li>)}</ul>
-          )}
-        </section>
-      ))}
-    </div>
-  </main>
-</Base>
+<Doc
+  title="README"
+  lead={SITE_DESCRIPTION}
+  headings={getHeadings()}
+  next={first && { title: first.data.title, href: url(`${first.id}/`) }}
+>
+  <div class="readme"><Content /></div>
+</Doc>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .cell {
-    padding: var(--layout-gutter);
-    border-bottom: 1px solid var(--color-border-layout);
-    border-right: 1px solid var(--color-border-layout);
-  }
-  .cell:nth-child(3n) { border-right: 0; }
-  .num { font: var(--font-caption); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-  h2 { font: var(--font-h2); margin-top: var(--space-2); }
-  h2 a { text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .lead { font: var(--font-ui); color: var(--color-text-secondary); margin-top: var(--space-1); }
-  ul { list-style: none; margin-top: var(--space-4); display: grid; gap: var(--space-1); }
-  li a { font: var(--font-ui); color: var(--color-text-secondary); text-decoration: none; }
-  li a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
-
-  @media (max-width: 900px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .cell { padding: var(--layout-gutter-tablet); }
-    .cell:nth-child(3n) { border-right: 1px solid var(--color-border-layout); }
-    .cell:nth-child(2n) { border-right: 0; }
-  }
-  @media (max-width: 600px) {
-    .grid { grid-template-columns: 1fr; }
-    .cell { padding: var(--space-8) var(--layout-gutter-mobile); border-right: 0 !important; }
-  }
+  .readme > :global(h1:first-child),
+  .readme > :global(h1:first-child + p),
+  .readme > :global(h1:first-child + p + p) { display: none; }
+  .readme > :global(h1:first-child + p + p + h2) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .readme > :global(* + *) { margin-top: var(--gap-paragraph); }
 </style>
