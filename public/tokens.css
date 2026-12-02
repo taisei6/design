@@ -265,7 +265,7 @@
   --font-h2: 700 var(--size-24) / 1.35 var(--family-sans);
   --font-h3: 700 var(--size-20) / 1.4 var(--family-sans);
   --font-ui: 400 var(--size-14) / 1.45 var(--family-sans);       /* ナビ、ボタン、表 */
-  --font-caption: 400 var(--size-13) / 1.55 var(--family-sans);  /* 目次、パンくず */
+  --font-caption: 400 var(--size-13) / 1.55 var(--family-sans);  /* パンくず */
   --font-label: 600 var(--size-12) / 2 var(--family-sans);       /* 小札 */
 
   /* 骨格の寸法 */

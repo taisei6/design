@@ -35,6 +35,15 @@
   角丸（2026-12-02 決定）
   - 写真、箱、タグのすべてを 8 にする。大きさで変えない。
 
+  タグ（2026-12-02 決定）
+  - 分類を示す語（専門など）は、ルールブックの tag と同じ形：地なし、縁だけ、文字はふつうの色。
+  - 縁 2px（Web の 1px の2倍）、文字 32/48 の太字、高さ 64、左右の余白 24、タグの間 16。
+
+  要の箱（2026-12-02 決定）
+  - 流れ図の要の箱：地は薄い青、縁 2px の青、文字はふつうの色の太字。予定表の到達点：地は薄い青、文字はふつうの色の太字（縁なし）。
+  - 値は information の役割と同じだが、意味は「注記」ではないので、tokens.css に役割を足さず、部品の値としてここに置く。
+  - 手順の番号の丸と年の下線は灰色（--color-border-bold）。青い面（brand-bold）と 3px の青い枠は使わない。
+
   文字の段（2026-12-02 決定）
   - 6段。行送りは 8 の倍数にして格子にのせる。文字の大きさは 8 の倍数でなくてよい。
   - 大きさは Web の文字の大きさのほぼ2倍（本文 32 = Web の 16 × 2）。
@@ -80,6 +89,17 @@
   /* 角丸 */
   --slide-radius: 8px;                 /* 写真・箱・タグ。すべて同じ */
 
+  /* タグ */
+  --slide-tag-height: 64px;
+  --slide-tag-padding-x: 24px;
+  --slide-tag-gap: 16px;
+  --slide-tag-border-width: 2px;
+
+  /* 要の箱（流れ図の要、予定表の到達点）。1枚に1か所まで */
+  --slide-highlight-background: var(--color-background-information);
+  --slide-highlight-border: var(--color-border-information);
+  --slide-highlight-border-width: 2px;
+
   /* 文字の段（太さ 大きさ/行送り 書体） */
   --slide-font-title: 700 56px / 72px var(--family-sans);     /* スライドの題名。1行。全角で約30字 */
   --slide-font-display: 700 48px / 64px var(--family-sans);   /* 表紙の題名 */
@@ -107,6 +127,32 @@
 .slide-label { font: var(--slide-font-label); color: var(--color-text-subtlest); }
 /* 小見出し（例：POCORHYTHM / ISSUES）。欧文だけで書く。区切りは前後に空白を置いた半角の「/」 */
 .slide-kicker { font: var(--slide-font-label); color: var(--color-text-subtlest); letter-spacing: var(--slide-kicker-tracking); text-transform: uppercase; }
+
+/* タグ（分類を示す語）。並べるときは間を --slide-tag-gap にする */
+.slide-tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--slide-tag-height);
+  padding: 0 var(--slide-tag-padding-x);
+  border: var(--slide-tag-border-width) solid var(--color-border);
+  border-radius: var(--slide-radius);
+  font: var(--slide-font-body);
+  font-weight: 700;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+/* 要の箱。予定表の到達点のように縁を付けないときは .slide-highlight--plain を足す */
+.slide-highlight {
+  padding: var(--slide-box-padding);
+  background: var(--slide-highlight-background);
+  border: var(--slide-highlight-border-width) solid var(--slide-highlight-border);
+  border-radius: var(--slide-radius);
+  color: var(--color-text);
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.slide-highlight--plain { border-color: transparent; }
 
 /* 本文の格子（12列×6行）。子の要素は grid-column: 1 / 7; grid-row: 1 / 4 のように番号で置く */
 .slide-grid {

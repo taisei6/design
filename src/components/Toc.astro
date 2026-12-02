@@ -1,46 +1,55 @@
 ---
-// 右の目次（Atlassian の形）。左に線、今読んでいる見出しに印。
+// 右の目次（Atlassian の「Contents」の形）。各行の左に 1px の線、いま読んでいる節だけ線と文字を選択の青にする。
+// Wiki（plugins/toc-current と custom.scss）と同じ値。
 import type { MarkdownHeading } from 'astro';
 interface Props { headings: MarkdownHeading[] }
 const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 {items.length > 0 && (
   <aside class="toc" aria-label="このページの目次">
-    <p class="label">このページ</p>
+    <p class="label">Contents</p>
     <ul>
       {items.map((h) => (
-        <li><a href={`#${h.slug}`} class={h.depth === 3 ? 'sub' : undefined}>{h.text}</a></li>
+        <li class={h.depth === 3 ? 'sub' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>
       ))}
     </ul>
   </aside>
 )}
 
 <script>
-  // 画面の上の方にある見出しを「今読んでいるところ」にする
+  // 画面の上から 60% の線を越えた見出しのうち、いちばん下のものを「いま読んでいる節」にする。
+  // どの見出しも線を越えていない（ページの頭）ときは、印を付けない。
+  const LINE = 0.6;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   const mark = () => {
-    const top = 120;
-    let current = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top - top <= 0) current = t;
-    links.forEach((a) => a.toggleAttribute('aria-current', decodeURIComponent(a.hash.slice(1)) === current?.id));
+    const line = innerHeight * LINE;
+    let current = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) current = i; });
+    links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
   };
-  if (links.length) { mark(); addEventListener('scroll', mark, { passive: true }); }
+  if (links.length) { mark(); addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); }
 </script>
 
 <style>
-  .toc { position: sticky; top: calc(var(--layout-header) + var(--space-12)); align-self: start; font: var(--font-caption); }
-  .label { font-weight: 700; margin-bottom: var(--space-2); }
-  ul { list-style: none; border-left: 1px solid var(--color-border); }
+  .toc { position: sticky; top: calc(var(--layout-header) + var(--space-12)); align-self: start; }
+  .label {
+    margin: 0;
+    padding: 0 0 6px var(--space-3);
+    border-left: 1px solid var(--color-border);
+    font: 600 var(--size-12) / 16px var(--family-sans);
+    color: var(--color-text);
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 6px 0 6px var(--space-3); border-left: 1px solid var(--color-border); }
+  li.sub a { padding-left: var(--space-4); }
   a {
     display: block;
-    padding: var(--space-1) 0 var(--space-1) var(--space-3);
-    margin-left: -1px;
-    border-left: 2px solid transparent;
+    font: 500 var(--size-12) / 16px var(--family-sans);
     color: var(--color-text-subtlest);
     text-decoration: none;
   }
-  a.sub { padding-left: var(--space-6); }
-  a:hover { color: var(--color-text); }
-  a[aria-current] { color: var(--color-text); font-weight: 600; border-left-color: var(--color-text); }
+  a:hover { color: var(--color-text-subtle); text-decoration: underline; }
+  li:has(> a[aria-current]) { border-left-color: var(--color-border-selected); }
+  a[aria-current] { color: var(--color-text-selected); }
 </style>
