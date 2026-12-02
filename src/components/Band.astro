@@ -16,14 +16,14 @@ const date = updated?.toISOString().slice(0, 10);
 
 <style>
   .band {
-    background: var(--color-bg-band);
-    border-bottom: 1px solid var(--color-border-layout);
+    background: var(--elevation-surface-sunken);
+    border-bottom: 1px solid var(--color-border);
     padding: var(--space-14) var(--layout-gutter) var(--space-12);
   }
-  .crumbs { font: var(--font-caption); color: var(--color-text-muted); }
+  .crumbs { font: var(--font-caption); color: var(--color-text-subtlest); }
   .crumbs span { margin: 0 6px; }
   h1 { font: var(--font-h1); letter-spacing: 0.01em; margin-top: var(--space-3); }
-  .lead { font: var(--font-lead); color: var(--color-text-secondary); margin-top: var(--space-3); max-width: var(--layout-measure); }
+  .lead { font: var(--font-lead); color: var(--color-text-subtle); margin-top: var(--space-3); max-width: var(--layout-measure); }
   .meta { margin-top: var(--space-5); }
   .chip {
     display: inline-block;
@@ -32,8 +32,8 @@ const date = updated?.toISOString().slice(0, 10);
     height: 24px;
     padding: 0 10px;
     border-radius: var(--radius-full);
-    background: var(--color-bg-chip);
-    color: var(--color-text-secondary);
+    background: var(--color-background-neutral);
+    color: var(--color-text-subtle);
   }
   @media (max-width: 900px) {
     .band { padding: var(--space-12) var(--layout-gutter-tablet) var(--space-10); }

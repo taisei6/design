@@ -26,7 +26,12 @@ const { variant = 'secondary', size = 'md' } = Astro.props;
   .lg { --button-height: 40px; --button-padding: var(--space-4); --button-radius: var(--radius-8); --button-font-size: var(--size-16); }
   .touch { --button-height: 48px; --button-padding: var(--space-5); --button-radius: var(--radius-full); --button-font-size: var(--size-16); }
 
-  .primary { background: var(--color-action-primary); color: var(--color-text-inverse); }
-  .secondary { background: var(--color-bg); border: 1px solid var(--color-border-card); box-shadow: 0 1px 0 var(--color-border-card); }
-  .ghost:hover { background: var(--color-bg-hover); }
+  /* 色の強さ：主（青の塗り）＞ 副（縁だけ）＞ 控えめ（何もなし）。Atlassian の primary / default / subtle */
+  .primary { background: var(--color-background-brand-bold); color: var(--color-text-inverse); }
+  .primary:hover { background: var(--color-background-brand-bold-hovered); }
+  .primary:active { background: var(--color-background-brand-bold-pressed); }
+  .secondary { background: transparent; border: var(--border-width) solid var(--color-border); color: var(--color-text-subtle); }
+  .secondary:hover, .ghost:hover { background: var(--color-background-neutral-subtle-hovered); }
+  .secondary:active, .ghost:active { background: var(--color-background-neutral-subtle-pressed); }
+  .ghost { color: var(--color-text-subtle); }
 </style>

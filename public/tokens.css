@@ -7,7 +7,12 @@
   2. 役割（semantic）：「何に使うか」の名前。部品やページはこの段を使う。
   3. 部品（component）：その部品だけの値。各部品の CSS に置く（このファイルには置かない）。
 
-  色はまだ灰色だけ。役割ごとの配色は次の段階で決める。
+  色（2026-12-02 決定）
+  Atlassian Design System の色をそのまま使う。値は公式パッケージ @atlaskit/tokens 20.15.0
+  （Apache-2.0、既定のテーマ「brand refresh」）から取った。役割の名前も Atlassian のトークン名に合わせ、
+  color.text.subtle → --color-text-subtle のように「.」を「-」に変えて書く。
+  役割の意味と使い方：https://atlassian.design/foundations/color
+  ダークモードの値はまだ入れていない（Atlassian の dark テーマに対応する値がある）。
 
   書体（2026-12-02 決定）
   - 欧文：Helvetica Neue。ない端末（Windows、Android など）は Inter。
@@ -35,18 +40,47 @@
 :root {
   /* ===== 1. 素の値 ===== */
 
-  /* 灰色 */
-  --gray-0: #ffffff;
-  --gray-50: #fafafa;
-  --gray-75: #f7f7f7;
-  --gray-100: #f5f5f5;
-  --gray-200: #ebebeb;
-  --gray-500: #6b6b6b;
-  --gray-700: #4d4d4d;
-  --gray-900: #171717;
-  --black-a5: rgb(0 0 0 / 0.05);
-  --black-a6: rgb(0 0 0 / 0.06);
-  --black-a8: rgb(0 0 0 / 0.08);
+  /* 色の段階（Atlassian のパレット。使う色相と段だけを置く） */
+  --neutral-0: #FFFFFF;
+  --neutral-100: #F8F8F8;
+  --neutral-200: #F0F1F2;
+  --neutral-300: #DDDEE1;
+  --neutral-400: #B7B9BE;
+  --neutral-500: #8C8F97;
+  --neutral-600: #7D818A;
+  --neutral-700: #6B6E76;
+  --neutral-800: #505258;
+  --neutral-900: #3B3D42;
+  --neutral-1000: #292A2E;
+  --neutral-100a: #17171708;
+  --neutral-200a: #0515240F;
+  --neutral-300a: #0B120E24;
+  --neutral-400a: #080F214A;
+
+  --blue-100: #E9F2FE;
+  --blue-200: #CFE1FD;
+  --blue-300: #8FB8F6;
+  --blue-500: #4688EC;
+  --blue-600: #357DE8;
+  --blue-700: #1868DB;
+  --blue-800: #1558BC;
+  --blue-850: #144794;
+
+  --purple-800: #803FA5;
+  --purple-900: #48245D;
+
+  --lime-100: #EFFFD6;
+  --lime-600: #6A9A23;
+  --lime-800: #4C6B1F;
+
+  --red-100: #FFECEB;
+  --red-600: #E2483D;
+  --red-700: #C9372C;
+  --red-800: #AE2E24;
+
+  --orange-100: #FFF5DB;
+  --orange-600: #E06C00;
+  --orange-800: #9E4C00;
 
   /* 余白の尺度（4 の倍数） */
   --space-1: 4px;
@@ -86,26 +120,62 @@
 
   /* ===== 2. 役割 ===== */
 
-  /* 地と面 */
-  --color-bg-outside: var(--gray-100);   /* 枠の外 */
-  --color-bg: var(--gray-0);             /* 枠の中の地 */
-  --color-bg-band: var(--gray-75);       /* 題名の帯、操作の帯 */
-  --color-bg-surface: var(--gray-100);   /* 見本の面 */
-  --color-bg-hover: var(--black-a5);     /* ナビの現在地、押せるものに重ねる */
-  --color-bg-chip: var(--black-a6);      /* 小札、コード */
+  /* 面（elevation.surface） */
+  --elevation-surface: var(--neutral-0);              /* 枠の中の地 */
+  --elevation-surface-hovered: var(--neutral-200);
+  --elevation-surface-sunken: var(--neutral-100);     /* 枠の外、題名の帯、見本の舞台 */
 
-  /* 文字 */
-  --color-text: var(--gray-900);
-  --color-text-secondary: var(--gray-700);  /* 導入文、ナビの項目 */
-  --color-text-muted: var(--gray-500);      /* 補足、目次 */
-  --color-text-inverse: var(--gray-0);      /* 濃い面の上の文字 */
+  /* 文字（色の濃さで階層を作る。見出しにも色は付けない） */
+  --color-text: var(--neutral-1000);            /* 本文、題名、見出し */
+  --color-text-subtle: var(--neutral-800);      /* 導入文、ナビの項目 */
+  --color-text-subtlest: var(--neutral-700);    /* 補足、パンくず、目次、日付 */
+  --color-text-inverse: var(--neutral-0);       /* 濃い面の上の文字 */
+  --color-text-selected: var(--blue-700);       /* 選択中・現在地の文字 */
+
+  /* リンク（文中では下線も付ける） */
+  --color-link: var(--blue-700);
+  --color-link-pressed: var(--blue-800);
+  --color-link-visited: var(--purple-800);
+  --color-link-visited-pressed: var(--purple-900);
+
+  /* 背景 */
+  --color-background-neutral: var(--neutral-200a);                 /* 小札、コード */
+  --color-background-neutral-subtle-hovered: var(--neutral-200a);  /* 押せるものに重ねる */
+  --color-background-neutral-subtle-pressed: var(--neutral-300a);
+  --color-background-brand-bold: var(--blue-700);                  /* 主ボタン（1つの区画に1つ） */
+  --color-background-brand-bold-hovered: var(--blue-800);
+  --color-background-brand-bold-pressed: var(--blue-850);
+  --color-background-selected: var(--blue-100);                    /* 選択中・現在地の面 */
+  --color-background-selected-hovered: var(--blue-200);
+  --color-background-selected-bold: var(--blue-700);               /* 現在地の左端の印 */
+  --color-background-success: var(--lime-100);                     /* よい例の説明 */
+  --color-background-danger: var(--red-100);                       /* よくない例の説明 */
+  --color-background-warning: var(--orange-100);
+  --color-background-information: var(--blue-100);                 /* 注記 */
 
   /* 線 */
-  --color-border-layout: var(--gray-200);   /* 骨格の区切り（枠、ヘッダー、ナビ、区画） */
-  --color-border-card: var(--black-a8);     /* 部品の縁（見本の箱、カード） */
+  --color-border: var(--neutral-300a);          /* 骨格の区切り、部品の縁 */
+  --color-border-bold: var(--neutral-600);      /* 3:1 が要る線（表の見出しの下など） */
+  --color-border-focused: var(--blue-500);      /* キーボードで選んだときの枠。2px と組にする */
+  --color-border-selected: var(--blue-700);     /* 選択中のタブの下線など。2px と組にする */
+  --color-border-success: var(--lime-600);
+  --color-border-danger: var(--red-600);
 
-  /* 操作 */
-  --color-action-primary: var(--gray-900);  /* 主ボタン */
+  /* アイコン（意味のある色） */
+  --color-icon-success: var(--lime-600);
+  --color-icon-danger: var(--red-700);
+  --color-icon-warning: var(--orange-600);
+  --color-icon-information: var(--blue-600);
+
+  /* 状態の文字（薄い面の上で使う） */
+  --color-text-success: var(--lime-800);
+  --color-text-danger: var(--red-800);
+  --color-text-warning: var(--orange-800);
+
+  /* 線の太さ */
+  --border-width: 1px;
+  --border-width-selected: 2px;
+  --border-width-focused: 2px;
 
   /* 文字の役割 */
   --font-body: 400 var(--size-16) / 1.8 var(--family-sans);

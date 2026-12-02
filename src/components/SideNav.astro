@@ -55,25 +55,39 @@ const chapters = CHAPTERS.map((ch) => {
     height: calc(100vh - var(--layout-header));
     overflow-y: auto;
     padding: var(--space-4) var(--space-4) var(--space-8);
-    border-right: 1px solid var(--color-border-layout);
+    border-right: 1px solid var(--color-border);
   }
   section + section, .top + section { margin-top: var(--space-2); }
   h2 { font: 600 var(--size-14) / 20px var(--family-sans); padding: 10px var(--space-3) 6px; }
   ul { list-style: none; display: grid; gap: 2px; }
   li { --indent: calc(var(--space-3) + var(--depth) * var(--space-4)); }
   a {
+    position: relative;
     display: block;
     font: var(--font-ui);
     padding: var(--space-2) var(--space-3) var(--space-2) var(--indent);
     border-radius: var(--radius-6);
-    color: var(--color-text-secondary);
+    color: var(--color-text-subtle);
     text-decoration: none;
   }
-  a:hover { background: var(--color-bg-hover); }
-  a[aria-current='page'] { background: var(--color-bg-hover); color: var(--color-text); font-weight: 600; }
+  a:hover { background: var(--color-background-neutral-subtle-hovered); }
+  /* 現在地：選択の面＋選択の文字＋左端の印（Atlassian の Navigation system の side-nav-item） */
+  a[aria-current='page'] { background: var(--color-background-selected); color: var(--color-text-selected); font-weight: 600; }
+  a[aria-current='page']:hover { background: var(--color-background-selected-hovered); }
+  a[aria-current='page']::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 0 2px 2px 0;
+    background: var(--color-background-selected-bold);
+  }
   .group {
     font: 600 var(--size-12) / 20px var(--family-sans);
-    color: var(--color-text-muted);
+    color: var(--color-text-subtlest);
     padding: var(--space-2) var(--space-3) 2px var(--indent);
   }
 
@@ -84,7 +98,7 @@ const chapters = CHAPTERS.map((ch) => {
       inset: var(--layout-header) 0 0 0;
       height: auto;
       z-index: 15;
-      background: var(--color-bg);
+      background: var(--elevation-surface);
       border-right: 0;
     }
     :global(body.nav-open) .sidenav { display: block; }

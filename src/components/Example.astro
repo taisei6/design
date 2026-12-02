@@ -17,10 +17,10 @@ const { code } = Astro.props;
 <style>
   .example {
     margin-top: var(--gap-text-to-figure);
-    border: 1px solid var(--color-border-card);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-8);
     overflow: hidden;
-    background: var(--color-bg);
+    background: var(--elevation-surface);
   }
   .stage {
     display: flex;
@@ -30,15 +30,15 @@ const { code } = Astro.props;
     padding: var(--space-8) var(--space-6);
     /* 市松模様：見本の背景が透けているかがわかる */
     background-image:
-      linear-gradient(45deg, var(--color-bg-surface) 25%, transparent 25%, transparent 75%, var(--color-bg-surface) 75%),
-      linear-gradient(45deg, var(--color-bg-surface) 25%, transparent 25%, transparent 75%, var(--color-bg-surface) 75%);
+      linear-gradient(45deg, var(--elevation-surface-sunken) 25%, transparent 25%, transparent 75%, var(--elevation-surface-sunken) 75%),
+      linear-gradient(45deg, var(--elevation-surface-sunken) 25%, transparent 25%, transparent 75%, var(--elevation-surface-sunken) 75%);
     background-size: 16px 16px;
     background-position: 0 0, 8px 8px;
   }
-  details { border-top: 1px solid var(--color-border-card); background: var(--color-bg-band); }
+  details { border-top: 1px solid var(--color-border); background: var(--elevation-surface-sunken); }
   summary {
     font: var(--font-caption);
-    color: var(--color-text-secondary);
+    color: var(--color-text-subtle);
     padding: 10px var(--space-4);
     cursor: pointer;
     list-style: none;
@@ -48,8 +48,8 @@ const { code } = Astro.props;
   pre {
     font: var(--size-13) / 1.6 var(--family-mono);
     padding: var(--space-4);
-    border-top: 1px solid var(--color-border-card);
-    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    background: var(--elevation-surface);
     overflow-x: auto;
     margin: 0;
   }

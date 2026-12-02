@@ -8,6 +8,7 @@ export default defineConfig({
   base: '/design',
   trailingSlash: 'always',
   integrations: [mdx()],
-  markdown: { rehypePlugins: [rehypeEvidence] },
+  // コードの色分けは明るい地の github-light にする（地の色は base.css で sunken に上書き）
+  markdown: { rehypePlugins: [rehypeEvidence], shikiConfig: { theme: 'github-light' } },
   devToolbar: { enabled: false },
 });

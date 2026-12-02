@@ -15,14 +15,15 @@ const { prev, next } = Astro.props;
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-16); }
   a {
     display: block;
-    border: 1px solid var(--color-border-card);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-8);
     padding: var(--space-4) var(--space-5);
     text-decoration: none;
   }
-  a:hover { background: var(--color-bg-band); }
-  small { display: block; font: var(--font-caption); color: var(--color-text-muted); }
-  b { font-weight: 600; }
+  a:hover { background: var(--elevation-surface-sunken); }
+  small { display: block; font: var(--font-caption); color: var(--color-text-subtlest); }
+  /* 前後のページは移動の部品なので、文中のリンクの色（青）にしない */
+  b { font-weight: 600; color: var(--color-text); }
   .next { text-align: right; }
   @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
 </style>
