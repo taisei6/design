@@ -1,0 +1,180 @@
+---
+title: モーダルダイアログ
+nav: Modal dialog
+lead: ページの上に層を重ねて、いますぐ応じてほしい作業を出す。
+order: 605
+group: Messaging
+updated: 2026-12-02
+---
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+モーダルダイアログ（modal dialog）は、下のページの文脈を残したまま、いますぐの作業を出す。閉じるまで、読む人はページを操作できない。強く割り込む部品なので、控えめに使う。
+
+### いますぐの作業だけに使う
+
+応答が要る重大な情報や注意、作業を終えるための行動に使う。絞り込みや入力のヒントなどの補助を入れてもよいが、場所が限られるので短く、まっすぐ書く。何にでも使える形だが、すべてに合うわけではない。——Convention
+
+### 1つの作業に絞る
+
+操作の数を減らす。作業を助けない要素や中身は取り除く。ダイアログの中で、何段も移動させない。作業に要る情報はすべてダイアログの中に置き、外の情報がないと決められない複雑な判断をさせない。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="題名と本文を短く、はっきり。1つの作業か知らせに絞る。">
+    <div style="width:220px;padding:16px;border-radius:var(--radius-12);background:var(--elevation-surface-overlay);box-shadow:var(--elevation-shadow-overlay);font:var(--font-ui)"><p style="font:700 var(--size-16)/1.4 var(--family-sans);margin:0 0 8px">ページを複製する</p><p style="margin:0 0 16px">このページの写しを作る。</p><div style="display:flex;justify-content:flex-end;gap:8px"><span style="padding:4px 10px;border-radius:var(--radius-4);border:1px solid var(--color-border)">やめる</span><span style="padding:4px 10px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">複製する</span></div></div>
+  </DoDont>
+  <DoDont kind="dont" caption="複雑な操作や大きな表を入れない。横スクロールは避け、縦スクロールも減らす。">
+    <div style="width:220px;padding:16px;border-radius:var(--radius-12);background:var(--elevation-surface-overlay);box-shadow:var(--elevation-shadow-overlay);font:var(--font-caption)"><p style="font:700 var(--size-16)/1.4 var(--family-sans);margin:0 0 8px">設定</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2px">{Array.from({length: 25}).map(() => <span style="height:12px;background:var(--color-background-neutral)"></span>)}</div></div>
+  </DoDont>
+</Pair>
+
+### 1度に1つだけ開く
+
+ダイアログはページを覆う覆い（blanket）の上に、1つだけ出す。ダイアログから別のダイアログを開かない。使いにくく、混乱させる。中のリンクやボタンは、新しいタブで開くか、ダイアログを閉じてから進める。——Convention
+
+### ボタンは足元の右に置く
+
+足元のボタンは右に揃える。2つ以上あるときは、主ボタンを副ボタンの右に置く。左や中央に置くと、次にすることの流れが崩れる。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="右に揃え、主ボタンは右端。">
+    <div style="width:200px;display:flex;justify-content:flex-end;gap:8px;font:var(--font-ui)"><span style="padding:4px 10px;border-radius:var(--radius-4);border:1px solid var(--color-border)">やめる</span><span style="padding:4px 10px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">保存</span></div>
+  </DoDont>
+  <DoDont kind="dont" caption="左に置かない。主ボタンを副ボタンの左に置かない。">
+    <div style="width:200px;display:flex;justify-content:flex-start;gap:8px;font:var(--font-ui)"><span style="padding:4px 10px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">保存</span><span style="padding:4px 10px;border-radius:var(--radius-4);border:1px solid var(--color-border)">やめる</span></div>
+  </DoDont>
+</Pair>
+
+### 閉じ方をいくつも用意する
+
+見出しの閉じるボタンは必ず付ける。足元に「やめる」か「閉じる」が要るかは、場面で決める。——Convention
+
+## 詳細
+
+### 部品の構成
+
+次の4つで組む。——Convention
+
+- 見出し：ダイアログの題名を入れる。題名は h1 の見出しにする。ダイアログは、下のページとは別のものとして扱うため。
+- 閉じるボタン：見出しの中に置き、ダイアログを閉じる。
+- 本文：ダイアログの目的と、作業を終えるのに要る操作を置く。
+- 足元：主の行動と、やめる・閉じる手段を置く。
+
+### 種類は3つ
+
+重さを示すときは、題名と主ボタンの両方に同じ種類を付ける。——Convention
+
+| 種類 | 使う場面 |
+|---|---|
+| ふつう | 既定 |
+| 注意（warning） | 大きな変化を知らせる。行動の前に出すなら、進めたら何が起きるかをはっきり書き、別の道か、やめる手段を示す |
+| 危険（danger） | 続けると、壊れること、取り返しのつかないことが起きる。問題を説明し、次の一歩か別の道を示す |
+
+### 幅は名前で選ぶ
+
+幅は4つの名前から選ぶ。既定は中。画面いっぱいに広げる形（full screen）もある。その形でも、閉じるボタン付きの見出しを必ず置く。——Convention
+
+| 名前 | 幅 |
+|---|---|
+| 小（small） | 400px |
+| 中（medium） | 600px |
+| 大（large） | 800px |
+| 特大（x-large） | 968px |
+
+ダイアログは画面の大きさに合わせて変わる。中身を足すときも、決められた寸法を守る。——Convention
+
+### 高さは中身で決まる
+
+高さは中身で決まる。一定の高さを超えたら、本文だけがスクロールし、見出しと足元は動かない。ダイアログが開いている間、下のページはスクロールさせない。——Convention
+
+### 閉じ方
+
+閉じるまでページは操作できない。だから、マウスでもキーボードでも閉じられるようにする。——Convention
+
+- 見出しの閉じるボタンを押す
+- Esc キーを押す
+- ダイアログの外（覆いの上）を押す
+- 足元の「やめる」か「閉じる」を押す（任意）
+
+見出しの閉じるボタンを省くのは、ごくまれな場合だけ。省くと、アクセシビリティの決まりを破るおそれがある。——Convention
+
+### フォーカスの順
+
+キーボードや読み上げで使う人のために、フォーカスは筋の通った、予想できる順に動かす。——Standard
+
+1. 見出しの閉じるボタン。閉じるボタンがなければ題名、題名もなければダイアログの枠。
+2. 本文。入力欄などがあれば最初の操作できる要素。文だけなら、その文。
+3. 副ボタン（あれば）。
+4. 主ボタン。
+5. 閉じたら、ダイアログを開いたきっかけの要素に戻す。
+
+きっかけの要素が消えたとき（表の行を消すのを確かめるダイアログなど）は、ページの次のフォーカスできる要素に移す。何もしないとフォーカスはページの先頭に戻り、読み上げを使う人は元の場所までページ全体をたどり直すことになる。——Convention
+
+### 題名を必ず付ける
+
+だれにでも目的がわかるように、ダイアログには必ず題名を付ける。見えない名前だけ（label）で済ませるのは避ける。目で見る人に題名が見えなくなるため。——Convention
+
+### 色だけで重さを伝えない
+
+注意と危険のアイコンには、読み上げ用の名前を付ける。——Standard
+
+### 言葉の書き方
+
+短く、何が起きるかがわかる言葉にする。——Convention
+
+- 本文には、価値のある、関係する情報だけを書く。
+- ラベルには、選んだら何が起きるかがわかる動詞を使う。たとえば「利用者」ではなく「利用者を選ぶ」。
+- 主ボタンは題名に合わせる。題名が「〈リポジトリ名〉をフォークする」ならボタンは「リポジトリをフォーク」。題名が「テンプレートを選ぶ」ならボタンは「選ぶ」。
+
+### ほかの部品との使い分け
+
+- 少しの情報と操作 → 吹き出し（popup）
+- 新しい機能の案内や更新の知らせ → 独自のダイアログか[スポットライト](/design/components/spotlight/)（spotlight）
+- 大事な情報があること、作業を終えるのに行動が要ること → [文中の小さな知らせ](/design/components/inline-message/)（inline message）
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまの媒体では使わない。アプリを作るときに従う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| 幅 | 400 / 600 / 800 / 968px | 小 / 中 / 大 / 特大。既定は中 |
+| 上の余白 | 60px | 画面の幅が 480px 以上のとき。それより狭いと画面いっぱいになる |
+| 最大の高さ | 画面の高さ − 119px | |
+| 角の丸み | `--radius-12` 12px | Atlassian の `radius.xlarge` |
+| 面 | `--elevation-surface-overlay` `#FFFFFF` | Atlassian の `elevation.surface.overlay` |
+| 影 | `--elevation-shadow-overlay` `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | Atlassian の `elevation.shadow.overlay` |
+| 覆い | `--color-blanket` `#050C1F75` | Atlassian の `color.blanket` |
+| 見出しの余白 | 上と左右 `--space-6` 24px、下 `--space-4` 16px | |
+| 題名の文字 | 20px / 24px、太字 | Atlassian の `font.heading.medium` |
+| 本文の余白 | 左右 `--space-6` 24px | |
+| 足元の余白 | 上 `--space-4` 16px、下と左右 `--space-6` 24px | |
+| ボタンの間 | `--space-2` 8px | |
+
+## 根拠と出典
+
+- [Atlassian Design System — Modal dialog（Usage）](https://atlassian.design/components/modal-dialog/usage)：使う場面、部品の構成、閉じ方、フォーカスの順、ボタンの並べ方、言葉の書き方
+- [Atlassian Design System — Modal dialog（Examples）](https://atlassian.design/components/modal-dialog/examples)：3つの種類、幅、スクロール、フォーカスの戻し方
+- `@atlaskit/modal-dialog` 17.4.1、`@atlaskit/blanket` 16.4.6（npm）：寸法、余白、色のトークン
+- [WCAG 2.2 — 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)：フォーカスの順
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Modal dialog をトレースした |

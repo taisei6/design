@@ -2,7 +2,7 @@
 title: 色
 nav: Color
 lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System をそのまま使う。
-order: 5
+order: 6
 updated: 2026-12-02
 ---
 
@@ -47,6 +47,64 @@ updated: 2026-12-02
 | 意味のない色（accent） | ハイライトなど、色に意味を持たせないとき | `--color-background-accent-yellow-subtler` |
 
 意味のある場面で accent を使わない。accent はほかの accent と入れ替えても意味が変わらない色。——Convention
+
+### 表にない2つの役割
+
+Atlassian には、上の表のほかに2つの役割がある。反転（inverse）は、濃い地（`bold` の地）の上に置く文字・線・アイコンに使う。入力（input）は、入力欄に使う。——Convention
+
+### 色は3つの種類でできている
+
+色の段階（パレット）は3つの種類に分かれる。彩度のある色（青、緑、赤など）は、意味を持たせたり、目立たせたりするのに使う。無彩色（neutral）は、地、文字、形のほとんどに使い、ふつうは意味を持たない（使えないことを示す程度）。透明の色（alpha、tokens.css の `--neutral-*a`）は、下の地の色が透けるので、どの地や面の上でもなじむ。無彩色には、明るいとき用とダーク用の別々の段階がある。——Convention
+
+### 名前は「色・どこに・役割・強さ・状態」の順
+
+色の名前は `color` で始まり、次に塗る所（`background`、`text`、`border`、`icon`）、その後に役割、強さ、操作の状態が続く。たとえば `--color-background-danger-bold-hovered` は「危険の、濃い地の、マウスを重ねたとき」と読める。名前を読めば、使う所が分かる。——Convention
+
+### 強さは地との差の大きさ
+
+強さ（emphasis）は、ふつうの地（`--elevation-surface`）との差の大きさを表す。いちばん弱い `subtlest` から、いちばん強い `boldest` まである。強いほど差が大きく、目を引く。文字の3段（`text` → `text-subtle` → `text-subtlest`）も強さの段である。目立たせたい度合いで強さを選ぶ。——Convention
+
+### 濃い地の上は反転の色
+
+濃い地（`--color-background-brand-bold` など）の上の文字、線、アイコンは、反転の色（`--color-text-inverse` など）にする。濃い黄色の注意の地だけは白い文字では差が足りないので、専用の `--color-text-warning-inverse`（明るいとき `#292A2E`）を使う。濃い黄色の地は `--color-background-warning-bold`。——Convention
+
+### 操作の状態は、いまの状態に重ねる
+
+押せるものの状態は、マウスを重ねたとき（hovered）、押したとき（pressed）、選択中（selected）、フォーカス（focused）、使えない（disabled）の名前の付いた色で示す。hovered と pressed は一時的な状態なので、その要素のいまの状態（ふつう、選択中など）に合わせた hovered・pressed の色を使う。選択中の要素は、マウスを重ねても選択中と分かるままにする。——Convention
+
+選択を示すのは `selected` の名前の付いた色だけにする。リンク、ブランド、フォーカスの色で選択を示さない。——Convention
+
+アイコンには hovered・pressed の色がない。アイコンの状態は、後ろに薄い無彩色の地（`--color-background-neutral-subtle-hovered`、`--color-background-neutral-subtle-pressed`）を敷いて示す。——Convention
+
+### accent の強さと組み合わせ
+
+accent の地は4段（`subtlest`、`subtler`、`subtle`、`bolder`）、文字とアイコンは2段（ふつう、`bolder`）ある。地と文字は、次の組み合わせなら明るさの差が足りる。——Convention
+
+| 地 | 上に置ける文字・アイコン |
+|---|---|
+| `subtlest`、`subtler` | ふつう、`bolder` |
+| `subtle` | `bolder` |
+| `bolder` | 反転（`inverse`） |
+
+この組み合わせから外れるときは、明るさの差を自分で確かめる。——Standard
+
+### accent は同じ色どうしで組む
+
+accent の地に置く文字、アイコン、線は、地と同じ色の仲間から選ぶ。たとえば紫の地に緑の文字を置かない。色が混ざると、まとまりが崩れる。——Convention
+
+### 薄い accent の地には縁を付ける
+
+薄い accent の地（`subtler` など）で 3:1 の差が要るときは、同じ色の accent の線（`color.border.accent.*`）で縁を付ける。濃い地（`bolder`）は、それだけで差が足りる。グラフには accent ではなく、グラフ用の色（[図](../figures/)）を使う。——Convention
+
+### 黄色の accent は避ける
+
+黄色の accent は、文字やアイコンにすると差を出すために茶色に近くなる。黄色の代わりに橙などを使う。——Convention
+
+文中のハイライトの黄色（上の「文中のハイライト」）は地にだけ使い、文字はふつうの色のままなので、この決まりの対象にしない。——Draft
+
+### 色を言葉で呼ぶときは強さで呼ぶ
+
+色を選ぶ部品などで色に名前を付けるときは、「明るい青」「暗い青」ではなく、「薄い青」「濃い青」のように強さで呼ぶ（Atlassian の subtlest、subtler、subtle、bold）。明るいとダークで見え方が逆になり、「明るい・暗い」はどちらかで間違いになるため。名前は、色の見本だけでなく文字でも示す。——Convention
 
 ### 強調する語
 
@@ -101,13 +159,25 @@ updated: 2026-12-02
 | `--color-background-brand-bold` | `#1868DB` | `#669DF1` |
 | `--color-background-selected` | `#E9F2FE` | `#1C2B42` |
 | `--color-background-accent-yellow-subtler` | `#F5E989` | `#533F04` |
+| `--color-text-inverse` | `#FFFFFF` | `#1F1F21` |
+| `--color-background-neutral-subtle-hovered` | `#0515240F` | `#CECED912` |
+| `--color-background-neutral-subtle-pressed` | `#0B120E24` | `#E3E4F21F` |
 
 ほかの値は [tokens.css](/design/tokens.css) にある。
 
+濃い黄色の地とその上の文字、色分けの線は、次の名前で tokens.css にある。
+
+| 名前 | 明るいとき | ダーク | Atlassian の名前 |
+|---|---|---|---|
+| `--color-background-warning-bold` | `#FBC828` | `#FBC828` | `color.background.warning.bold` |
+| `--color-text-warning-inverse` | `#292A2E` | `#1F1F21` | `color.text.warning.inverse` |
+| `--color-border-accent-*` | 色ごとに違う（紫は `#AF59E1`） | 色ごとに違う（紫は `#BF63F3`） | `color.border.accent.*` |
+
 ## 根拠と出典
 
-- [Atlassian Design System — Color](https://atlassian.design/foundations/color)：役割、無彩色を先に、選択中とフォーカスを分ける、コントラスト
-- [Atlassian Design System — Accents](https://atlassian.design/foundations/color/accents)：意味のない色の使い方
+- [Atlassian Design System — Color](https://atlassian.design/foundations/color)：役割、無彩色を先に、選択中とフォーカスを分ける、コントラスト、色の3つの種類、名前の付け方、強さ、反転、操作の状態
+- [Atlassian Design System — Accents](https://atlassian.design/foundations/color/accents)：意味のない色の使い方、強さと組み合わせ、黄色を避ける、縁、同じ色どうし
+- [Atlassian Design System — Color picker swatches](https://atlassian.design/foundations/color/color-picker-swatches)：色を強さの言葉で呼ぶ
 - [Atlassian Design System — Design tokens](https://atlassian.design/foundations/tokens/design-tokens)：値ではなく意味で選ぶ
 - [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値
 - [WCAG 2.2 — 1.4.1 Use of Color、1.4.3 Contrast、1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/)：色だけに頼らない、明るさの差
@@ -118,3 +188,4 @@ updated: 2026-12-02
 |---|---|
 | 2026-12-02 | 初版。Atlassian Design System の色をそのまま使うことにした |
 | 2026-12-02 | 強調の語、まとまりの地、ハイライト、ダークモードを加えた |
+| 2026-12-02 | Atlassian の Color とその下のページから、まだ書いていなかった決まりを加えた（色の種類、名前の読み方、強さ、反転、操作の状態、accent の組み合わせ、色の呼び方） |

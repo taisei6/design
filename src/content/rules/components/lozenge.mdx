@@ -1,0 +1,145 @@
+---
+title: 状態のラベル
+nav: Lozenge
+lead: 状態や優先度のような、読む人の判断や行動を左右する属性を、目立つ小さな札で示す。
+order: 303
+group: Labels
+updated: 2026-12-02
+---
+import Label from '../../../components/Label.astro';
+import Example from '../../../components/Example.astro';
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+lozenge は、作業の状態（作業中、完了）、システムの状態（公開中、無効）、優先度（高、P1）、権限（鍵付き、読むだけ）、宣伝（新しい、試す）のような、大事な属性を示す札。目に留まりやすいので、意味を正確に、いつも同じように使う。
+
+<Example>
+  <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <Label kind="neutral">下書き</Label>
+    <Label kind="information">作業中</Label>
+    <Label kind="success">公開中</Label>
+    <Label kind="warning">要確認</Label>
+    <Label kind="danger">古い</Label>
+    <Label kind="discovery">新しい</Label>
+  </span>
+</Example>
+
+### 判断や行動を左右する属性にだけ使う
+
+優先順位、行動、解釈、理解に関わる属性なら lozenge。分類、まとまり、絞り込みのための説明だけなら、目立たない [タグ](/design/components/tag/) を使う。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="状態は lozenge。色と言葉で状態を示す。">
+    <span style="display:flex;gap:6px"><Label kind="information">作業中</Label><Label kind="success">完了</Label><Label kind="danger">止まっている</Label></span>
+  </DoDont>
+  <DoDont kind="dont" caption="分類に lozenge を使うと、状態の意味があるように見える。">
+    <span style="display:flex;gap:6px"><Label kind="success">色</Label><Label kind="danger">図</Label><Label kind="information">Web</Label></span>
+  </DoDont>
+</Pair>
+
+### 言葉で状態を書く
+
+色だけで状態を伝えない。ラベルの言葉そのものが状態を表すようにする。重い状態なら「遅れている」「止まっている」のように書く。——Standard
+
+### 意味の色と、意味のない色を使い分ける
+
+| 色の組 | 使う場面 |
+|---|---|
+| 意味の色（semantic、例：success） | 色が共通の意味を持つとき。作業の状態、危うさなど、定義のはっきりした状態 |
+| 意味のない色（accent、例：accent-red） | 色が意味を運ばないとき。ほとんどは、利用者が色と言葉を自分で選ぶ場合 |
+
+意味のある状態に、意味のない色を使わない。——Convention
+
+### 塗りのアイコンは要所だけ
+
+アイコンには線の版と塗りの版があるものがある。塗りは目を引くので、注目させたい状態だけに使う。たとえば、流れの終わりを示す「完了」や、急いで手当てが要る「遅れている」。塗りを使いすぎると、大事な状態が目立たなくなる。——Convention
+
+### 押させたいときは、別の部品を使う
+
+lozenge は押せない。押すと状態を切り替えるメニューが開くようなものが要るときは、lozenge dropdown trigger を使う。lozenge に自分で機能を足さない。——Convention
+
+## 詳細
+
+### 部位
+
+| 部位 | 内容 |
+|---|---|
+| ラベル | 属性を表す言葉。「順調」「止まっている」「ベータ」など |
+| アイコン（任意） | 意味のはっきりしたアイコンだけ。たとえば「順調」に右上向きの矢印 |
+| バッジ（任意） | ラベルを支える点数や指標。意味の色の lozenge にだけ付ける |
+
+意味のない色の lozenge にはバッジを付けない。lozenge とバッジで違う意味の色を混ぜない。——Convention
+
+### 意味の色は6つ
+
+| 種類 | 使う場面 | 言葉の例 |
+|---|---|---|
+| 中立（neutral） | 特別な意味のない一般の状態 | 既定、標準、無効、下書き |
+| 成功（success） | 前向きな状態 | 利用できる、完了、承認、解決、追加 |
+| 注意（warning） | 気をつけてほしい状態 | 保留、要確認、危うい、期限が近い |
+| 危険（danger） | 重大な、問題のある状態 | エラー、却下、失敗、止まっている、至急 |
+| 情報（information） | 知らせ、進行中の状態 | 作業中、変更あり、確認中、未完了 |
+| 新しいこと（discovery） | 新しい機能、更新、宣伝 | 新しい、ベータ、プレミアム、先行公開 |
+
+意味のない色は、赤、橙、黄、ライム、緑、青緑、青、紫、マゼンタ、灰の10。——Convention
+
+### 色は強さの順に使い分ける
+
+色の強さは大事さに合わせる。弱い順に、tag（縁だけ）、lozenge（薄い地）、注記の箱（薄い地の広い面）、主ボタン（濃い地）。——Convention
+
+### 言葉は短く、文頭だけ大文字
+
+最大の幅は 200px。超えると末尾が切れる。lozenge は押せず、切れた言葉を読む手段がないので、短い言葉にする。欧文は文頭と固有名詞だけを大文字にし、すべてを大文字にしない。——Convention
+
+### 形
+
+高さ 20px、角の丸み 4px、左右の余白 4px、文字 12px。——Convention
+
+広い場所向けのゆったりした版（spacious）は、高さ 32px、角の丸み 6px、左右の余白 12px、文字は本文の大きさ（14px、中くらいの太さ）。——Convention
+
+### 本文の中には置かない
+
+lozenge を文の途中に入れない。ページの題名の下や、表の列など、決まった場所に置く。Atlassian の Lozenge のページにはない決まり。Tag と Date label の決まりから広げた。——Draft
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+ページの状態（書きかけ、古いなど）を示すときだけ lozenge を使う。ページのタグは [タグ](/design/components/tag/) にする。——Draft
+
+### スライド
+
+スライドでは状態を lozenge で示す場面がほとんどない。示すときも、分類のタグとは形を分ける。——Convention
+
+### 印刷する文書
+
+白黒で刷っても伝わるよう、言葉で状態を書く決まりを必ず守る。——Draft
+
+## 値
+
+| 種類 | 地 | 縁 | 文字 |
+|---|---|---|---|
+| 中立 | `--color-background-neutral` | `--color-border` | `--color-text` |
+| 情報 | `--color-background-information-subtler` `#CFE1FD` | `--color-border-information-subtle` `#8FB8F6` | `--color-text-information-bolder` `#123263` |
+| 成功 | `--color-background-success-subtler` `#D3F1A7` | `--color-border-success-subtle` `#B3DF72` | `--color-text-success-bolder` `#37471F` |
+| 注意 | `--color-background-warning-subtler` `#FCE4A6` | `--color-border-warning-subtle` `#FBC828` | `--color-text-warning-bolder` `#693200` |
+| 危険 | `--color-background-danger-subtler` `#FFD5D2` | `--color-border-danger-subtle` `#FD9891` | `--color-text-danger-bolder` `#5D1F1A` |
+| 新しいこと | `--color-background-discovery-subtler` `#EED7FC` | `--color-border-discovery-subtle` `#D8A0F7` | `--color-text-discovery-bolder` `#48245D` |
+
+意味のない色の値（`color.background.accent.*.subtler` など）は、灰色と黄色の地（`--color-background-accent-gray-subtler`、`--color-background-accent-yellow-subtler`）と縁（`--color-border-accent-*`）のほかは tokens.css にまだない。使うときに足す。
+
+## 根拠と出典
+
+- [Atlassian Design System — Lozenge（Usage）](https://atlassian.design/components/lozenge/usage)：使いどころ、部位、tag との使い分け、色の組、塗りのアイコン、言葉の書き方、アクセシビリティ
+- [Atlassian Design System — Lozenge（Examples）](https://atlassian.design/components/lozenge/examples)：意味の色ごとの場面と言葉、ゆったりした版、最大の幅
+- [@atlaskit/lozenge 17.0.12](https://unpkg.com/@atlaskit/lozenge@17.0.12/dist/es2019/new/lozenge-base.js)：地・縁・文字の組み合わせ、形の値
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。「小さなラベル」のページから lozenge の決まり（見本、言葉で状態を書く、色の強さの順、形、本文に置かない、Wiki とスライドでの使い方、値）を移した |
+| 2026-12-02 | Atlassian の Lozenge をトレースした（使いどころ、部位、色の組、塗りのアイコン、押させたいとき、言葉の長さ、ゆったりした版） |

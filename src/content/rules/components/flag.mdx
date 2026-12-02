@@ -1,0 +1,161 @@
+---
+title: 隅に出る通知
+nav: Flag
+lead: 確認や軽い警告など、ほとんど操作の要らない知らせを、画面の左下に重ねて出す。
+order: 603
+group: Messaging
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+隅に出る通知（flag）は、何かが起きたあとに出る知らせ。画面の左下に、ほかの中身の上に重ねて出る。読む人の作業を止めずに知らせるのが役目だ。だから、短く、操作をほとんど求めない知らせに使う。
+
+### 出来事のあとの知らせに使う
+
+保存した、だれかが更新した、接続が切れた、など。何かが起きたことを伝える。——Convention
+
+### 種類は2つ：ふつうと濃い色
+
+| 種類 | 使う場面 | 閉じ方 |
+|---|---|---|
+| ふつう（default） | 出来事にもとづく一般の知らせ。最近の動きの通知など。会話や動きの一覧へすぐ飛べる。このときはアイコンの代わりにアバターを使う | 閉じるボタンで閉じる |
+| 濃い色（bold） | 成功、読み込み中、注意、エラーの知らせだけ。色で重さや大事さを強める | 閉じるボタンはない。問題が解決するまで、または期限が来るまで（成功のとき）残る |
+
+濃い色の通知は、閉じた形と開いた形を切り替えて、追加の情報を見せられる。——Convention
+
+<Example>
+  <div style="display:grid;gap:12px;width:100%;max-width:400px;font:var(--font-ui)">
+    <div style="display:flex;gap:16px;padding:16px;border-radius:var(--radius-8);background:var(--elevation-surface-overlay);color:var(--color-text);box-shadow:var(--elevation-shadow-overlay)">
+      <span aria-hidden="true" style="flex:none;width:24px;height:24px;border-radius:var(--radius-full);background:var(--color-background-discovery)"></span>
+      <div><p style="font-weight:700;margin:0">新しい版が公開された</p><p style="margin:4px 0 0">このページの新しい版が出た。再読み込みすると変更が見える。</p></div>
+    </div>
+    <div style="display:flex;gap:16px;padding:16px;border-radius:var(--radius-8);background:var(--color-background-success-bold);color:var(--color-text-inverse);box-shadow:var(--elevation-shadow-overlay)">
+      <span aria-hidden="true" style="flex:none;width:24px;text-align:center">✓</span>
+      <div><p style="font-weight:700;margin:0">タスクを作った</p><p style="margin:4px 0 0"><u>タスクを見る</u></p></div>
+    </div>
+  </div>
+</Example>
+
+### 大事な知らせは自動で消さない
+
+注意とエラー、そのほか見逃してはいけない知らせは、自動で消さない。読んで決めるのに時間がかかる人がいる。——Convention
+
+### 消える通知と消えない通知を混ぜない
+
+自動で消える通知と消えない通知を、同じ重なりに混ぜない。自動で消えたものは、もう読めなくなる。——Convention
+
+## 詳細
+
+### 部品の構成
+
+次の4つで組む。——Convention
+
+- アイコン（またはアバター）と題名：題名は、通知が出た理由を必ずまとめて言う。通知の幅を超える題名は折り返す。
+- 本文（任意）：何が起きたか、なぜ大事かなど、理解を助ける情報。5行を超えるとスクロールになるので、できるだけ短く。
+- 行動（任意）：通知の内容について行動するためのリンク。2つまで。
+- 閉じるボタン：ふつうの種類だけに付ける。
+
+### 種類と色
+
+ふつうの通知は面の色にする。濃い色の通知は、意味の色で地を塗る。色だけでなく、言葉でも重さを伝える。——Convention
+
+| 種類 | 地 | 文字 | 行動の形 |
+|---|---|---|---|
+| ふつう（normal） | 浮いた面（`--elevation-surface-overlay`） | ふつうの文字。アイコンは控えめな色 | リンク |
+| 情報（info） | 黒に近い地（`--color-background-neutral-bold`） | 白 | ボタン |
+| 成功（success） | 緑の濃い地 | 白 | ボタン |
+| 注意（warning） | 黄の濃い地 | 濃い文字 | ボタン |
+| エラー（error） | 赤の濃い地 | 白 | ボタン |
+
+情報の通知は、読み込み中を知らせるときにも使う。——Convention
+
+### 重なり方
+
+通知が複数あるときは、新しいものが上に積まれる。上の通知を閉じると、下の古い通知が上に来る。どの順に出すか、どれを優先するかをよく考える。モーダルダイアログが開いているときも、通知はその上に出す。——Convention
+
+### 長い知らせは別の部品にする
+
+長い知らせが要るときは、詳しいページへリンクするか、別の部品を使う（画面上部の帯、文中の小さな知らせ、モーダルダイアログ）。——Convention
+
+### 言葉の書き方
+
+種類ごとに書き方を変える。——Convention
+
+| 種類 | 書き方 |
+|---|---|
+| 情報 | 行動を求めない。役に立つこと、影響のあることを知らせ、すぐ作業に戻してあげる |
+| 注意 | 行動を求める前に出す。大きな変化の前が多い。相手の身になり、驚かせずに知らせる。進めたら何が起きるかをはっきり書き、できれば別の道を示す。すでに起きたことは注意ではなくエラーにする |
+| エラー | 問題と、次の一歩か別の道を示す。単純に、まっすぐ書く。技術の詳しい話で混乱させない。こちらの落ち度なら認め、相手を責めない |
+| 成功 | 結果を確かめさせて、先へ進ませる。何かを作った直後なら、それを見る手段を付ける |
+
+よく出る知らせほど短くする。大きな、まれな行動のあとの知らせは、少し遊びがあってよい。——Convention
+
+### アクセシビリティ
+
+- 題名と本文を短くする。拡大して読む人や、単語の長い言語で読む人にも読めるように。
+- 題名は h2 の見出しにする。支援技術を使う人が、通知へ移動しやすくなる。
+- 色だけで重さを伝えない。注意やエラーであることを、言葉でもはっきり書く。
+- 注意とエラーは行き止まりにしない。解決のために次に何をすればよいかを書く。
+- リンクの言葉は行き先がわかるものにする。「詳しく」ではなく「利用者の権限について」のように書く。
+
+上の5つは、だれでも読めて操作できるようにするための決まり。——Standard
+
+### ほかの知らせ方との使い分け
+
+全体の表は[注記の箱](/design/components/section-message/)にある。——Convention
+
+- データや機能が失われる重大な知らせ → [画面上部の帯](/design/components/banner/)（banner）
+- 大事な情報があること、行動が要ることを知らせる → [文中の小さな知らせ](/design/components/inline-message/)（inline message）
+- すぐに行動が要る重大な知らせ → [モーダルダイアログ](/design/components/modal-dialog/)（modal dialog）
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまの媒体では使わない。出来事に応じて出る部品なので、アプリを作るときに従う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| 幅 | 400px | 画面の幅が 560px 以下では、画面の幅いっぱいに下端に出す |
+| 位置 | 下から 48px、左から 80px | `@atlaskit/flag` 19.0.8 の既定 |
+| 内側の余白 | `--space-4` 16px | |
+| アイコンと文字の間 | `--space-4` 16px | |
+| 角の丸み | `--radius-8` 8px | Atlassian の `radius.large` |
+| 本文の高さ | 最大 100px（5行） | 超えるとスクロール |
+| 自動で消えるまで | 8秒 | 自動で消してよい通知だけ |
+| ふつうの面 | `--elevation-surface-overlay` `#FFFFFF` | Atlassian の `elevation.surface.overlay` |
+| 影 | `--elevation-shadow-overlay` `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | Atlassian の `elevation.shadow.overlay` |
+| ふつうのアイコン | `--color-icon-subtle` `#505258` | Atlassian の `color.icon.subtle` |
+| ふつうの行動（リンク） | `--color-link` `#1868DB` | |
+| 情報の地 | `--color-background-neutral-bold` `#292A2E` | Atlassian の `color.background.neutral.bold` |
+| 成功の地 | `--color-background-success-bold` `#5B7F24` | Atlassian の `color.background.success.bold` |
+| 注意の地 | `--color-background-warning-bold` `#FBC828` | Atlassian の `color.background.warning.bold` |
+| エラーの地 | `--color-background-danger-bold` `#C9372C` | Atlassian の `color.background.danger.bold` |
+| 濃い地の文字 | `--color-text-inverse` `#FFFFFF` | 注意だけは `--color-text-warning-inverse` `#292A2E` |
+| 濃い地のアイコン | `--color-icon-inverse` `#FFFFFF` | 注意だけは `--color-icon-warning-inverse` `#292A2E` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Flag（Usage）](https://atlassian.design/components/flag/usage)：2つの種類、部品の構成、重なり方、言葉の書き方、アクセシビリティ
+- [Atlassian Design System — Flag（Examples）](https://atlassian.design/components/flag/examples)：種類ごとの使い方、注意とエラーを自動で消さないこと
+- `@atlaskit/flag` 19.0.8（npm）：幅、位置、余白、色のトークン、自動で消えるまでの秒数
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+- [WCAG 2.2 — 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)：読む時間を奪わない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Flag をトレースした |

@@ -1,0 +1,155 @@
+---
+title: 空の状態
+nav: Empty state
+lead: 見せるものが何もないときに出し、次にできることを伝える。
+order: 602
+group: Messaging
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+import Pair from '../../../components/Pair.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+## よい使い方
+
+空の状態（empty state）は、ボードにタスクがない、受信箱を空にした、検索の結果がない、といったときに出る。画面全体に出すことも、パネルや表などの入れ物の中に出すこともある。何もない画面は、そのままだと行き止まりになる。だから、次にできることを示し、祝う・教える・知らせる機会にする。
+
+### 次の行動を示す
+
+次に何をすればよいかわかるボタンかリンクを入れる。ただし、ボタンを並べすぎない。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="関係のある行動を1つ示す。">
+    <div style="text-align:center;font:var(--font-ui)"><p style="font:700 var(--size-16)/1.4 var(--family-sans);margin:0 0 8px">この項目を見る権限がない</p><p style="margin:0 0 16px;color:var(--color-text-subtle)">管理者に権限を頼む。</p><span style="display:inline-block;padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">権限を頼む</span></div>
+  </DoDont>
+  <DoDont kind="dont" caption="ボタンが多いと、どれを押せばよいかわからない。">
+    <div style="text-align:center;font:var(--font-ui)"><p style="font:700 var(--size-16)/1.4 var(--family-sans);margin:0 0 16px">この項目を見る権限がない</p><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center"><span style="padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">権限を頼む</span><span style="padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">戻る</span><span style="padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">探す</span><span style="padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">報告する</span></span></div>
+  </DoDont>
+</Pair>
+
+### 見出しだけは必ず置く
+
+必須の部品は見出しだけ。見出しのない空の状態は作らない。見出しが合わない場面なら、ほかの部品か、独自の形を考える。——Convention
+
+### なぜ空なのかで口調を変える
+
+空になった理由をすべて洗い出し、それに合わせて書く。——Convention
+
+| 場面 | 口調 |
+|---|---|
+| 初めて開いた空のボード（白紙） | 励ます、教える |
+| すべてのタスクを終えた | 祝う。絵も祝うものにする |
+| 検索の結果がない | 中立。ただし次の一手を示して背中を押す |
+
+## 詳細
+
+### 部品の構成
+
+次の4つで組む。見出し以外は任意。——Convention
+
+- 絵（任意）：知らせの内容を、そのまま、または比喩で表す小さな絵（spot illustration）。
+- 見出し：いまの状態を短く言う。
+- 説明（任意）：そうなった理由と、次にすることを短く書く。役に立つ情報だけを足す。
+- ボタン（任意）：次の一歩か、知らせを閉じる手段。
+
+### ボタンは3つの段
+
+| 段 | 役割 |
+|---|---|
+| 主（primary） | いちばんよい次の一歩を勧める |
+| 副（secondary） | 別の一歩を勧める |
+| 3番目（tertiary） | 外部の資料や説明の文書へのリンク |
+
+主と副を並べるときは、副を左、主を右に置く。——Convention
+
+### 幅は2つ
+
+既定は広い方（464px）。小さな入れ物の中では狭い方（304px）にする。どちらも中央に揃える。——Convention
+
+<Example>
+  <div style="width:100%;display:grid;place-items:center">
+    <div style="max-width:304px;text-align:center;font:var(--font-ui)">
+      <div aria-hidden="true" style="width:96px;height:96px;margin:0 auto 24px;border-radius:var(--radius-full);background:var(--color-background-discovery)"></div>
+      <p style="font:700 var(--size-20)/24px var(--family-sans);margin:0 0 16px">まだページがない</p>
+      <p style="margin:0 0 24px;color:var(--color-text)">最初のページを作ると、ここに並ぶ。</p>
+      <span style="display:inline-block;padding:6px 12px;border-radius:var(--radius-4);background:var(--color-background-brand-bold);color:var(--color-text-inverse)">ページを作る</span>
+    </div>
+  </div>
+</Example>
+
+### 絵は小さく、合うものだけ
+
+絵は任意。入れるなら、次を守る。——Convention
+
+- 小さな絵（spot illustration）のための部品。大きな絵を縮めて入れない。縮めたくなったら、絵を入れるべきかを考え直す。
+- いまの作業と場面に合った絵にする。
+- 口調は中立かユーモアにする。否定的な絵にしない。
+- 比喩の絵は、文化や言語によって伝わらないことがある。
+- 絵は省いてよい。画面にほかの目立つ絵があるとき、場所が狭いときは省く。
+
+### 言葉の書き方
+
+言葉はできるだけ少なくする。多くの人は全部を読まず、拾い読みする。——Convention
+
+- 英語で書くときは、見出しを文頭だけ大文字（sentence case）にする。
+- ボタンの言葉は短く、動詞にする（「試す」「外す」「作る」など）。
+- 1つの画面に行動がいくつ出るかに気を付ける。
+- 空の状態は、教える機会になる。初めてその画面を見るときは特にそうだ。別の場所へ読みに行かせるのは、できるだけ避ける。避けられないときは、3番目のボタン（リンク）にする。
+
+### 読み込み中の印
+
+ボタンの横に、読み込み中の印（spinner）を出せる。——Convention
+
+### この部品が合わないとき
+
+とても狭い場所など、この部品が合わないときは、グリッドと文字の決まりに従って一から組む。見つからない（not found）などのエラーにも、この形を使ってよい。そのときはエラーの書き方に従い、合う絵を選ぶ。——Convention
+
+### アクセシビリティ
+
+だれでも読めて、たどれる言葉と絵にする。——Standard
+
+- 専門用語を避け、やさしい言葉で書く。
+- リンクの言葉は、行き先がわかるものにする。
+- 絵が意味を持つときは、代替テキストを付ける。飾りだけなら代替テキストを付けないか、絵を外す。
+
+見出しの段は、読む順で前後の見出しに合わせる。既定は h4。前に h3 か h4 がないときは、つながる段に変える。——Convention
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+検索の結果がないとき、まだページのないフォルダなどに使う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| 幅（広い） | 464px | Atlassian の cozy グリッドの6列 |
+| 幅（狭い） | 304px | 同じく4列 |
+| 上下の外側の余白 | `--space-12` 48px | Atlassian の `space.600` |
+| 絵の大きさ | 最大 160px × 160px | |
+| 絵の下 | `--space-6` 24px | |
+| 見出しの文字 | 20px / 24px、太字 | Atlassian の `font.heading.medium`。私たちの `--font-h3` と同じ大きさ |
+| 見出しの下 | `--space-4` 16px | |
+| 説明の下 | `--space-6` 24px | 説明は本文の文字 |
+
+## 根拠と出典
+
+- [Atlassian Design System — Empty state（Usage）](https://atlassian.design/components/empty-state/usage)：使う場面、部品の構成、絵の使い方、言葉の書き方、幅
+- [Atlassian Design System — Empty state（Examples）](https://atlassian.design/components/empty-state/examples)：ボタンの3つの段、見出しの段、読み込み中
+- `@atlaskit/empty-state` 12.2.5（npm）：余白、絵の最大の大きさ、ボタンの並び順
+- [WCAG 2.2 — 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)：絵の代替テキスト
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Empty state をトレースした |

@@ -1,0 +1,105 @@
+---
+title: 日付のラベル
+nav: Date label
+lead: 日付を示し、必要なら期限の状態も色とアイコンで伝える。
+order: 302
+group: Labels
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+日付のラベル（date label）は、日付をまわりの中身から区別して見せる札。押せない。期限が近い、過ぎた、という状態を一目で伝えられる。
+
+<Example>
+  <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:400 var(--size-12)/16px var(--family-sans)">
+    <span style="padding:2px 4px;border:1px solid var(--color-border-accent-gray-subtle);border-radius:var(--radius-4);color:var(--color-text)">29 Jul 2026</span>
+    <span style="padding:2px 4px;border:1px solid var(--color-border-warning-subtle);border-radius:var(--radius-4);color:var(--color-text-warning)">29 Jul 2026</span>
+    <span style="padding:2px 4px;border:1px solid var(--color-border-danger-subtle);border-radius:var(--radius-4);color:var(--color-text-danger)">29 Jul 2026</span>
+  </span>
+</Example>
+
+見本はアイコンを省いている。実際にはそれぞれの種類のアイコンを前に付ける。中立の縁は `--color-border-accent-gray-subtle`（Atlassian の `color.border.accent.gray.subtle`）。
+
+### 日付とその状態だけに使う
+
+日付のラベルには日付だけを入れる。作業の状態のようなほかのものには、lozenge を使う。——Convention
+
+### 押させたいときは、別の部品を使う
+
+日付のラベルは押せない。押すとカレンダーが開くような日付が要るときは、date label dropdown trigger を使う。日付のラベルに自分で機能を足さない。——Convention
+
+### 本文の中に置かない
+
+日付のラベルは、整理された UI の中で使う。本文や編集中の文の途中には入れない。——Convention
+
+### 状態のアイコンを外さない
+
+種類ごとに決まったアイコンがある。アイコンがないと、色だけで状態を見分けることになり、見分けられない人がいる。アイコンを外したり、意味の合わないアイコンに替えたりしない。——Standard
+
+## 詳細
+
+### 種類は3つ
+
+| 種類 | 使う場面 | アイコン |
+|---|---|---|
+| 中立（neutral） | 急がない日付。期限まで余裕のある先の日付など | カレンダー |
+| 注意（warning） | 近づいていて気をつけたい日付。もうすぐ来る期限など | 時計 |
+| 危険（danger） | 期限を過ぎた日付 | 注意の印 |
+
+### 部位
+
+| 部位 | 内容 |
+|---|---|
+| ラベル | 日付の文字 |
+| アイコン（任意） | 種類に合わせて自動で付く |
+
+### 長さ
+
+最大の幅は 180px。超えると末尾が「…」で切れる。切れないよう、短い日付の書き方を使う。——Convention
+
+### ゆったりした版
+
+フォームや詳細画面のように広い場所では、ゆったりした版（spacious）を使う。高さ 32px、角の丸み 6px、文字は本文の大きさになる。——Convention
+
+### 形
+
+角の丸み 4px、上下の余白 2px、左右の余白 4px、縁 1px、地なし、文字は小さな本文（12 / 16）。——Convention
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+ページの更新日のような日付は、本文の外の決まった場所に置く。期限の意味がない日付は中立だけを使う。——Draft
+
+### スライド
+
+締め切りや予定を示すときに使える。注意と危険の種類では、色だけでなくアイコンか言葉で状態を示す。——Draft
+
+### 印刷する文書
+
+スライドと同じ。白黒で刷っても伝わるよう、アイコンか言葉を残す。——Draft
+
+## 値
+
+| 種類 | 縁 | 文字 | 補足 |
+|---|---|---|---|
+| 中立 | `--color-border-accent-gray-subtle` `#B7B9BE` | `--color-text` | 縁は Atlassian の `color.border.accent.gray.subtle` |
+| 中立（ゆったり） | `--color-border` | `--color-text-subtle` | |
+| 注意 | `--color-border-warning-subtle` | `--color-text-warning` | |
+| 危険 | `--color-border-danger-subtle` | `--color-text-danger` | |
+| 角の丸み | `--radius-4`（ゆったりは `--radius-6`） | | |
+
+## 根拠と出典
+
+- [Atlassian Design System — Date label（Usage）](https://atlassian.design/components/date-label/usage)：使いどころ、部位、押せないこと、本文に置かないこと、アイコン
+- [Atlassian Design System — Date label（Examples）](https://atlassian.design/components/date-label/examples)：3つの種類とアイコン、ゆったりした版、最大の幅
+- [@atlaskit/date-label 1.3.0](https://unpkg.com/@atlaskit/date-label@1.3.0/dist/es2019/ui/date-label/index.js)：縁と文字の色、形の値
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Date label をトレースした |

@@ -1,0 +1,125 @@
+---
+title: 画面上部の帯
+nav: Banner
+lead: サイト全体にかかわる重大な知らせを、画面のいちばん上に出す。
+order: 601
+group: Messaging
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+画面上部の帯（banner）は消せない。出ている間ずっと、読む人の作業に割り込む。だから、本当に重大なときだけ使う。
+
+### 重大な知らせだけに使う
+
+データが失われる、機能が使えなくなる、サイト全体に関わる大事なことがある。そういう、使い続けることに響く知らせだけに使う。——Convention
+
+### 1度に1つだけ出す
+
+帯を並べない。閉じるボタンは付けない。要らなくなったときに消える。——Convention
+
+### 次にすることを示す
+
+何が起きているかを短く、はっきり書く。できるときは、解決のための行動（リンク）を添える。——Convention
+
+## 詳細
+
+### 種類は3つ
+
+| 種類 | 使う場面 | 見た目 |
+|---|---|---|
+| 注意（warning） | 既定。読む人に特定の行動をしてほしいとき。何かがうまくいかなくなりそうなとき | 黄の濃い地、濃い文字、アイコンあり |
+| 危険（error） | 重大なことが起き、すぐに対応が要るとき | 赤の濃い地、白い文字、アイコンあり |
+| お知らせ（announcement） | 管理者が、サイト全般について知らせるとき | 黒に近い地、白い文字、アイコンなし |
+
+<Example>
+  <div style="display:grid;gap:12px;width:100%;font:500 var(--size-14)/20px var(--family-sans)">
+    <div style="display:flex;align-items:center;gap:4px;height:48px;padding:0 12px;background:var(--color-background-warning-bold);color:var(--color-text-warning-inverse)"><span aria-hidden="true" style="width:24px;text-align:center">!</span><span>注意：6月30日までに支払い情報を登録してください。<a href="#" style="color:currentColor">支払い情報を登録</a></span></div>
+    <div style="display:flex;align-items:center;gap:4px;height:48px;padding:0 12px;background:var(--color-background-danger-bold);color:var(--color-text-inverse)"><span aria-hidden="true" style="width:24px;text-align:center">×</span><span>危険：障害が起きています。<a href="#" style="color:currentColor">稼働状況のページ</a></span></div>
+    <div style="display:flex;align-items:center;height:48px;padding:0 12px;background:var(--color-background-neutral-bold);color:var(--color-text-inverse)"><span>サイトの住所が変わります。<a href="#" style="color:currentColor">変更の内容</a></span></div>
+  </div>
+</Example>
+
+### アイコンは注意と危険だけ
+
+アイコンを付けるのは、注意と危険の2つだけ。お知らせにはアイコンを付けない。——Convention
+
+### 部品の構成
+
+次の3つで組む。——Convention
+
+- アイコン：注意か危険のアイコン。
+- 本文：問題の重さ、影響を受ける範囲、直すための行動を短く書く。
+- 行動（任意）：次にすることへのリンク。説明の文書へのリンクは新しいタブで開く。
+
+### 中身を押し下げて現れる
+
+帯は、下の中身を全体に押し下げながら現れる。中身の上に重ねない。——Convention
+
+### 1行に収める
+
+帯の幅を超えた文は、末尾が「…」で切れる。続きを読む方法はない。だから短く書く。折り返す長い文がどうしても要るときは、この部品を使わず、トークンで組む。——Convention
+
+### 言葉の書き方
+
+短く、責めない言葉にする。——Convention
+
+- 問題がすぐ伝わる、拾い読みできる短い言葉にする。
+- 原因がこちらにあるときは、こちらの問題として書く。読む人のせいに聞こえる書き方にしない。たとえば「お使いの接続に問題があります」ではなく「接続が切れました」とする。
+
+### アクセシビリティ
+
+色だけで重さを伝えない。注意と危険のアイコンには、読み上げ用の名前を付ける。——Standard
+
+帯は alert の役割（`role="alert"`）を持つ。支援技術は、いまの読み上げに割り込んでこれを伝える。フォーカスは移さない。支援技術を使う人には騒がしいので、とても大事な知らせだけに使う。フォーカスを移したい帯や、割り込まなくてよい帯は、この部品ではなくトークンで組む。——Convention
+
+### ほかの知らせ方との使い分け
+
+強さは範囲と重さで決める。全体の表は[注記の箱](/design/components/section-message/)にある。——Convention
+
+- 確認や軽い知らせで、ほとんど操作が要らないもの → [隅に出る通知](/design/components/flag/)（flag）
+- ある場所に大事な情報があること、行動が要ることを知らせる → [文中の小さな知らせ](/design/components/inline-message/)（inline message）
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまは使わない。サイト全体に関わる重大な知らせ（移転、公開の停止など）が出たときだけ、本文の上に置く。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| 高さ | 48px | 1行に固定 |
+| 内側の余白 | `--space-3` 12px | Atlassian の `space.150` |
+| アイコンと文字の間 | `--space-1` 4px | Atlassian の `space.050` |
+| アイコンの枠 | 24px × 24px | |
+| 文字 | 14px / 20px、太さ 500 | Atlassian の `font.body` と `font.weight.medium`。リンクは下線付きで、文字と同じ色 |
+| 注意の地 | `--color-background-warning-bold` `#FBC828` | Atlassian の `color.background.warning.bold` |
+| 注意の文字とアイコン | `--color-text-warning-inverse` `#292A2E` | Atlassian の `color.text.warning.inverse` |
+| 危険の地 | `--color-background-danger-bold` `#C9372C` | Atlassian の `color.background.danger.bold` |
+| お知らせの地 | `--color-background-neutral-bold` `#292A2E` | Atlassian の `color.background.neutral.bold` |
+| 危険・お知らせの文字とアイコン | `--color-text-inverse` `#FFFFFF` | |
+
+## 根拠と出典
+
+- [Atlassian Design System — Banner（Usage）](https://atlassian.design/components/banner/usage)：使う場面、部品の構成、alert の役割、言葉の書き方
+- [Atlassian Design System — Banner（Examples）](https://atlassian.design/components/banner/examples)：3つの種類、文の切れ方
+- `@atlaskit/banner` 15.3.5（npm）：高さ、余白、色のトークン
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Banner をトレースした |

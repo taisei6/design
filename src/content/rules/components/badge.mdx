@@ -1,0 +1,119 @@
+---
+title: 数のバッジ
+nav: Badge
+lead: 件数や指標などの数を、小さな札で示す。
+order: 301
+group: Labels
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+バッジ（badge）は、数を示すための札。数以外の状態は lozenge、分類は tag に任せる。色には意味があるので、意味どおりに選ぶ。
+
+<Example>
+  <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:400 var(--size-12)/16px var(--family-sans)">
+    <span style="display:inline-flex;justify-content:center;min-width:24px;padding:0 4px;border-radius:var(--radius-2);background:var(--color-background-danger-subtler);color:var(--color-text-danger-bolder)">-25</span>
+    <span style="display:inline-flex;justify-content:center;min-width:24px;padding:0 4px;border-radius:var(--radius-2);background:var(--color-background-warning-subtler);color:var(--color-text-warning-bolder)">0.5</span>
+    <span style="display:inline-flex;justify-content:center;min-width:24px;padding:0 4px;border-radius:var(--radius-2);background:var(--color-background-success-subtler);color:var(--color-text-success-bolder)">+10</span>
+    <span style="display:inline-flex;justify-content:center;min-width:24px;padding:0 4px;border-radius:var(--radius-2);background:var(--color-background-information-subtler);color:var(--color-text-information-bolder)">2.3K</span>
+    <span style="display:inline-flex;justify-content:center;min-width:24px;padding:0 4px;border-radius:var(--radius-2);background:var(--color-background-discovery-subtler);color:var(--color-text-discovery-bolder)">8</span>
+  </span>
+</Example>
+
+### 中身は数だけ
+
+ラベルには数だけを入れる。前に「+」「−」を付けると増減を表せる。後ろに「d」（日）、「K」（千）、「M」（百万）を付けると略記になる。——Convention
+
+### 色は意味どおりに選ぶ
+
+色はそれぞれ決まった意図を持つ。たとえば危険（danger）は、削除、取り除き、重大な情報。意味の違う色を使うと、読む人が迷い、アプリごとに見え方がばらつく。——Convention
+
+### 濃いバッジは、とても大事なものだけ
+
+濃い色（bold）のバッジは目立つ。上部のナビゲーションの未読の通知数のように、本当に目立たせたいものだけに使う。lozenge の横に並ぶような、ほかのラベルより二次的な数には使わない。——Convention
+
+### 何の数かがわかるようにする
+
+バッジは、ラベルや1つの項目と並べて置く。何の数かわからないバッジだけを並べない（ツールチップで説明するときを除く）。——Convention
+
+## 詳細
+
+### 部位
+
+| 部位 | 内容 |
+|---|---|
+| ラベル | 数だけ |
+| 文字や記号（任意） | 前に「+」「−」、後ろに「d」「K」「M」 |
+
+### 色の種類
+
+ふつうの色が6つ、濃い色が5つ、反転が1つある。——Convention
+
+| 種類 | 使う場面 |
+|---|---|
+| 中立（neutral、既定） | 意味を持たない一般の数 |
+| 情報（information） | 新しい情報や更新に目を向けたいとき、知らせたい数 |
+| 成功（success） | よい値や追加。コードに足された文字数、伸びの指標など |
+| 危険（danger） | 悪い値、取り除き、重大な数。コードから消された文字数など |
+| 注意（warning） | 気をつけてほしい数。保留中の操作など |
+| 新しいこと（discovery） | 新しい機能や、探るための情報 |
+| 濃い色（informationBold ほか5つ） | 通知数のように、とても目立たせたい数 |
+| 反転（inverse） | 濃い地の上 |
+
+### 上限
+
+数が上限を超えると、上限の数に「+」を付けて出す。既定の上限は 99（「99+」）。上限をなくすこともできる。——Convention
+
+### アクセシビリティ
+
+数の区切り方は国や地域で違う。アプリの国際化の仕組みかブラウザの機能を使い、読む人の地域の書き方で出す。——Convention
+
+### 形
+
+角の丸み 2px、最小の幅 24px、左右の余白 4px、文字は小さな本文（12 / 16）。——Convention
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+件数を示すときに使う（一覧の項目数など）。何の数かがわかる言葉の横に置く。——Draft
+
+### スライド
+
+数を札で示すときは、色の意味の決まりを守る。増減は「+」「−」と色の両方で示す。——Draft
+
+### 印刷する文書
+
+色だけに頼らず、「+」「−」の記号で増減を示す。——Draft
+
+## 値
+
+| 種類 | 地 | 文字 | 補足 |
+|---|---|---|---|
+| 中立 | `--color-background-accent-gray-subtler` `#DDDEE1` | `--color-text` | 地は Atlassian の `color.background.accent.gray.subtler` |
+| 情報 | `--color-background-information-subtler` | `--color-text-information-bolder` | |
+| 成功 | `--color-background-success-subtler` | `--color-text-success-bolder` | |
+| 注意 | `--color-background-warning-subtler` | `--color-text-warning-bolder` | |
+| 危険 | `--color-background-danger-subtler` | `--color-text-danger-bolder` | |
+| 新しいこと | `--color-background-discovery-subtler` | `--color-text-discovery-bolder` | |
+| 濃い情報 | `--color-background-information-subtle` `#8FB8F6` | `--color-text-information-bolder` | 地は Atlassian の `color.background.information.subtle` |
+| 濃い成功 | `--color-background-success-subtle` `#B3DF72` | `--color-text-success-bolder` | 地は Atlassian の `color.background.success.subtle` |
+| 濃い危険 | `--color-background-danger-subtle` `#FD9891` | `--color-text-danger-bolder` | 地は Atlassian の `color.background.danger.subtle` |
+| 濃い注意 | `--color-background-warning-bold` `#FBC828` | `--color-text-warning-bolder` | 地は Atlassian の `color.background.warning.bold`。ダークでは `--color-background-warning-subtle`（`color.background.warning.subtle`）に替わる |
+| 濃い新しいこと | `--color-background-discovery-subtle` `#D8A0F7` | `--color-text-discovery-bolder` | 地は Atlassian の `color.background.discovery.subtle` |
+| 反転 | `--elevation-surface` | `--color-text` | |
+| 角の丸み | 2px（`--radius-2`） | | Atlassian の `radius.xsmall` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Badge（Usage）](https://atlassian.design/components/badge/usage)：中身、色、濃い色の使いどころ、何の数かを示すこと、数の書き方
+- [Atlassian Design System — Badge（Examples）](https://atlassian.design/components/badge/examples)：色ごとの場面、上限
+- [@atlaskit/badge 22.0.1](https://unpkg.com/@atlaskit/badge@22.0.1/dist/es2019/badge-new.js)：色の組み合わせと形の値
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Badge をトレースした |

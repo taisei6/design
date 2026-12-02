@@ -2,8 +2,8 @@
 title: ボタン
 nav: Button
 lead: 押すと、その場で何かが起きる部品。保存する、送る、開くなどの動作に使う。
-order: 3
-group: Actions
+order: 101
+group: Forms and inputs
 updated: 2026-12-02
 ---
 import Button from '../../../components/Button.astro';
@@ -17,7 +17,7 @@ import DoDont from '../../../components/DoDont.astro';
 
 ### 主ボタンは1つの区画に1つ
 
-主ボタンが2つ以上あると、どちらも目立ち合って、次に何をするかが伝わらない。——Convention
+主ボタンが2つ以上あると、どちらも目立ち合って、次に何をするかが伝わらない。ただし、どの画面にも主ボタンが要るわけではない。——Convention
 
 <Pair>
   <DoDont kind="do" caption="主ボタンは1つ。もう1つは控えめな形にする。">
@@ -32,11 +32,36 @@ import DoDont from '../../../components/DoDont.astro';
 
 その場で何かが起きるならボタン、別のページへ行くならリンクにする。見た目が似ていても、役割を混ぜない。支援技術はボタンとリンクを別のものとして読み上げる。——Standard
 
+ボタンは、いまのページの中の何かに効く動作に使う（フォームを送る、再生する、ダイアログを閉じるなど）。リンクは、別のページやページの中の場所へ移り、URL が変わる。——Convention
+
+### ボタンを押せなくしない
+
+特にフォームでは、ボタンを押せない状態（disabled）にしない。押せるままにして、何をすれば先へ進めるかを確かめの文や誤りの文で伝える。押せないボタンは、なぜ押せないのかを伝えない。タブキーで止まらず、マウスを重ねても押しても反応しないので、使えない人が出る。——Convention
+
+<Pair>
+  <DoDont kind="do" caption="押せるままにして、押したら足りない項目を知らせる。">
+    <span style="display:flex;gap:6px"><Button variant="primary" size="sm">送る</Button></span>
+  </DoDont>
+  <DoDont kind="dont" caption="送るボタンを押せなくすると、どうすれば進めるかがわからない。">
+    <span style="display:flex;gap:6px;opacity:var(--opacity-disabled)"><Button variant="primary" size="sm">送る</Button></span>
+  </DoDont>
+</Pair>
+
 ## 詳細
+
+### 部分
+
+ボタンは、ラベルと押せる範囲でできる。ラベルの前か後ろにアイコンを付けられる。——Convention
+
+| 部分 | 役割 |
+|---|---|
+| ラベル | 押すと何が起きるかを、動詞で書く |
+| ボタン | 押せる範囲 |
+| アイコン（任意） | たいていのボタンには要らない。意味がはっきり定まったアイコンのときだけ付ける |
 
 ### 種類
 
-役割の強さで3つに分ける。危険な動作（消すなど）は、色の役割を決めるときに加える。
+役割の強さで3つに分ける。——Convention
 
 <Example code={`<Button variant="primary">主ボタン</Button>\n<Button>副ボタン</Button>\n<Button variant="ghost">控えめ</Button>`}>
   <Button variant="primary">主ボタン</Button>
@@ -44,9 +69,47 @@ import DoDont from '../../../components/DoDont.astro';
   <Button variant="ghost">控えめ</Button>
 </Example>
 
+| 種類 | 使う場面 |
+|---|---|
+| 主ボタン（primary） | フォームを送る、その区画でいちばん大事な動作 |
+| 副ボタン（default） | 主でない、たいていの動作 |
+| 控えめ（subtle） | 主ボタンと組にする二番目の動作。ツールバーや並んだボタンのように、押せることがすでに明らかな場所でだけ使う |
+
+このほかに、意味を持つ種類が3つある。危険な動作（消すなど）は、色の役割を決めるときにこれを加える。——Convention
+
+| 種類 | 使う場面 |
+|---|---|
+| 注意（warning） | 大きな変化やデータの損失を招くかもしれない動作の確認。確認のダイアログでよく使う |
+| 危険（danger） | 消すなど、取り返しのつかない動作の最後の確認 |
+| 新しいこと（discovery） | 新しい体験へ誘う動作 |
+
+Atlassian には AI の機能（Rovo）専用の種類もあるが、私たちは使わない。——Draft
+
+### 状態
+
+状態は3つある。——Convention
+
+| 状態 | 見せ方 |
+|---|---|
+| 押せない（disabled） | 薄く見え、反応しない。できるだけ使わない |
+| 選んだ（selected） | 選んでいることを示す |
+| 読み込み中（loading） | ラベルの代わりにくるくる回る印（Spinner）を出す。そのあいだは押せない |
+
+### 押せないボタンにヒントを付けない
+
+押せないボタンにヒント（Tooltip）を付けない。ヒントは、端末や支援技術によっては出せない。押せないものに付けてはいけない。——Convention
+
+ヒントに書こうとした情報は、次の順で考える。——Convention
+
+- 使うのに欠かせない情報なら、ヒントに隠さない。ヒントは見つけにくく、スマホでは見られない。
+- 読んでも次にできることがない情報なら、見せなくてよいかを考える。
+- それでも要るなら、補足の文など、誰にでも届く文で見せる。次の操作へのリンクも置ける。
+
 ### 大きさ
 
 ふだんは 32。画面の主な動作は 40。指で押すスマホの主な動作は 48 のピル形にする。——Draft
+
+Atlassian のボタンは、ふつう（32px）と詰めた形（24px）の2つである。詰めた形は、表の中など狭い場所に使う。押しやすく、かつ目立ちすぎない大きさを、置く場所に合わせて選ぶ。——Convention
 
 <Example code={`<Button size="sm">保存</Button>\n<Button>保存</Button>\n<Button size="lg">保存</Button>\n<Button size="touch">保存する</Button>`}>
   <Button variant="primary" size="sm">保存</Button>
@@ -55,7 +118,41 @@ import DoDont from '../../../components/DoDont.astro';
   <Button variant="primary" size="touch">保存する</Button>
 </Example>
 
+### 横いっぱいに広げる
+
+親の箱の幅いっぱいにボタンを広げられる。ログインのフォームで使う。——Convention
+
+### アイコン
+
+ラベルの前か後ろにアイコンを置ける。アイコンだけのボタンは、アイコンボタン（Icon button）という別の部品にする。——Convention
+
+### ラベルを省略しない
+
+ラベルが「…」で切れることは、できるだけ避ける。切れるときも、全文を読む手段を必ず用意する。——Convention
+
+### 寄せ方と並べ方
+
+主ボタンの位置は、ボタンのまとまりの寄せ方に合わせる。右寄せなら主ボタンを右に、左寄せなら主ボタンを左に置く。——Convention
+
+| 寄せ方 | 使う場面 | 理由 |
+|---|---|---|
+| 右寄せ | 1つの作業に集中させる画面、続けて行う作業（初めて使う人への案内など）、ダイアログ | 文が少ない画面では、目が Z の形に動き、最後に大事な動作で止まる |
+| 左寄せ | 1ページのフォーム、内容の多いページ全体の作業、カード | 内容の多いページでは、目が F の形に動き、左から重要な順に読む |
+| 中央寄せ | ログインのフォーム、機能の紹介のダイアログ | Atlassian の例外 |
+
+### ラベルの書き方
+
+- 短くし、句読点を付けない。英語なら冠詞（a、the）を省く。——Convention
+- 動詞から始め、何に対する動作かを書く。できれば中身に合わせて具体的にする。——Convention
+- 何が起きるかわからない、あいまいな言葉にしない。ダイアログを読まないと押せなくなるため。——Convention
+- 同じ画面の題名や文と、同じ言葉を使う。同じ動作を別の言葉で呼ばない。——Convention
+- 英語なら文の形の大文字（最初の語と固有名詞だけ大文字）にする。すべての語の頭を大文字にしたり、全部を大文字にしたりしない。——Convention
+
 ## 媒体ごとの違い
+
+### Web・Wiki
+
+このルールブックでは、見本の中でだけボタンを使う。Wiki もほとんど使わない。使うときはこのページの決まりに従う。キーボードで選んだときは、全体の決まりのフォーカスの枠（Focus ring）が付く。——Draft
 
 ### スマホ
 
@@ -69,16 +166,23 @@ import DoDont from '../../../components/DoDont.astro';
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--button-height` | 24 / 32 / 40 / 48px | sm / md / lg / touch |
-| `--button-radius` | 4 / 6 / 8px / 完全な丸み | 大きさに合わせる |
-| `--button-font-size` | 12 / 14 / 16 / 16px | 太さは 500 |
+| `--button-height` | 24 / 32 / 40 / 48px | sm / md / lg / touch。Atlassian はふつう 32px（2rem）、詰めた形 24px（1.5rem） |
+| `--button-radius` | 4 / 6 / 8px / 完全な丸み | 大きさに合わせる。Atlassian は `radius.small` 4px、`radius.medium` 6px、`radius.full` を使う |
+| `--button-font-size` | 12 / 14 / 16 / 16px | 太さは 500（Atlassian の `font.weight.medium`） |
 | `--color-background-brand-bold` | `#1868DB`（マウスを重ねると `#1558BC`、押すと `#144794`） | 主ボタンの面。Atlassian の `color.background.brand.bold` |
 | `--color-border` | `#0B120E24` | 副ボタンの縁（面は透明） |
 | `--color-border-focused` | `#4688EC`・2px | キーボードで選んだときの枠 |
+| `--color-background-warning-bold` | `#FBC828`（`#FCA700`、`#F68909`） | 注意のボタンの面。文字は `--color-text-warning-inverse` `#292A2E` |
+| `--color-background-danger-bold` | `#C9372C`（`#AE2E24`、`#872821`） | 危険のボタンの面。文字は `--color-text-inverse` |
+| `--color-background-discovery-bold` | `#964AC0`（`#803FA5`、`#673286`） | 新しいことのボタンの面。文字は `--color-text-inverse` |
+
+注意・危険・新しいことの行のかっこの中は、マウスを重ねたとき、押したときの値（明るいとき）。
 
 ## 根拠と出典
 
-- [Atlassian Design System — Button](https://atlassian.design/components/button/usage)：主ボタンは1つ、よい例・悪い例の見せ方
+- [Atlassian Design System — Button（Usage）](https://atlassian.design/components/button/usage)：主ボタンは1つ、よい例・悪い例の見せ方、押せなくしない、ヒント、寄せ方、ラベルの書き方
+- [Atlassian Design System — Button（Examples）](https://atlassian.design/components/button/examples)：種類、状態、詰めた形、横いっぱい、アイコン、省略
+- `@atlaskit/button` 25.8.6 と `@atlaskit/tokens` 20.15.0：高さ、角の丸み、色の値
 - [Vercel Geist — Button](https://vercel.com/geist/button)：大きさ 32・36・40 と角の丸み
 - [Apple HIG — Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)：押せる範囲 44pt
 - [WCAG 2.2 — 2.5.8 Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)：押せる範囲の最低限
@@ -89,3 +193,4 @@ import DoDont from '../../../components/DoDont.astro';
 |---|---|
 | 2026-12-02 | 初版（ルールブックの型の見本として書いた） |
 | 2026-12-02 | 色を Atlassian の値にした（主ボタンは青、副ボタンは縁だけ） |
+| 2026-12-02 | Atlassian の Button をトレースして足した。部分、意味を持つ3種類、状態、押せなくしない、ヒント、詰めた形、横いっぱい、アイコン、省略、寄せ方、ラベルの書き方 |

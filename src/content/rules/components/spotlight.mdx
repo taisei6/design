@@ -1,0 +1,166 @@
+---
+title: スポットライト
+nav: Spotlight
+lead: 画面の一部を指し示して、新しい機能や大事な変化を教える。
+order: 606
+group: Messaging
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+スポットライト（spotlight）は、ボタンやアイコンなど画面の一部に目を向けさせ、大事な機能や作業の流れを教える。初めての人の案内、機能の発見、大事な変化の紹介に向く。ただし多いと疲れさせる。頻繁に要るなら、スポットライトを足すより、画面そのものを簡単にする。
+
+### 新しいことを教えるときだけ使う
+
+教える、新しいことを紹介する、のどちらかに使う。売り込み（upsell）や、取引のための知らせには使わない。——Convention
+
+### 1つで済ませる
+
+理想は、軽い1段だけのスポットライト。情報を詰め込みすぎないよう、1つに収める努力をする。——Convention
+
+### 案内は3段まで
+
+何段かで画面の複数の場所を指す案内（tour）は、なるべく避ける。作る前に、段をまとめるか、なくせないかを考える。どうしても要るときは、次を守る。——Convention
+
+- 3段まで。
+- 筋の通った順にする。
+- 1つの画面の中に収める。
+- 2段目から「戻る」を付ける。
+- 何段目かを示す。
+
+### ほかの部品から呼ばれたときは、段の数と「戻る」を付けない
+
+ほかの部品から開いたスポットライトは、流れの2段目にあたる。それでも段の数と「戻る」は付けない。たとえば、通知（flag）の「見せて」から開き、その場で機能を見せる。帯（banner）から開き、メニューを開いてみせる。——Convention
+
+## 詳細
+
+### 使う場面
+
+| 場面 | 内容 |
+|---|---|
+| 初めての人の案内（onboarding） | 初めて使う人を、欠かせない機能と流れへ導く |
+| 機能の発見（feature discovery） | いま使っている人に、新しい機能や変わった機能を知らせる |
+| ほかの流れからの続き | ほかの部品から開き、知らせの中身をその場で詳しく見せる。画面の部品を開いてみせてもよい |
+
+### 部品の構成
+
+| 部品 | 必須か | 決まり |
+|---|---|---|
+| 見出し | 必須 | 英語で27字まで |
+| 矢印 | 必須 | 指している画面の部品を示す。左・右（始め・終わり）、上・下（始め・中央・終わり）に付けられる |
+| 画像・動画 | 任意 | 画像、GIF、動画。295px × 135px |
+| 本文 | 必須 | 英語で75字まで |
+| 段の数 | 案内のときだけ必須 | 案内でだけ使う |
+| 閉じるボタン | 必須 | 右上に置く |
+| 主の行動 | 必須 | 下の言葉の書き方に従う |
+| 副の行動 | 案内のときは必須 | 前の段へ「戻る」ためにだけ使う |
+
+字数は英語での上限。日本語での上限は Atlassian に書いていない。——Convention
+
+<Example>
+  <div style="width:295px;display:flex;flex-direction:column;gap:8px;padding:8px 0 12px;border-radius:var(--radius-8);background:var(--color-background-neutral-bold);color:var(--color-text-inverse);box-shadow:var(--elevation-shadow-overflow);font:var(--font-ui)">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 16px"><span style="font-weight:700">ページをすばやく探す</span><span aria-hidden="true">×</span></div>
+    <p style="margin:0;padding:0 16px">検索窓に題名の一部を入れると、候補が出る。</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 16px"><span style="color:var(--color-text-inverse)">1/3</span><span style="padding:2px 8px;border-radius:var(--radius-4);border:1px solid var(--color-border-accent-gray);color:var(--color-text-inverse)">次へ</span></div>
+  </div>
+</Example>
+
+### 画像や動画は、複雑な機能だけに使う
+
+画像や動画は、複雑な機能の説明をわかりやすくするときだけ使う。単純なら文字だけにし、気を散らさない。理解に要る負担の大きさで、どこまで使うかを決める。——Convention
+
+| 機能の複雑さ | 使うもの |
+|---|---|
+| 低い | 文字だけ。画面を見ればわかる単純な機能 |
+| 中くらい | 見どころがはっきりした1枚の絵。操作は単純だが、見本の絵がないと伝わらない機能 |
+| 高い | 複数の絵か、短い動画（GIF、MP4） |
+
+### 絵の色
+
+色は少なく、単純にする。——Convention
+
+- 絵の背景は単色にして、大事な部品に目を向けさせる。
+- 1つの絵に使う色は3色まで。
+- 濃淡で奥行きを出してよいが、段を増やしすぎない。
+
+Atlassian は製品のまとまりごとに背景の色を決めているが、私たちには当てはまらないので写さない。——Draft
+
+### 位置は動かない
+
+スポットライトの位置は固定で、スクロールしても、画面からはみ出しても変わらない。全体が見える位置を選ぶ。矢印もスポットライトも、ブラウザの端で切れないようにする。——Convention
+
+### 覆いも閉じ込めもしない
+
+スポットライトは、覆い（blanket）を敷かず、スクロールも止めず、フォーカスも閉じ込めない。読む人を無理に引き込まず、興味があれば自分から見られるようにするため。——Convention
+
+### 言葉の書き方
+
+うまくいったスポットライトは、数秒でわかる。短く、拾い読みでき、要ることだけを伝える。——Convention
+
+- いちばん関係のある情報を先に出す。もっと説明が要るなら、学ぶための道を示す。
+- そのとき画面に見えていないものの話をしない。
+
+| 部品 | 書き方 |
+|---|---|
+| 見出し | 動詞で始める。意図をはっきり伝える。告知より利点を言う。合う場面では「あなたの」と相手に向ける |
+| 本文 | 短く、まっすぐ。何の役に立つかを書く |
+| 主の行動 | 英語で、1段なら24字まで、案内なら15字まで。次の行動がすぐわかる言葉にする。閉じるだけなら「完了」。別の画面へ移るなら行き先を言う（「Jira へ」）。画面の部品を開くなら、そう書く。詳しい情報へ移るなら「詳しく見る」。案内は「次へ」で始めて「完了」で終える |
+| 副の行動 | 案内の「戻る」だけに使う |
+
+### アクセシビリティ
+
+名前を付け、切らさず、動きで妨げない。——Standard
+
+- 見出しを、スポットライトの名前として読み上げる。
+- 中身を短くし、じゃまになる動きを避ける。
+- 矢印とスポットライトが、ブラウザの端で切れないようにする。
+
+フォーカスは次のように動かす。——Convention
+
+- 1段だけのとき、または案内の1段目：指している要素のすぐあとからタブが始まる。何を指しているかがわかるように。最初は右上の閉じるボタン。
+- 案内の2段目と3段目：1段目を閉じるボタンで閉じた場合を除き、スポットライトがフォーカスを取って話を続ける。終わったら、指している要素にフォーカスを戻し、その操作ができるようにする。
+- 閉じるボタンは、スポットライトの中で最初にフォーカスできる要素にする。
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまの媒体では使わない。アプリを作るときに従う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| 幅 | 295px | |
+| 画像・動画 | 295px × 135px | 狭い画面でも正しく並ぶ大きさ |
+| 地 | `--color-background-neutral-bold` `#292A2E` | Atlassian の `color.background.neutral.bold` |
+| 文字 | `--color-text-inverse` `#FFFFFF` | |
+| 見出しの文字 | 14px / 20px、太字 | Atlassian の `font.heading.xsmall` |
+| 角の丸み | `--radius-8` 8px | Atlassian の `radius.large` |
+| 影 | `--elevation-shadow-overflow` `0 0 8px #1E1F2129, 0 0 1px #1E1F211F` | Atlassian の `elevation.shadow.overflow` |
+| 内側の余白 | 上 `--space-2` 8px、下 `--space-3` 12px。見出しと足元は左 `--space-4` 16px、右 `--space-3` 12px。本文は左右 16px | |
+| 部品の間 | `--space-2` 8px | |
+| 主の行動 | 既定は地と同じ色に、1px の灰色の縁（`--color-border-accent-gray` `#7D818A`）。ブランドの色にするときは `--color-background-brand-bold` `#1868DB` | 角の丸みは 4px。縁は Atlassian の `color.border.accent.gray` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Spotlight（Usage）](https://atlassian.design/components/spotlight/usage)：使う場面、案内の決まり、部品の構成、画像と色、言葉の書き方、フォーカス
+- [Atlassian Design System — Spotlight（Examples）](https://atlassian.design/components/spotlight/examples)：覆いを敷かないこと、位置、画像の大きさ、閉じるボタンの順
+- `@atlaskit/spotlight` 4.2.19（npm）：寸法、余白、色のトークン
+- [WCAG 2.2 — 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)：フォーカスの順
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Spotlight をトレースした |

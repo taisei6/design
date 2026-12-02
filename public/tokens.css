@@ -110,7 +110,9 @@
   --teal-500: #42B2D7;
 
   /* 余白の尺度（4 の倍数） */
+  --space-0-5: 2px;
   --space-1: 4px;
+  --space-1-5: 6px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -121,6 +123,7 @@
   --space-12: 48px;
   --space-14: 56px;
   --space-16: 64px;
+  --space-20: 80px;
 
   /* 文字の大きさ */
   --size-12: 12px;
@@ -134,10 +137,13 @@
   --size-40: 40px;
 
   /* 角の丸み */
+  --radius-2: 2px;
   --radius-4: 4px;
   --radius-6: 6px;
   --radius-8: 8px;
   --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-tile: 25%;
   --radius-full: 999px;
 
   /* 書体 */
@@ -284,6 +290,110 @@
   --gap-text-to-figure: var(--space-6);    /* 本文 → 図・見本 */
   --gap-block: var(--space-8);             /* まとまりの間（h3 の前） */
   --gap-section: var(--space-12);          /* 区画の間（h2 の前、線あり） */
+  /* ===== Atlassian のトレースで足した値（2026-12-02。@atlaskit/tokens 20.15.0） ===== */
+
+  /* 面と影（elevation） */
+  --elevation-surface-pressed: var(--neutral-300);
+  --elevation-surface-raised: var(--neutral-0);  /* カード */
+  --elevation-surface-raised-hovered: var(--neutral-200);
+  --elevation-surface-raised-pressed: var(--neutral-300);
+  --elevation-surface-overlay: var(--neutral-0);  /* ポップアップ、ダイアログ、ドロワー */
+  --elevation-surface-overlay-hovered: var(--neutral-200);
+  --elevation-surface-overlay-pressed: var(--neutral-300);
+  --elevation-shadow-raised: 0px 1px 1px #1E1F2140, 0px 0px 1px #1E1F214F;
+  --elevation-shadow-overlay: 0px 8px 12px #1E1F2126, 0px 0px 1px #1E1F214F;
+  --elevation-shadow-overflow: 0px 0px 8px #1E1F2129, 0px 0px 1px #1E1F211F;  /* スクロールで切れた所 */
+  --elevation-shadow-overflow-spread: #1E1F2129;
+  --elevation-shadow-overflow-perimeter: #1E1F211F;
+
+  /* 背景（濃い地・反転・使えない） */
+  --color-background-neutral-bold: var(--neutral-1000);  /* ツールチップ、お知らせの帯 */
+  --color-background-warning-bold: var(--orange-300);  /* 上の文字は warning-inverse */
+  --color-background-danger-bold: var(--red-700);
+  --color-background-success-bold: var(--lime-700);
+  --color-background-information-subtle: var(--blue-300);
+  --color-background-success-subtle: var(--lime-300);
+  --color-background-danger-subtle: var(--red-300);
+  --color-background-discovery-subtle: var(--purple-300);
+  --color-background-warning-subtle: #FBD779;
+  --color-background-accent-gray-subtler: var(--neutral-300);
+  --color-background-inverse-subtle: #00000029;
+  --color-background-disabled: #0515240F;
+  --color-blanket: #050C1F75;  /* モーダルの後ろの幕 */
+  --color-skeleton: #0515240F;
+  --color-skeleton-subtle: #17171708;
+
+  /* 文字・アイコン（反転・使えない・ふつう） */
+  --color-text-warning-inverse: var(--neutral-1000);
+  --color-text-disabled: #080F214A;
+  --color-icon: var(--neutral-1000);  /* 意味のないアイコン */
+  --color-icon-subtle: var(--neutral-800);
+  --color-icon-subtlest: var(--neutral-700);
+  --color-icon-brand: var(--blue-700);
+  --color-icon-inverse: var(--neutral-0);
+  --color-icon-warning-inverse: var(--neutral-1000);
+
+  /* 線（色分け・反転） */
+  --color-border-inverse: var(--neutral-0);
+  --color-border-accent-gray-subtle: var(--neutral-400);
+  --color-border-accent-purple: var(--purple-600);
+  --color-border-accent-blue: var(--blue-600);
+  --color-border-accent-red: var(--red-600);
+  --color-border-accent-orange: var(--orange-600);
+  --color-border-accent-yellow: #B38600;
+  --color-border-accent-green: #22A06B;
+  --color-border-accent-lime: var(--lime-600);
+  --color-border-accent-teal: #2898BD;
+  --color-border-accent-magenta: #CD519D;
+  --color-border-accent-gray: var(--neutral-600);
+
+  /* 不透明度 */
+  --opacity-disabled: 0.4;
+  --opacity-loading: 0.2;
+
+  /* 動きの時間（Early Access） */
+  --motion-duration-instant: 0ms;
+  --motion-duration-xxshort: 50ms;
+  --motion-duration-xshort: 100ms;
+  --motion-duration-short: 150ms;
+  --motion-duration-medium: 200ms;
+  --motion-duration-long: 250ms;
+  --motion-duration-xlong: 400ms;
+  --motion-duration-xxlong: 600ms;
+
+  /* 動きの曲線 */
+  --motion-easing-out-bold: cubic-bezier(0, 0.4, 0, 1);
+  --motion-easing-inout-bold: cubic-bezier(0.4, 0, 0, 1);
+  --motion-easing-in-practical: cubic-bezier(0.6, 0, 0.8, 0.6);
+  --motion-easing-out-practical: cubic-bezier(0.4, 1, 0.6, 1);
+
+  /* 文字の役割（数字・小さい本文） */
+  --font-body-small: 400 var(--size-12) / 16px var(--family-sans);
+  --font-metric-large: 700 var(--size-28) / 32px var(--family-sans);
+  --font-metric-medium: 700 var(--size-24) / 28px var(--family-sans);
+  --font-metric-small: 700 var(--size-16) / 20px var(--family-sans);
+  --font-weight-medium: 500;
+
+  /* 入力欄・押せない状態・操作の状態（Forms and inputs） */
+  --color-border-input: var(--neutral-500);
+  --color-background-input: var(--neutral-0);
+  --color-background-input-hovered: var(--neutral-100);
+  --color-background-input-pressed: var(--neutral-0);
+  --color-border-disabled: #0515240F;
+  --color-icon-disabled: #080F214A;
+  --color-background-selected-bold-hovered: var(--blue-800);
+  --color-background-selected-bold-pressed: var(--blue-900);
+  --color-background-warning-bold-hovered: #FCA700;
+  --color-background-warning-bold-pressed: var(--orange-500);
+  --color-background-danger-bold-hovered: var(--red-800);
+  --color-background-danger-bold-pressed: var(--red-850);
+  --color-background-discovery-bold: var(--purple-700);
+  --color-background-discovery-bold-hovered: var(--purple-800);
+  --color-background-discovery-bold-pressed: #673286;
+  --color-background-neutral-bold-hovered: var(--neutral-900);
+  --color-background-neutral-bold-pressed: var(--neutral-800);
+  --color-background-success-bold-hovered: var(--lime-800);
+  --color-background-success-bold-pressed: #3F5224;
 }
 
 /*
@@ -392,4 +502,77 @@
   --color-chart-information-bold: #8FB8F6; /* B300 */
   --color-chart-discovery: #BF63F3;        /* P500 */
   --color-chart-discovery-bold: #D8A0F7;   /* P300 */
+
+  /* Atlassian のトレースで足した値（2026-12-02） */
+  /* 面と影（elevation） */
+  --elevation-surface-pressed: #2B2C2F;
+  --elevation-surface-raised: #242528;
+  --elevation-surface-raised-hovered: #2B2C2F;
+  --elevation-surface-raised-pressed: #303134;
+  --elevation-surface-overlay: #2B2C2F;
+  --elevation-surface-overlay-hovered: #303134;
+  --elevation-surface-overlay-pressed: #3D3F43;
+  --elevation-shadow-raised: 0px 0px 0px 1px #00000000, 0px 1px 1px #01040480, 0px 0px 1px #01040480;
+  --elevation-shadow-overlay: 0px 0px 0px 1px #BDBDBD1F, 0px 8px 12px #0104045C, 0px 0px 1px 1px #01040480;
+  --elevation-shadow-overflow: 0px 0px 12px #0104048F, 0px 0px 1px #01040480;
+  --elevation-shadow-overflow-spread: #0104048F;
+  --elevation-shadow-overflow-perimeter: #01040480;
+  /* 背景（濃い地・反転・使えない） */
+  --color-background-neutral-bold: #CECFD2;
+  --color-background-warning-bold: #FBC828;
+  --color-background-danger-bold: #F87168;
+  --color-background-success-bold: #94C748;
+  --color-background-information-subtle: #1558BC;
+  --color-background-success-subtle: #4C6B1F;
+  --color-background-danger-subtle: #AE2E24;
+  --color-background-discovery-subtle: #803FA5;
+  --color-background-warning-subtle: #9E4C00;
+  --color-background-accent-gray-subtler: #4B4D51;
+  --color-background-inverse-subtle: #FFFFFF29;
+  --color-background-disabled: #E3E4F21F;
+  --color-blanket: #10121499;
+  --color-skeleton: #CECED912;
+  --color-skeleton-subtle: #BDBDBD0A;
+  /* 文字・アイコン（反転・使えない・ふつう） */
+  --color-text-warning-inverse: #1F1F21;
+  --color-text-disabled: #E5E9F640;
+  --color-icon: #CECFD2;
+  --color-icon-subtle: #A9ABAF;
+  --color-icon-subtlest: #96999E;
+  --color-icon-brand: #669DF1;
+  --color-icon-inverse: #1F1F21;
+  --color-icon-warning-inverse: #1F1F21;
+  /* 線（色分け・反転） */
+  --color-border-inverse: #18191A;
+  --color-border-accent-gray-subtle: #4B4D51;
+  --color-border-accent-purple: #BF63F3;
+  --color-border-accent-blue: #4688EC;
+  --color-border-accent-red: #F15B50;
+  --color-border-accent-orange: #F68909;
+  --color-border-accent-yellow: #CF9F02;
+  --color-border-accent-green: #2ABB7F;
+  --color-border-accent-lime: #82B536;
+  --color-border-accent-teal: #42B2D7;
+  --color-border-accent-magenta: #DA62AC;
+  --color-border-accent-gray: #7E8188;
+  /* 入力欄・押せない状態・操作の状態（Forms and inputs） */
+  --color-border-input: #7E8188;
+  --color-background-input: #242528;
+  --color-background-input-hovered: #2B2C2F;
+  --color-background-input-pressed: #242528;
+  --color-border-disabled: #CECED912;
+  --color-icon-disabled: #E5E9F640;
+  --color-background-selected-bold-hovered: #8FB8F6;
+  --color-background-selected-bold-pressed: #CFE1FD;
+  --color-background-warning-bold-hovered: #FCA700;
+  --color-background-warning-bold-pressed: #F68909;
+  --color-background-danger-bold-hovered: #FD9891;
+  --color-background-danger-bold-pressed: #FFB8B2;
+  --color-background-discovery-bold: #C97CF4;
+  --color-background-discovery-bold-hovered: #D8A0F7;
+  --color-background-discovery-bold-pressed: #E3BDFA;
+  --color-background-neutral-bold-hovered: #BFC1C4;
+  --color-background-neutral-bold-pressed: #A9ABAF;
+  --color-background-success-bold-hovered: #B3DF72;
+  --color-background-success-bold-pressed: #BDE97C;
 }

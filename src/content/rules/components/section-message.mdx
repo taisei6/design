@@ -2,8 +2,8 @@
 title: 注記の箱
 nav: Section message
 lead: 本文の流れの中で、読む人に知らせておきたいことを囲んで示す。
-order: 2.5
-group: Content
+order: 607
+group: Messaging
 updated: 2026-12-02
 ---
 import SectionMessage from '../../../components/SectionMessage.astro';
@@ -54,11 +54,36 @@ import DoDont from '../../../components/DoDont.astro';
   </DoDont>
 </Pair>
 
+### 使う場面は3つ
+
+次のことを知らせるときに使う。——Convention
+
+- ある操作をすると、壊れるなど取り返しのつかない結果になるおそれがある。
+- 先へ進むには、読む人が何かをする必要がある。
+- 接続や認証（ログイン）に問題がある。
+
+### 解決するまで残す
+
+注記の箱は出たまま残る。読む人が行動したり、状況が解決したりしたら、消えてよい。——Convention
+
 ## 詳細
 
 ### 形
 
 角の丸み 8px、内側の余白 16px、枠線なし。アイコンと文字の間は 12px。——Convention
+
+### 部品の構成
+
+次の4つで組む。——Convention
+
+- アイコンと地の色：種類ごとに決まっている。たとえば注意は黄の地に「!」のアイコン。
+- 題名（任意）：知らせの目的がはっきりわかるようにする。
+- 説明：問題と、解決するために読む人がすべきことを書く。説明が長いと箱も伸びるが、できるだけ短くする。
+- 行動（任意）：知らせの内容について行動するためのリンク。1つ以上置ける。
+
+### 閉じられるようにしてもよい
+
+閉じるボタンを付けてもよい。押すとページから消える。ただし、読み込み直しても消えたままにするには、別の仕組みが要る。——Convention
 
 ### ほかの知らせ方との使い分け
 
@@ -69,6 +94,25 @@ import DoDont from '../../../components/DoDont.astro';
 | 文中の小さな知らせ（inline message） | 1つの項目 | アイコンだけに色 |
 | 注記の箱（section message） | 1つの区画 | 薄い地 |
 | 画面上部の帯（banner） | サイト全体 | 濃い地。危険と注意だけ |
+
+出来事が起きたあとに出す知らせは、注記の箱ではなく[隅に出る通知](/design/components/flag/)（flag）にする。——Convention
+
+### 行き止まりにしない
+
+注意とエラーの知らせには、解決するために次に何をすればよいかを必ず書く。——Convention
+
+### リンクは行き先がわかる言葉にする
+
+「詳しく」ではなく「利用者の権限について」のように、行き先がわかる言葉にする。——Standard
+
+### 言葉の書き方
+
+はっきり、短く、相手を責めない言葉にする。——Convention
+
+- 題名は、問題か、知らせる理由をはっきり書く。
+- 説明は、はっきり、短く、相手の身になって、役に立つように書く。
+- 読む人にしてほしい行動は、動詞で示す。
+- こちらの落ち度なら認め、相手を責めない。「お使いの接続に問題があります」ではなく「接続できなくなっています」のように書く。
 
 ## 媒体ごとの違い
 
@@ -101,11 +145,14 @@ Quartz の注記（callout）は12種類以上ある。次のように5つにま
 ## 根拠と出典
 
 - [Atlassian Design System — Section message](https://atlassian.design/components/section-message/usage)：5種類、地と色の付け方
+- [Atlassian Design System — Section message（Examples）](https://atlassian.design/components/section-message/examples)：行動のリンク、閉じるボタン
 - [Atlassian Design System — Color](https://atlassian.design/foundations/color)：役割（information, success, warning, danger, discovery）の意味
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+- [WCAG 2.2 — 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)：リンクの目的がわかる言葉
 
 ## 変更履歴
 
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Section message をそのまま使う。Quartz の注記を5種類にまとめた |
+| 2026-12-02 | Atlassian の Section message から、使う場面、残し方、部品の構成、閉じるボタン、行き止まりにしないこと、リンクの言葉、言葉の書き方を足した |

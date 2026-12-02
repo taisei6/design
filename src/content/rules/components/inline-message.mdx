@@ -1,0 +1,133 @@
+---
+title: 文中の小さな知らせ
+nav: Inline message
+lead: 関係する場所のすぐそばで、大事な情報があること、または行動が要ることを知らせる。
+order: 604
+group: Messaging
+updated: 2026-12-02
+---
+import Example from '../../../components/Example.astro';
+
+## よい使い方
+
+文中の小さな知らせ（inline message）は、知らせのなかでいちばん小さい。1つの項目のそばにアイコンと短い言葉だけを置き、詳しいことは押したときに開く吹き出しに入れる。場所を取らずに、その場の文脈で知らせられる。
+
+### その場所に関わる知らせに使う
+
+補足の情報、注意、エラー、確認を、関係する場所の中で知らせる。——Convention
+
+### 押すと詳しい説明が開く
+
+アイコン、題名、補足の文のどれかを押すと、吹き出し（popup）が開く。吹き出しには、問題の詳しい説明と、情報へのリンクや行動を入れる。——Convention
+
+<Example>
+  <div style="display:grid;gap:12px;font:500 var(--size-14)/20px var(--family-sans)">
+    <span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-text-subtle)"><span aria-hidden="true" style="color:var(--color-icon-warning)">▲</span><span>請求額が増えるかもしれない</span></span>
+    <div style="max-width:448px;padding:16px 24px;border-radius:var(--radius-4);background:var(--elevation-surface-overlay);box-shadow:var(--elevation-shadow-overlay);font:var(--font-ui);color:var(--color-text)">5人の利用者を足そうとしている。この人たちがまだ使っていなければ、請求額が増えるかもしれない。</div>
+  </div>
+</Example>
+
+### 題名を付ける
+
+題名を付けることを勧める。アイコンだけの知らせも作れるが、見落とされやすい。——Convention
+
+## 詳細
+
+### 部品の構成
+
+次の3つで組む。——Convention
+
+- アイコン：知らせの状態を示す。色と形で、種類と急ぎの度合いがひと目でわかる。
+- 題名（任意）：短く、太字にする。
+- 本文：吹き出しの中に、ふつうの文字で書く。5行まで。
+
+題名だけで足りないときは、題名のあとに補足の文（secondary text）を足す。補足の文は1行で、題名より薄い色にする。——Convention
+
+### 種類は5つ
+
+意味で選ぶ。既定は接続（connectivity）。——Convention
+
+| 種類 | 使う場面 | アイコン |
+|---|---|---|
+| 注意（warning） | 行動を求める前。大きな変化の前が多い。認証の問題にも使う | 注意の形、橙 |
+| エラー（error） | 何かをしたあとに問題が起きたとき。接続の問題にも使う | エラーの形、赤 |
+| 確認（confirmation） | 行動を終えたことを知らせるとき | 成功の形、緑 |
+| 情報（info） | 行動を求めない補足の情報 | 情報の形、紫 |
+| 接続（connectivity） | 詳しい情報を見るにはログインが要ることを知らせるとき。注意とエラーが合わないときだけ使う | 注意の形、青 |
+
+### 色はアイコンだけに付ける
+
+地は付けない。題名と補足の文は、控えめな文字の色（subtle と subtlest）にする。色が付くのはアイコンだけ。——Convention
+
+### 吹き出しの位置
+
+既定では、文字の始まりの下に開く。場所に合わせて、ほかの向きに開いてもよい。——Convention
+
+### 言葉の書き方
+
+種類ごとに書き方を変える。——Convention
+
+| 種類 | 書き方 |
+|---|---|
+| 注意 | 相手の身になり、驚かせずに知らせる。進めたら何が起きるかをはっきり書き、できれば別の道を示す。すでに起きたことは注意ではなくエラーにする。認証の知らせには、とるべき行動を示すリンクを付ける。短く、関係する情報だけにする |
+| エラー | 問題と、次の一歩か別の道を示す。単純に、まっすぐ書く。技術の詳しい話で混乱させない。こちらの落ち度なら認め、相手を責めない。何にでも当てはまる一般的な文にせず、何が原因かを書く |
+| 確認 | 結果を確かめさせたら、じゃまをしない。何かを作った直後なら、それを見る手段を付ける。よく出るものほど短くする。大きな、まれなものは、祝うような遊びがあってよい |
+| 情報 | 行動を求めない。役に立つこと、影響のあることを知らせ、すぐ作業に戻してあげる |
+
+### アクセシビリティ
+
+- 本文は5行を超えないようにする。超えた分は「…」で切れ、読めなくなる。
+- 題名を付ける。
+- 題名がないとき、またはアイコンが意味を足すとき（エラーを示すなど）は、アイコンに読み上げ用の名前を付ける。
+
+色と形だけに頼らず、言葉でも伝えるための決まり。——Standard
+
+### ほかの知らせ方との使い分け
+
+強さは範囲と重さで決める。文中の小さな知らせは、いちばん小さな範囲を受け持つ。全体の表は[注記の箱](/design/components/section-message/)にある。——Convention
+
+- 確認や軽い知らせで、ほとんど操作が要らないもの → [隅に出る通知](/design/components/flag/)（flag）
+- データや機能が失われる、システム全体の重大な知らせ（注意とエラー） → [画面上部の帯](/design/components/banner/)（banner）
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまの媒体では使わない。押して吹き出しを開く操作の部品なので、アプリを作るときに従う。1つの区画への知らせは[注記の箱](/design/components/section-message/)を使う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+| 役割 | 値 | 補足 |
+|---|---|---|
+| アイコンと題名の間 | `--space-1` 4px | Atlassian の `space.050` |
+| 題名と補足の文の間 | `--space-2` 8px | |
+| 題名の文字 | 14px / 20px、太さ 500、`--color-text-subtle` | |
+| 補足の文の文字 | 14px / 20px、太さ 500、`--color-text-subtlest` | 1行 |
+| 吹き出しの幅 | 最大 448px | 高さも最大 448px |
+| 吹き出しの内側の余白 | 上下 `--space-4` 16px、左右 `--space-6` 24px | |
+| 注意のアイコン | `--color-icon-warning` `#E06C00` | |
+| エラーのアイコン | `--color-icon-danger` `#C9372C` | |
+| 確認のアイコン | `--color-icon-success` `#6A9A23` | |
+| 情報のアイコン | `--color-icon-discovery` `#AF59E1` | |
+| 接続のアイコン | `--color-icon-brand` `#1868DB` | Atlassian の `color.icon.brand` |
+
+## 根拠と出典
+
+- [Atlassian Design System — Inline message（Usage）](https://atlassian.design/components/inline-message/usage)：使う場面、部品の構成、言葉の書き方、アクセシビリティ
+- [Atlassian Design System — Inline message（Examples）](https://atlassian.design/components/inline-message/examples)：5つの種類、題名と補足の文、吹き出しの位置
+- `@atlaskit/inline-message` 16.4.12（npm）：余白、吹き出しの大きさ、種類ごとのアイコンの色
+- [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Inline message をトレースした |

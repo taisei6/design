@@ -8,11 +8,11 @@
   Figma（2026-12-02 決定）
   スライドは Figma（Figma Slides）で作る。Figma のライブラリ（変数・テキストスタイル・グリッド・コンポーネント）は、
   tokens.css とこのファイルの値を写したものにする。値を変えるときは、先にこのファイルを直し、それから Figma に写す。
-  Figma の書体だけは Web と違う。Claude が Figma に書き込む仕組み（MCP）では、Helvetica Neue と游ゴシック体が使えないため。
-  - 和文を含む文：IBM Plex Sans JP（中の英数字も Plex の字形）
-  - 欧文だけの文（小見出し、英語の副題、英語の表紙の題）：Inter
-  - 太さは Regular 400 と Bold 700 の2つ
-  この CSS（HTML で組むスライド）は、Web と同じ --family-sans（Helvetica Neue × 游ゴシック体）のまま。
+  書体（2026-12-02 決定）
+  - 基準は Web と同じ：和文は游ゴシック体、欧文は Helvetica Neue（Neue なしの Helvetica ではない）。太さは Regular 400 と Bold 700。
+    HTML から PDF にするスライドは、この CSS の --family-sans でこの組み合わせになる。
+  - Figma で作るスライドは、IBM Plex Sans JP（和文を含む文）× Inter（欧文だけの文）。Claude が Figma に書き込む仕組み（MCP）に
+    游ゴシック体と Helvetica Neue がないため。Figma の文字の書式は1スタイル1書体なので、和文の文の中の英数字も Plex の字形になる。
 
   格子（2026-12-02 決定）
   - 画面は 1920×1080。

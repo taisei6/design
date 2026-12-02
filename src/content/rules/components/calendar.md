@@ -1,0 +1,82 @@
+---
+title: カレンダー
+nav: Calendar
+lead: 1か月分の日付を表の形で見せ、その中から日付を選ばせる部品。
+order: 102
+group: Forms and inputs
+updated: 2026-12-02
+---
+
+## よい使い方
+
+カレンダー（Calendar）は、1か月の日付を並べて見せる。見て選ぶのには向くが、文字で打ちたい人には遠回りになる。だから、日付を入力させるだけなら、カレンダー単体ではなく日付の入力欄を使う。
+
+### たいていは日付の入力欄を使う
+
+日付を入れさせるときは、日付の入力欄（Date picker）か日時の入力欄（Date time picker）を使う。これらは文字でも入力でき、入力の誤りを知らせる手段も多い。——Convention
+
+### 1か月の並びを見せたいときに使う
+
+カレンダーを直接置くのは、月の中での日付の並びを目で見せる必要があるときだけにする。見せるだけにも、選ばせるにも使える。——Convention
+
+## 詳細
+
+### 選べない日は、理由を前の文で書く
+
+選べない日を作れる。個別の日、ある日より前か後ろ（最小・最大）、条件（曜日など）で指定する。選べない日を作るときは、なぜ選べないのかをカレンダーの前の文で書く。たとえば「予約の空きがある日だけ選べる」と書く。——Convention
+
+最小と最大の日は、その日自体は選べる。その外側の日だけが選べなくなる。——Convention
+
+### 矢印キーで全体を動ける
+
+キーボードでは、矢印キーで月全体を動ける。選べない日も矢印キーで通るが、選ぶことはできない。——Convention
+
+### 読み上げでは表として伝わる
+
+支援技術は、カレンダーを表として読み上げる。日付にフォーカスが来ると、年・月・日をそろえて読み上げる。読む順と言い回しは、地域の設定で変わる。——Convention
+
+### 地域の形式に合わせる
+
+地域の設定（locale）を正しく決める。言葉、日付の書き方、週の始まりの曜日がそれに合わせて変わる。週の始まりは、別に指定し直すこともできる。——Convention
+
+## 媒体ごとの違い
+
+### Web・Wiki
+
+いまの媒体では使わない。アプリを作るときに従う。——Draft
+
+### スライド
+
+使わない。
+
+### 印刷する文書
+
+使わない。
+
+## 値
+
+`@atlaskit/calendar` が使っている色の役割。今日の日付は、太字・下線・青の文字で示す。そのほかの部分への当て方は、アプリを作るときに確かめる。——Convention
+
+| 役割 | 明るいとき | 補足 |
+|---|---|---|
+| `--color-background-selected-bold` | `#1868DB` | `-hovered` `#1558BC`、`-pressed` `#123263` も使う |
+| `--color-background-selected-hovered` | `#CFE1FD` | |
+| `--color-text` | `#292A2E` | |
+| `--color-text-subtle` | `#505258` | |
+| `--color-text-subtlest` | `#6B6E76` | |
+| `--color-text-inverse` | `#FFFFFF` | |
+| `--color-text-selected` | `#1868DB` | |
+| `--color-text-disabled` | `#080F214A` | |
+| `--color-border-focused` | `#4688EC`・2px | キーボードで選んだ日の枠 |
+
+## 根拠と出典
+
+- [Atlassian Design System — Calendar（Usage）](https://atlassian.design/components/calendar/usage)：日付の入力欄を優先すること、選べない日、キーボード、読み上げ、地域の設定
+- [Atlassian Design System — Calendar（Examples）](https://atlassian.design/components/calendar/examples)：最小・最大の日の扱い、週の始まり
+- `@atlaskit/calendar` と `@atlaskit/tokens` 20.15.0：値
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。Atlassian の Calendar をトレースした |
