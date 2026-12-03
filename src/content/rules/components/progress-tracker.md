@@ -77,9 +77,9 @@ updated: 2026-12-03
 | まだの点 | `--color-background-neutral-bold` | `#292A2E` / `#CECFD2` | Atlassian の `color.background.neutral.bold` |
 | 戻れない点 | `--color-background-disabled` | `#0515240F` / `#E3E4F21F` | Atlassian の `color.background.disabled` |
 | 点の大きさ | — | 8px の丸 | |
-| いまの名前 | `--color-text-brand` | `#1868DB` / `#669DF1` | 太字 |
+| いまの名前 | `--color-text-brand` | `#1558BC` / `#669DF1` | 太字 |
 | 済んだ名前 | `--color-text` | `#292A2E` / `#CECFD2` | 太字。マウスを重ねるとリンクの色と下線 |
-| まだの名前 | `--color-text-subtlest` | `#6B6E76` / `#96999E` | |
+| まだの名前 | `--color-text-subtlest` | `#505258` / `#96999E` | |
 | 戻れない名前 | `--color-text-disabled` | `#080F214A` / `#E5E9F640` | 太字。Atlassian の `color.text.disabled` |
 | 名前の文字 | `font.body` | 400 14px / 20px | `--font-ui` に近い |
 | 棒の伸びる時間 | — | 300ms、`cubic-bezier(0.15, 1, 0.3, 1)` | 1段ずつ進むとき |
@@ -97,3 +97,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Progress tracker をトレースした |
 | 2026-12-03 | Atlassian と照合し、すべての段階を終えた姿と、言葉の書き方の参照を足した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

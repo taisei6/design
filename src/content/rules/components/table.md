@@ -84,7 +84,7 @@ Web と同じく、線は横だけにし、見出しの行を付ける。——D
 | 部分 | トークン | 値 |
 |---|---|---|
 | 文字 | `--font-ui` | 400 14px / 1.45 |
-| 見出しのマスの文字 | `--color-text-subtle` | `#505258`、太さ 600 |
+| 見出しのマスの文字 | `--color-text-subtle` | `#3B3D42`、太さ 600 |
 | 見出しの下の線 | `--color-border`、`--border-width-selected` | 2px |
 | 行の間の線 | `--color-border`、`--border-width` | 1px |
 | 見出しのマスの内側の余白 | — | 上下 10px、左右 8px |
@@ -94,7 +94,7 @@ Atlassian の Table の値（参考）。
 
 | 部分 | トークン | 値 |
 |---|---|---|
-| 見出しの行の地 | `--elevation-surface` | `#FFFFFF`。上に残すとき、下の行が透けないようにする |
+| 見出しの行の地 | `--elevation-surface` | `#EEEEEE`。上に残すとき、下の行が透けないようにする |
 | 見出しの下の線 | `color.border`、`border.width.selected` | 2px |
 | 行の間の線 | `color.border`、`border.width` | 1px |
 | 行の高さ | — | 48px |
@@ -117,3 +117,4 @@ Atlassian の Table の値（参考）。
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Table をトレースし、Dynamic table と Table tree の表の決まりを足した |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

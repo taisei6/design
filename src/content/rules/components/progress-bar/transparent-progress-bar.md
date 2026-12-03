@@ -34,7 +34,7 @@ updated: 2026-12-03
 | 部分 | 役割の名前 | 値（明るい / ダーク） | 補足 |
 |---|---|---|---|
 | 入れ物の地 | `--color-background-inverse-subtle` | `#00000029` / `#FFFFFF29` | Atlassian の `color.background.inverse.subtle` |
-| 線 | `--elevation-surface` | `#FFFFFF` / `#1F1F21` | Atlassian の `elevation.surface` |
+| 線 | `--elevation-surface` | `#EEEEEE` / `#1F1F21` | Atlassian の `elevation.surface` |
 
 高さ、角の丸み、動きの時間は、親（[Progress bar](/design/components/progress-bar/)）の値と同じ。
 
@@ -48,3 +48,4 @@ updated: 2026-12-03
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の Transparent progress bar をトレースした。Progress bar のページにあった決まりを移した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

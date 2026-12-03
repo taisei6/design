@@ -108,11 +108,11 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-link` | `#1868DB` | ふつうのリンク |
-| `--color-link-pressed` | `#1558BC` | 押している間 |
+| `--color-link` | `#1558BC` | ふつうのリンク |
+| `--color-link-pressed` | `#144794` | 押している間 |
 | `--color-link-visited` | `#803FA5` | 訪問済み |
 | `--color-link-visited-pressed` | `#48245D` | 訪問済みで押している間 |
-| `--color-text-subtle` | `#505258` | 控えめなリンク |
+| `--color-text-subtle` | `#3B3D42` | 控えめなリンク |
 | `--color-text-inverse` | `#FFFFFF` | 反転のリンク |
 | 下線 | 1px、文字から 3px | このルールブックと Wiki の値。Atlassian は太さと距離を決めていない（ブラウザの既定） |
 
@@ -132,3 +132,4 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 | 2026-12-02 | 初版。Atlassian の Link をトレースした。ルールブックと Wiki の今の形との違いを書いた |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
 | 2026-12-03 | Atlassian と照合し、ナビの項目と編集できる中身でのリンクの使い分け、見た目を変えるときは anchor で組むこと、短い句に張る理由を足した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

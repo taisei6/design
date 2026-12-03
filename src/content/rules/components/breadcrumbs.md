@@ -112,7 +112,7 @@ Atlassian とほぼ同じ形になった。——Draft
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-text-subtlest` | `#6B6E76` | 項目と区切り |
+| `--color-text-subtlest` | `#505258` | 項目と区切り |
 | `--color-text` | `#292A2E` | いまのページの項目 |
 | 文字 | Atlassian `font.body`：400 14px/20px（小さい版 `font.body.small`：400 12px/16px。tokens.css の `--font-body-small`） | `font.body` は tokens.css にまだない。いまは `--font-caption`（13px）で代えている |
 | 区切りの左右 | 8px（`--space-2`） | 区切りは「/」 |
@@ -133,3 +133,4 @@ Atlassian とほぼ同じ形になった。——Draft
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
 | 2026-12-03 | Atlassian と照合し、ナビの状態に合わせた切り替え、アバター、まとめる数の変え方、新しい形（Beta）の決まり、Button との使い分けを足した |
 | 2026-12-03 | このルールブックの節を、atlassian.design に合わせた今の寸法に書き直した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

@@ -157,21 +157,25 @@
   /* ===== 2. 役割 ===== */
 
   /* 面（elevation.surface） */
-  --elevation-surface: var(--neutral-0);              /* 枠の中の地 */
-  --elevation-surface-hovered: var(--neutral-200);
-  --elevation-surface-sunken: var(--neutral-100);     /* 枠の外、題名の帯、見本の舞台 */
+  /* 地は白ではなく明るい灰（taito-hasegawa.com の地と同じ #EEEEEE、2026-12-03）。Atlassian の段にない値なので直に書く。
+     sunken と hovered は、Atlassian の白→#F8F8F8 と同じく 7 だけ暗くした。カードやポップアップ（raised・overlay）は白のまま */
+  --elevation-surface: #EEEEEE;                       /* 枠の中の地 */
+  --elevation-surface-hovered: #E7E7E7;
+  --elevation-surface-sunken: #E7E7E7;                /* 枠の外、題名の帯、見本の舞台 */
 
   /* 文字（色の濃さで階層を作る。見出しにも色は付けない） */
   --color-text: var(--neutral-1000);            /* 本文、題名、見出し */
-  --color-text-subtle: var(--neutral-800);      /* 導入文、ナビの項目 */
-  --color-text-subtlest: var(--neutral-700);    /* 補足、パンくず、目次、日付 */
+  /* 灰の地の上で 4.5:1 を保つため、subtle と subtlest は Atlassian より 1 段濃い（#EEEEEE の上で 9.4:1 と 6.7:1） */
+  --color-text-subtle: var(--neutral-900);      /* 導入文、ナビの項目 */
+  --color-text-subtlest: var(--neutral-800);    /* 補足、パンくず、目次、日付 */
   --color-text-inverse: var(--neutral-0);       /* 濃い面の上の文字 */
-  --color-text-selected: var(--blue-700);       /* 選択中・現在地の文字 */
-  --color-text-brand: var(--blue-700);          /* 強調したい語（太字と組にする。多用しない） */
+  --color-text-selected: var(--blue-800);       /* 選択中・現在地の文字（灰の地のため 1 段濃い） */
+  --color-text-brand: var(--blue-800);          /* 強調したい語（太字と組にする。多用しない） */
 
   /* リンク（文中では下線も付ける） */
-  --color-link: var(--blue-700);
-  --color-link-pressed: var(--blue-800);
+  /* 灰の地の上で 4.5:1 を保つため、Atlassian より 1 段濃い（#EEEEEE の上で 5.7:1） */
+  --color-link: var(--blue-800);
+  --color-link-pressed: var(--blue-850);
   --color-link-visited: var(--purple-800);
   --color-link-visited-pressed: var(--purple-900);
 
@@ -204,7 +208,7 @@
   /* 線 */
   --color-border: var(--neutral-300a);          /* 骨格の区切り、部品の縁 */
   --color-border-bold: var(--neutral-600);      /* 3:1 が要る線（表の見出しの下など） */
-  --color-border-focused: var(--blue-500);      /* キーボードで選んだときの枠。2px と組にする */
+  --color-border-focused: var(--blue-700);      /* キーボードで選んだときの枠。2px と組にする（灰の地の上で 3:1 を保つため Atlassian の blue-500 より濃い） */
   --color-border-selected: var(--blue-700);     /* 選択中のタブの下線など。2px と組にする */
   --color-border-success: var(--lime-600);
   --color-border-danger: var(--red-600);
@@ -337,7 +341,7 @@
   --color-icon: var(--neutral-1000);  /* 意味のないアイコン */
   --color-icon-subtle: var(--neutral-800);
   --color-icon-subtlest: var(--neutral-700);
-  --color-icon-brand: var(--blue-700);
+  --color-icon-brand: var(--blue-800);
   --color-icon-inverse: var(--neutral-0);
   --color-icon-warning-inverse: var(--neutral-1000);
 
@@ -383,7 +387,7 @@
   --font-weight-medium: 500;
 
   /* 入力欄・押せない状態・操作の状態（Forms and inputs） */
-  --color-border-input: var(--neutral-500);
+  --color-border-input: var(--neutral-600);  /* 灰の地の上で 3:1 を保つため Atlassian の neutral-500 より 1 段濃い */
   --color-background-input: var(--neutral-0);
   --color-background-input-hovered: var(--neutral-100);
   --color-background-input-pressed: var(--neutral-0);

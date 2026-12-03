@@ -62,12 +62,12 @@ updated: 2026-12-02
 | `--color-background-selected-bold` | `#1868DB` | `-hovered` `#1558BC`、`-pressed` `#123263` も使う |
 | `--color-background-selected-hovered` | `#CFE1FD` | |
 | `--color-text` | `#292A2E` | |
-| `--color-text-subtle` | `#505258` | |
-| `--color-text-subtlest` | `#6B6E76` | |
+| `--color-text-subtle` | `#3B3D42` | |
+| `--color-text-subtlest` | `#505258` | |
 | `--color-text-inverse` | `#FFFFFF` | |
-| `--color-text-selected` | `#1868DB` | |
+| `--color-text-selected` | `#1558BC` | |
 | `--color-text-disabled` | `#080F214A` | |
-| `--color-border-focused` | `#4688EC`・2px | キーボードで選んだ日の枠 |
+| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだ日の枠 |
 
 ## 根拠と出典
 
@@ -80,3 +80,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Calendar をトレースした |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

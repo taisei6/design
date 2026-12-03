@@ -81,7 +81,7 @@ updated: 2026-12-03
 |---|---|---|
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | 番号にマウスを重ねたとき |
 | `--color-background-selected` | `#E9F2FE` | いまのページの番号の地 |
-| `--color-text-selected` | `#1868DB` | いまのページの番号の文字 |
+| `--color-text-selected` | `#1558BC` | いまのページの番号の文字 |
 | `--color-border-selected` | `#1868DB` | いまのページの番号の縁。太さ 1px（`--border-width`） |
 | 見せる数の既定 | 7 | `@atlaskit/pagination` の `max` の既定値 |
 
@@ -98,3 +98,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Pagination をトレースした |
 | 2026-12-03 | Atlassian と照合し、はじめに選ぶページと、表（Dynamic table）との関係を足した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

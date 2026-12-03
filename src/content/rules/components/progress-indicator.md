@@ -77,10 +77,10 @@ updated: 2026-12-02
 | 部分 | トークン | 値（明るい / ダーク） | 補足 |
 |---|---|---|---|
 | いまの点（ふつう） | `--color-icon` | `#292A2E` / `#CECFD2` | Atlassian の `color.icon` |
-| いまの点（主） | `--color-icon-brand` | `#1868DB` / `#669DF1` | Atlassian の `color.icon.brand` |
+| いまの点（主） | `--color-icon-brand` | `#1558BC` / `#669DF1` | Atlassian の `color.icon.brand` |
 | いまの点（助け） | `--color-icon-discovery` | `#AF59E1` / `#BF63F3` | |
 | いまの点（反転） | `--color-icon-inverse` | `#FFFFFF` / `#1F1F21` | Atlassian の `color.icon.inverse` |
-| ほかの点の地 | `--elevation-surface` | `#FFFFFF` / `#1F1F21` | 反転のときは透明 |
+| ほかの点の地 | `--elevation-surface` | `#EEEEEE` / `#1F1F21` | 反転のときは透明 |
 | ほかの点の縁 | `--color-border-bold` | `#7D818A` / `#7E8188` | 1px。反転のときは `--color-border-inverse`（`#FFFFFF` / `#18191A`） |
 | 点の形 | `--radius-full` | 丸 | |
 
@@ -96,3 +96,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Progress indicator をトレースした |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

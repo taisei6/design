@@ -88,7 +88,7 @@ Atlassian の部品が自分で縁やフォーカスの輪を持っていると�
 |---|---|---|
 | `--border-width` | 1px | `--color-border` など |
 | `--border-width-selected` | 2px | `--color-border-selected`（明るいとき `#1868DB`、ダーク `#669DF1`） |
-| `--border-width-focused` | 2px | `--color-border-focused`（明るいとき `#4688EC`、ダーク `#8FB8F6`） |
+| `--border-width-focused` | 2px | `--color-border-focused`（明るいとき `#1868DB`、ダーク `#8FB8F6`） |
 
 ほかの線の色は [tokens.css](/design/tokens.css) にある。
 
@@ -103,3 +103,4 @@ Atlassian の部品が自分で縁やフォーカスの輪を持っていると�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Border をトレースした |
+| 2026-12-03 | Web の地を灰にしたのに合わせ、フォーカスの枠の明るいときの値を `#1868DB`（blue-700）にした |

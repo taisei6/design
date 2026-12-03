@@ -74,7 +74,7 @@ Windows のハイコントラストなど、OS が色を決めるモード（for
 
 ### 色の差
 
-枠の青 `#4688EC` と白い地の比は約 3.5:1 で、WCAG 1.4.11（UI の部品は 3:1 以上）を満たす。ダークの `#8FB8F6` と面 `#1F1F21` の比は約 8:1 である。——Standard
+枠の青 `#1868DB` と灰の地 `#EEEEEE` の比は約 4.5:1、白い面の上では約 5.2:1 で、WCAG 1.4.11（UI の部品は 3:1 以上）を満たす。Atlassian の値 `#4688EC` は灰の地の上で約 3.0:1 と境目になるので、1 段濃くした。ダークの `#8FB8F6` と面 `#1F1F21` の比は約 8:1 である。——Standard
 
 ### Atlassian での名前
 
@@ -111,7 +111,7 @@ Atlassian では、Focus ring という部品は古いものになった。い�
 
 | 役割 | 明るいとき | ダーク | 補足 |
 |---|---|---|---|
-| `--color-border-focused` | `#4688EC` | `#8FB8F6` | Atlassian の `color.border.focused` |
+| `--color-border-focused` | `#1868DB` | `#8FB8F6` | Atlassian の `color.border.focused` |
 | `--border-width-focused` | 2px | 2px | Atlassian の `border.width.focused` |
 | 外側との間 | 2px | 2px | `outline-offset: 2px`。内側に引くときは `-2px`。Atlassian も固定の値で書いている（トークンではない） |
 | 強制カラーモードの線 | 1px | 1px | Atlassian の `border.width` |
@@ -132,3 +132,4 @@ Atlassian では、Focus ring という部品は古いものになった。い�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Focus ring（いまは Focusable）をトレースした |
 | 2026-12-03 | Atlassian と照合し、非推奨と後継（Focusable）の案内をページの冒頭に置いた |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

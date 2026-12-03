@@ -87,13 +87,13 @@ updated: 2026-12-02
 
 | 役割 | 明るいとき | ダーク | 補足 |
 |---|---|---|---|
-| `--color-border-input` | `#8C8F97` | `#7E8188` | 欄の縁 |
+| `--color-border-input` | `#7D818A` | `#7E8188` | 欄の縁 |
 | `--color-background-input` | `#FFFFFF` | `#242528` | 欄の地 |
 | `--color-background-input-hovered` | `#F8F8F8` | `#2B2C2F` | マウスを重ねたとき |
 | `--color-background-input-pressed` | `#FFFFFF` | `#242528` | 押したとき・打っているとき |
-| `--color-border-focused` | `#4688EC` | `#8FB8F6` | 選んだときの縁と、内側の 1px |
+| `--color-border-focused` | `#1868DB` | `#8FB8F6` | 選んだときの縁と、内側の 1px |
 | `--color-border-danger` | `#E2483D` | `#F15B50` | 誤りのときの縁と、内側の 1px |
-| `--color-text-subtlest` | `#6B6E76` | `#96999E` | 置き文字（検索欄だけ） |
+| `--color-text-subtlest` | `#505258` | `#96999E` | 置き文字（検索欄だけ） |
 | `--color-background-disabled` | `#0515240F` | `#E3E4F21F` | 押せない欄の地 |
 | `--color-text-disabled` | `#080F214A` | `#E5E9F640` | 押せない欄の文字 |
 | 縁の太さ | 1px | 1px | `--border-width` |
@@ -110,3 +110,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Text field をトレースした |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

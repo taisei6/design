@@ -101,7 +101,7 @@ Atlassian は、目的ごとに次の形を用意している。ふつうの形�
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | 開いた一覧の影 |
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | マウスを重ねた項目 |
 | `--color-background-neutral-subtle-pressed` | `#0B120E24` | 押した項目 |
-| `--color-border-focused` | `#4688EC` | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#1868DB` | キーボードで選んだときの枠 |
 | 角の丸み | 8px | 一覧。Atlassian の `radius.large`。tokens.css の `--radius-8` |
 
 ## 根拠と出典
@@ -120,3 +120,4 @@ Atlassian は、目的ごとに次の形を用意している。ふつうの形�
 | 2026-12-02 | 初版。Atlassian の Select をトレースした |
 | 2026-12-03 | Atlassian と照合し、Ctrl+A と消すボタンが出ないとき、1つの形でも消せること、読み込み中、選択欄の種類（下のページ）を足した |
 | 2026-12-03 | 下のページ（Async creatable select、Async select、Checkbox select、Country select、Creatable select、Popup select、Radio select）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

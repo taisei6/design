@@ -2,7 +2,7 @@
 group: Color
 title: Color
 nav: Overview
-lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System をそのまま使う。
+lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System を元にし、Web の地だけ明るい灰にした。
 order: 6
 updated: 2026-12-03
 ---
@@ -89,9 +89,17 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 強調は、まず太字（`--color-text` のまま）でする。色も付けたいときだけ `--color-text-brand` を使い、太字と組にする。色の付いた語は、1つの区画（スライドなら1枚）に1か所までにする。——Draft
 
+### Web の地は明るい灰
+
+Web のページの地（`--elevation-surface`）は、白ではなく明るい灰の `#EEEEEE` にする。色みのない灰で、[taito-hasegawa.com](https://taito-hasegawa.com/) の地と同じ値。粒などの質感は付けず、平らに塗る。カード、ポップアップ、入力欄（`--elevation-surface-raised`、`--elevation-surface-overlay`、`--color-background-input`）は白のままにして、地から浮いて見せる。スライドと印刷する文書の地は白にする。——Draft
+
+灰の地の上でも明るさの差を保つため、次の役割は Atlassian の値より 1 段濃くした。`--color-text-subtle`（neutral-900、地の上で 9.4:1）、`--color-text-subtlest`（neutral-800、6.7:1）、`--color-link`・`--color-text-brand`・`--color-text-selected`（blue-800、5.7:1）、`--color-border-input`（neutral-600、3.4:1）、`--color-border-focused`（blue-700、4.5:1）。Atlassian の値のままだと、補足の文字とリンクが 4.4:1 で 4.5:1 に届かない。——Standard
+
+意味を表すアイコンの色（`--color-icon-success`、`--color-icon-warning`、`--color-icon-accent-*` の一部）は、灰の地の上で 2.9:1 前後になり、図に要る 3:1 に届かない。灰の地の上にじかに置くときは、文字と組にして、色だけで意味を伝えない。——Draft
+
 ### まとまりを囲む地
 
-ふつうのまとまりは `--elevation-surface-sunken`（灰色の地）で囲む。読む人に知らせたいことは、[Section message](../../components/section-message/)（`--color-background-information` など）にする。灰色の地は、白い地（`--elevation-surface`）の上でだけ使う。——Convention
+ふつうのまとまりは `--elevation-surface-sunken`（地より少し暗い灰）で囲む。読む人に知らせたいことは、[Section message](../../components/section-message/)（`--color-background-information` など）にする。sunken の地は、ページの地（`--elevation-surface`）の上でだけ使う。——Convention
 
 ### 文中のハイライト
 
@@ -128,22 +136,23 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 ### 印刷する文書
 
-明るい値だけを使う。——Convention
+明るい値だけを使う。地は灰ではなく白にする。——Convention
 
 ## 値
 
 | 名前 | 明るいとき | ダーク |
 |---|---|---|
-| `--elevation-surface` | `#FFFFFF` | `#1F1F21` |
-| `--elevation-surface-sunken` | `#F8F8F8` | `#18191A` |
+| `--elevation-surface` | `#EEEEEE` | `#1F1F21` |
+| `--elevation-surface-sunken` | `#E7E7E7` | `#18191A` |
 | `--color-text` | `#292A2E` | `#CECFD2` |
-| `--color-text-subtle` | `#505258` | `#A9ABAF` |
-| `--color-text-subtlest` | `#6B6E76` | `#96999E` |
-| `--color-text-brand` | `#1868DB` | `#669DF1` |
-| `--color-link` | `#1868DB` | `#669DF1` |
+| `--color-text-subtle` | `#3B3D42` | `#A9ABAF` |
+| `--color-text-subtlest` | `#505258` | `#96999E` |
+| `--color-text-brand` | `#1558BC` | `#669DF1` |
+| `--color-link` | `#1558BC` | `#669DF1` |
 | `--color-border` | `#0B120E24` | `#E3E4F21F` |
 | `--color-border-bold` | `#7D818A` | `#7E8188` |
-| `--color-border-focused` | `#4688EC` | `#8FB8F6` |
+| `--color-border-focused` | `#1868DB` | `#8FB8F6` |
+| `--color-border-input` | `#7D818A` | `#7E8188` |
 | `--color-background-brand-bold` | `#1868DB` | `#669DF1` |
 | `--color-background-selected` | `#E9F2FE` | `#1C2B42` |
 | `--color-background-accent-yellow-subtler` | `#F5E989` | `#533F04` |
@@ -169,6 +178,7 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 - [Atlassian Design System — Design tokens](https://atlassian.design/foundations/tokens/design-tokens)：値ではなく意味で選ぶ
 - [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値
 - [WCAG 2.2 — 1.4.1 Use of Color、1.4.3 Contrast、1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/)：色だけに頼らない、明るさの差
+- [taito-hasegawa.com](https://taito-hasegawa.com/)：Web の地の灰（`#EEEEEE`）。2026-12-03 にページの計算された背景色で確かめた
 
 ## 変更履歴
 
@@ -178,3 +188,4 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 | 2026-12-02 | 強調の語、まとまりの地、ハイライト、ダークモードを加えた |
 | 2026-12-02 | Atlassian の Color とその下のページから、まだ書いていなかった決まりを加えた（色の種類、名前の読み方、強さ、反転、操作の状態、accent の組み合わせ、色の呼び方） |
 | 2026-12-03 | Atlassian と照合し、accent の10色、役割を状況で選ぶこと、下のページへの案内を足した。accent の細かい決まりは [Accents](/design/foundations/color/accents/)、色の呼び方は [Color picker swatches](/design/foundations/color/color-picker-swatches/) へ移した（中身は変えていない） |
+| 2026-12-03 | Web の地を白から明るい灰（`#EEEEEE`、taito-hasegawa.com と同じ）にした。灰の上で明るさの差を保つため、補足の文字・リンク・入力欄の縁・フォーカスの枠を 1 段濃くした。スライドと印刷の地は白のまま |

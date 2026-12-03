@@ -64,13 +64,13 @@ updated: 2026-12-02
 
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
-| `--color-border-input` | `#8C8F97` | 選んでいない枠 |
+| `--color-border-input` | `#7D818A` | 選んでいない枠 |
 | `--color-background-input` | `#FFFFFF` | 選んでいない面 |
 | `--color-background-selected-bold` | `#1868DB` | 選んだときの面 |
 | `--color-icon-inverse` | `#FFFFFF` | 選んだときの印 |
 | `--color-border-danger` | `#E2483D` | 誤りのときの枠 |
 | `--color-text-danger` | `#AE2E24` | 必須の印（`*`） |
-| `--color-border-focused` | `#4688EC`・2px | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだときの枠 |
 
 ## 根拠と出典
 
@@ -83,3 +83,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Checkbox をトレースした |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

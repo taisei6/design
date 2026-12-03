@@ -91,9 +91,9 @@ updated: 2026-12-03
 
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
-| `--color-border-input` | `#8C8F97` | 欄の枠 |
+| `--color-border-input` | `#7D818A` | 欄の枠 |
 | `--color-background-input` | `#FFFFFF` | 欄の面（マウスを重ねると `#F8F8F8`） |
-| `--color-border-focused` | `#4688EC` | 選んでいる欄の枠 |
+| `--color-border-focused` | `#1868DB` | 選んでいる欄の枠 |
 | `--color-border-danger` | `#E2483D` | 誤りのときの枠 |
 | `--elevation-surface-overlay` | `#FFFFFF` | 開いた一覧の面 |
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | 開いた一覧の影 |
@@ -115,3 +115,4 @@ updated: 2026-12-03
 | 2026-12-02 | 初版。Atlassian の Date time picker をトレースした |
 | 2026-12-03 | Atlassian と照合し、今日の印、時計のボタンの動き、書き換えられる時刻、フォームでのラベルと間隔、地域ごとの書き方の例を足した。下のページ（Date picker、Time picker）の決まりもこのページにまとめた |
 | 2026-12-03 | 下のページ（Date picker、Time picker）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

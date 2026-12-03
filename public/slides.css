@@ -133,7 +133,7 @@
   height: var(--slide-height);
   box-sizing: border-box;
   padding: var(--slide-margin-top) var(--slide-margin-x) var(--slide-margin-bottom);
-  background: var(--elevation-surface);
+  background: var(--neutral-0); /* スライドの地は白のまま（2026-12-03 に Web の地 --elevation-surface を灰にしたが、スライドは変えていない） */
   color: var(--color-text);
   font-family: var(--family-sans);
 }

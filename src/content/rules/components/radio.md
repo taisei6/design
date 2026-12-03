@@ -86,13 +86,13 @@ updated: 2026-12-03
 
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
-| `--color-border-input` | `#8C8F97` | 選んでいない丸の縁 |
+| `--color-border-input` | `#7D818A` | 選んでいない丸の縁 |
 | `--color-background-input` | `#FFFFFF` | 丸の地（マウスを重ねると `#F8F8F8`） |
 | `--color-background-selected-bold` | `#1868DB` | 選んだ丸（マウスを重ねると `#1558BC`、押すと `#123263`） |
 | `--color-icon-inverse` | `#FFFFFF` | 選んだ丸の中の点 |
 | `--color-icon-danger` | `#C9372C` | 誤りのとき |
 | `--color-background-disabled` | `#0515240F` | 押せない丸の地 |
-| `--color-border-focused` | `#4688EC`・2px | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだときの枠 |
 | 角の丸み | 完全な丸 | `--radius-full` |
 
 ## 根拠と出典
@@ -110,3 +110,4 @@ updated: 2026-12-03
 | 2026-12-02 | 初版。Atlassian の Radio をトレースした |
 | 2026-12-03 | Atlassian と照合し、下のページ（Radio group）の決まり（縦に積む、矢印キー、まとまりごと押せなくする）を足した |
 | 2026-12-03 | 下のページ（Radio group）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

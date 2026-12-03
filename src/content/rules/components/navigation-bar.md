@@ -57,7 +57,7 @@ updated: 2026-12-03
 骨格は `src/layouts/Base.astro`（上のナビ）と `src/layouts/Doc.astro`（左ナビ・題名の帯・本文・目次）。——Draft
 
 - 骨格は TK Wiki と同じ（2026-12-03 に戻した）。幅 1220px の枠を中央に置き、外は灰色の地にする。
-- 上のナビの高さは 64px（`--layout-header`）。左はナビの列と同じ幅で、サイト名を置く。白い地に下線を引く。
+- 上のナビの高さは 64px（`--layout-header`）。左はナビの列と同じ幅で、サイト名を置く。ページと同じ地（`--elevation-surface`）に下線を引く。
 - 左ナビの幅は 260px（`--layout-nav`）。幅は変えられない。行の高さ 32、文字は 500 14/20。章は開け閉めでき、いまのページを含む章だけを開いておく。開いたときは、いまのページの行が見える所までナビを動かす。
 - 画面の幅が 900px 以下になると、左ナビは隠れる。上のナビの右のボタン（`aria-expanded` 付き）で開く。境目は TK Wiki と同じ。
 - 区画の印は、左ナビ（`nav`、名前「Rulebook navigation」）、本文（`main`）、目次（`aside`、名前「On this page」）、前後のページ（`nav`、名前「Previous and next pages」）。
@@ -94,7 +94,7 @@ updated: 2026-12-03
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-selected` | `#E9F2FE`（マウスを重ねると `#CFE1FD`） | 現在地の地 |
-| `--color-text-selected` | `#1868DB` | 現在地の文字。太さは 600 |
+| `--color-text-selected` | `#1558BC` | 現在地の文字。太さは 600 |
 | `--color-background-selected-bold` | `#1868DB` | 左端の印。幅 2px、高さ 12px、上下の真ん中 |
 
 区画の寸法（Atlassian の既定・最小・最大の幅）は [Layout](/design/components/navigation-system/layout/) に、上のナビの項目の寸法は [Top nav items](/design/components/navigation-system/top-nav-items/) に書く。
@@ -126,3 +126,4 @@ Atlassian の Page layout、Side navigation、Atlassian navigation は非推奨�
 | 2026-12-03 | このルールブックの節を、atlassian.design に合わせた今の寸法に書き直した |
 | 2026-12-03 | このルールブックの節を、TK Wiki と同じ骨格に戻した今の寸法に書き直した |
 | 2026-12-03 | 下のページ（Layout、Top nav items）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |

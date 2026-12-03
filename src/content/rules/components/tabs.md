@@ -93,9 +93,9 @@ updated: 2026-12-03
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-text-subtle` | `#505258` | 選んでいないタブ |
+| `--color-text-subtle` | `#3B3D42` | 選んでいないタブ |
 | `--color-text` | `#292A2E` | 押している間 |
-| `--color-text-selected` | `#1868DB` | 選んでいるタブの文字 |
+| `--color-text-selected` | `#1558BC` | 選んでいるタブの文字 |
 | `--color-border-selected` | `#1868DB` | 選んでいるタブの下線 |
 | `--color-border` | `#0B120E24` | マウスを重ねたときの下線、仕切り線 |
 | `--border-width-selected` | 2px | 下線の太さ |
@@ -115,3 +115,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Tabs をトレースした |
 | 2026-12-03 | Atlassian と照合し、Tooltip との関係と、自分で組むタブにも同じ動きを付けることを足した |
+| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
