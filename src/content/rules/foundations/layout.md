@@ -4,7 +4,7 @@ title: 格子
 nav: Grid
 lead: 枠・ナビ・本文の列・目次の寸法と、画面幅ごとの変わり方。
 order: 5
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -101,31 +101,43 @@ updated: 2026-12-02
 
 ### スライド
 
-#### 単位は 8px
+スライドの決まりは3層に分ける。このページに書くのは、どのスライドでも変えない数字（基礎）。組み方の判断（原則）と目指す水準（見本）は[スライドの組み方](../../patterns/slides/)に書く。——Convention
 
-スライドの位置と大きさは、すべて 8 の倍数にする。Web の尺度（4px）のちょうど2倍なので、Web の余白の段を2倍すればスライドでも使える。——Convention
+#### 12列×12行の格子
 
-#### 12列の格子
+1920×1080 の画面に、上下左右とも 124 の余白をとる。版面は x124〜1796、y124〜956（1672×832）。——Convention
 
-1920×1080 の画面に、左右の余白 112、列 112、列の間 32 で12列を引く。n 列ぶんの幅は 144n − 32（3列 400、4列 544、6列 832、8列 1120、12列 1696）。——Convention
+列は12、列 99、列の間 44。n 列ぶんの幅は 143n − 44（3列 385、4列 528、5列 671、6列 814、7列 957、12列 1672）。列の左端は x = 124 + 143k。——Convention
 
-<svg viewBox="0 0 1920 1080" width="100%" role="img" aria-label="1920×1080 の画面に引いた12列の格子" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1920" height="1080" style="fill:var(--elevation-surface)"/><g style="fill:var(--color-background-information)"><rect x="112" y="104" width="112" height="872"/><rect x="256" y="104" width="112" height="872"/><rect x="400" y="104" width="112" height="872"/><rect x="544" y="104" width="112" height="872"/><rect x="688" y="104" width="112" height="872"/><rect x="832" y="104" width="112" height="872"/><rect x="976" y="104" width="112" height="872"/><rect x="1120" y="104" width="112" height="872"/><rect x="1264" y="104" width="112" height="872"/><rect x="1408" y="104" width="112" height="872"/><rect x="1552" y="104" width="112" height="872"/><rect x="1696" y="104" width="112" height="872"/></g><g style="fill:var(--color-text-subtle);font:400 40px var(--family-sans)"><text x="112" y="72">余白 112</text><text x="256" y="1040">列 112・間 32</text><text x="1808" y="72" text-anchor="end">1920 × 1080</text></g></svg>
+行は12、行 17、行の間 44。本文は y268〜956（688）。行の上端は y = 268 + 61k、m 行ぶんの高さは 61m − 44（3行 139、4行 200、6行 322、12行 688）。よく使う配置に縦の2・3・4等分が要るので、12行にした。——Convention
+
+<svg viewBox="0 0 1920 1080" width="100%" role="img" aria-label="1920×1080 の画面に引いた12列×12行の格子" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1920" height="1080" style="fill:var(--elevation-surface)"/><rect x="124" y="124" width="1672" height="104" style="fill:var(--color-background-neutral)"/><g style="fill:var(--color-background-information)"><rect x="124" y="124" width="99" height="832"/><rect x="267" y="124" width="99" height="832"/><rect x="410" y="124" width="99" height="832"/><rect x="553" y="124" width="99" height="832"/><rect x="696" y="124" width="99" height="832"/><rect x="839" y="124" width="99" height="832"/><rect x="982" y="124" width="99" height="832"/><rect x="1125" y="124" width="99" height="832"/><rect x="1268" y="124" width="99" height="832"/><rect x="1411" y="124" width="99" height="832"/><rect x="1554" y="124" width="99" height="832"/><rect x="1697" y="124" width="99" height="832"/></g><g style="fill:var(--color-border-information);opacity:0.5"><rect x="124" y="268" width="1672" height="17"/><rect x="124" y="329" width="1672" height="17"/><rect x="124" y="390" width="1672" height="17"/><rect x="124" y="451" width="1672" height="17"/><rect x="124" y="512" width="1672" height="17"/><rect x="124" y="573" width="1672" height="17"/><rect x="124" y="634" width="1672" height="17"/><rect x="124" y="695" width="1672" height="17"/><rect x="124" y="756" width="1672" height="17"/><rect x="124" y="817" width="1672" height="17"/><rect x="124" y="878" width="1672" height="17"/><rect x="124" y="939" width="1672" height="17"/></g><g style="fill:var(--color-text-subtle);font:400 40px var(--family-sans)"><text x="124" y="84">余白 124</text><text x="124" y="1040">列 99・間 44／行 17・間 44</text><text x="1796" y="84" text-anchor="end">1920 × 1080</text></g></svg>
+
+#### 見出し帯は y124〜228
+
+小見出し（20/32）を y124、題名（56/72）を y156〜228 に置き、題名の下を 40 空けて本文を y268 から始める。見出しのないページ（写真だけなど）は行に乗せず、版面 y124〜956 をそのまま使う。——Convention
 
 #### 端を列の境目にそろえる
 
-文字の塊、写真、箱の左端と右端は、どれも列の境目に合わせる。版面の上下は y104〜976。——Convention
+文字の塊、写真、箱の左端と右端は、どれも列の境目に合わせる。——Convention
 
-#### 縦は見出し帯と6行
+#### 行に合わせるのは写真と図だけ
 
-見出し帯は y104〜208（小見出しの行 32 ＋ 題名の行 72）。間を 32 空けて、本文を y240〜976 に置く。本文は6行で、行 96、行の間 32。n 行ぶんの高さは 128n − 32 で、2行ぶん（224）は本文の3等分、3行ぶん（352）は2等分にもなる。——Convention
+写真と図の上端・下端は行の境目に置く。文字と箱は行に乗せず、本文の上端と下端（または写真の端）にそろえ、間は中身の量で配る。文字の行送り（48、64）と行の周期（61）は公倍数が小さくならないので、文字を行に乗せると項目の間が不ぞろいになり、下に半端な空きが残る。——Convention
 
-#### 上端と下端を行の境目にそろえる
+写真の下に文章や箱が付くときは、写真の上端だけを行に合わせ、写真の高さは文章（箱）を除いた残りにする。——Convention
 
-写真、箱、図の上端と下端は、行の境目に合わせる。本文の下端は、どのスライドでも 976 にそろえる。ページ番号は、右端を 1808 にそろえて y1008〜1040 に置く。——Convention
+#### 写真は区画に合わせて切る
 
-#### 写真の縦横比は保つ
+写真の比率で区画を選ばず、格子の区画に合わせて切る（`object-fit: cover`）。ただし区画の細長さ（長い辺 ÷ 短い辺）は、横長は 2.0 まで（1.78＝16:9 以下が好ましい）、縦長は 2.6 まで（2.0 以下に留める）。細長く切ると、写っているものが分からなくなる。限度を超える区画は使わず、組み方を変える（列を減らして写真を細くし、文を広げる、など）。——Convention
 
-写真を区画に入れるときは、元の縦横比を保ち、切るのは 5% 以内にする。たとえば 16:9 の写真は 9列×6行（1264×736）なら 3.4%、3:2 の写真は 4列×3行（544×352）なら 2.9% 切るだけで入る。——Convention
+#### 8px 単位は余白と行送りだけ
+
+格子（143、61）は 8 の倍数ではない。8px の単位は、[余白の段](../spacing/)と[文字の行送り](../typography/)だけに使う。——Convention
+
+#### ページ番号は右下
+
+ページ番号は、右端を版面の右端 1796 にそろえ、上端を y988（本文の下端 ＋ 32）に置く。文字はラベルの段。——Convention
 
 ### 印刷する文書
 
@@ -156,21 +168,25 @@ Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」�
 
 | 名前 | 値 |
 |---|---|
-| `--slide-unit` | 8px |
-| `--slide-margin-x` | 112px |
-| `--slide-column` | 112px |
-| `--slide-gutter` | 32px |
-| `--slide-margin-top` / `-bottom` | 104px |
-| `--slide-body-top` | 240px（本文の上端） |
-| `--slide-row` | 96px（6行） |
-| `--slide-row-gap` | 32px |
+| `--slide-margin-x` / `-top` / `-bottom` | 124px |
+| `--slide-column` | 99px |
+| `--slide-gutter` | 44px |
+| `--slide-body-top` | 268px（本文の上端） |
+| `--slide-body-height` | 688px |
+| `--slide-rows` | 12 |
+| `--slide-row` | 17px |
+| `--slide-row-gap` | 44px |
+| `--slide-header-gap` | 40px（題名の下の空き） |
+| `--slide-page-number-top` | 988px |
+| `--slide-photo-max-ratio-landscape` / `-portrait` | 2 / 2.6 |
+| `--slide-unit` | 8px（余白の段と行送りだけ） |
 
 ## 根拠と出典
 
 - [Atlassian Design System — Grid](https://atlassian.design/foundations/grid)：本文の領域だけに引く12列、そろえるもの・そろえないもの、画面幅ごとの区切り、格子の3つの種類
 - [Atlassian Design System — Spacing](https://atlassian.design/foundations/spacing)：8px を基本の段にした余白の尺度
 - このルールブックの実装：`public/tokens.css` の `--layout-*`、`src/layouts/Doc.astro`、`src/layouts/Base.astro`
-- スライドを作ったときのユーザーの判断（格子に全要素をそろえる、下端をそろえる）
+- スライドを作ったときのユーザーの判断（格子に全要素をそろえる、本文の上端と下端にそろえる、写真は格子を優先する、細長さの限度）
 
 ## 変更履歴
 
@@ -179,3 +195,4 @@ Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」�
 | 2026-12-02 | スライドの格子を決めた。単位 8px、12列（余白 112、列 112、間 32） |
 | 2026-12-02 | スライドの縦の格子を決めた。見出し帯 y104〜208、本文 y240〜976 を6行 |
 | 2026-12-02 | Web の格子を加えた。Atlassian の Grid をトレースし、このルールブックの骨格の寸法を書いた |
+| 2026-12-03 | スライドの格子を組み直した。余白 124、12列（列 99、間 44）×12行（行 17、間 44）、本文 y268〜956。文字は行に乗せず、写真と図だけを行に合わせる。写真は区画に合わせて切り、細長さに限度を置く（「縦横比を保ち 5% 以内」は取り消し）。ページ番号は x1796・y988 |
