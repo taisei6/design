@@ -25,9 +25,13 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <div class="frame">
       <header class="header">
         {hasNav && (
-          <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Menu">
+          <!-- アイコンボタン：名前は見えない文字でボタンの中に置き、同じ名前をツールチップで見せる（Icon button・Tooltip のページ） -->
+          <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" lang="en">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" /><path d="M6 2.75v10.5" /></svg>
+            <span class="visually-hidden">Menu</span>
           </button>
+          <!-- 中身がボタンの名前と同じなので、二重に読まれないよう読み上げからは隠す -->
+          <span class="tooltip" id="menu-tooltip" aria-hidden="true" lang="en" hidden>Menu</span>
         )}
         <a class="logo" lang="en" href={url()}><span class="mark" aria-hidden="true"></span>{SITE_TITLE}</a>
       </header>
@@ -39,6 +43,31 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
         const open = document.body.classList.toggle('nav-open');
         btn.setAttribute('aria-expanded', String(open));
       });
+
+      // ツールチップ（Atlassian の Tooltip）：300ms 遅れて出て、300ms 遅れて消える。
+      // マウスを重ねたときと、キーボードで選んだとき（:focus-visible）に出す。Esc とスクロールではすぐ消す
+      const tip = document.getElementById('menu-tooltip');
+      if (btn && tip) {
+        const DELAY = 300;
+        const GAP = 8; // きっかけとの間（@atlaskit/tooltip の offset）
+        let timer: number | undefined;
+        const place = () => {
+          const b = btn.getBoundingClientRect();
+          const t = tip.getBoundingClientRect();
+          // 既定はきっかけの下の真ん中。画面からはみ出すときは内側へずらす
+          const left = Math.min(Math.max(GAP, b.left + (b.width - t.width) / 2), window.innerWidth - t.width - GAP);
+          tip.style.left = `${left}px`;
+          tip.style.top = `${b.bottom + GAP}px`;
+        };
+        const show = () => { clearTimeout(timer); timer = window.setTimeout(() => { tip.hidden = false; place(); }, tip.hidden ? DELAY : 0); };
+        const hide = (now = false) => { clearTimeout(timer); if (now) tip.hidden = true; else timer = window.setTimeout(() => { tip.hidden = true; }, DELAY); };
+        btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
+        btn.addEventListener('pointerleave', () => hide());
+        btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) show(); });
+        btn.addEventListener('blur', () => hide(true));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(true); });
+        window.addEventListener('scroll', () => hide(true), { passive: true });
+      }
     </script>
   </body>
 </html>
@@ -78,6 +107,19 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     color: var(--color-icon-subtle);
   }
   .menu:hover { background: var(--color-background-neutral-subtle-hovered); }
+  /* ツールチップ（値は Tooltip のページ） */
+  .tooltip {
+    position: fixed;
+    z-index: 30;
+    max-width: 240px;
+    padding: var(--space-1) var(--space-1-5);
+    border-radius: var(--radius-4);
+    background: var(--color-background-neutral-bold);
+    color: var(--color-text-inverse);
+    font: var(--font-body-small);
+    pointer-events: none;
+  }
+  .tooltip[hidden] { display: none; }
   @media (max-width: 1023px) {
     .header { padding: 0 var(--space-4); }
     .menu { display: grid; }
