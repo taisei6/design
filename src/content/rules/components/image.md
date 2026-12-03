@@ -1,5 +1,5 @@
 ---
-title: 画像
+title: Image
 nav: Image
 lead: 明るい表示とダークの表示で、差し替えられる画像。
 order: 204

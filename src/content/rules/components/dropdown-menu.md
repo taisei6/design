@@ -1,5 +1,5 @@
 ---
-title: ドロップダウンメニュー
+title: Dropdown menu
 nav: Dropdown menu
 lead: ボタンを押すと開き、動作や選択肢の一覧を見せる部品。
 order: 106

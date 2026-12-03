@@ -1,7 +1,7 @@
 ---
 group: Content
 slug: foundations/content
-title: 言葉
+title: Content
 nav: Overview
 lead: 原稿の書き方と、情報の階層。言葉の細かい決まりは、下の5つのページで決める。
 order: 3.0
@@ -82,11 +82,11 @@ JTF日本語標準スタイルガイドの慣習に従う。——Convention
 
 ### Web・Wiki
 
-上のとおり。組版（行の揃え方、禁則、字間）は[文字](../typography/)で決める。——Convention
+上のとおり。組版（行の揃え方、禁則、字間）は [Typography](../typography/) で決める。——Convention
 
 ### スライド
 
-上のとおり。色で強調する語は、1枚に1か所までにする（[色](../color/)の「強調する語」）。——Draft
+上のとおり。色で強調する語は、1枚に1か所までにする（[Color](../color/) の「強調する語」）。——Draft
 
 ### 印刷する文書
 

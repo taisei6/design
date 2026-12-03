@@ -1,5 +1,5 @@
 ---
-title: アイコン
+title: Iconography
 nav: Iconography
 lead: 操作、機能、場所、よくある行動を表す小さな記号。言葉を助けるために使う。
 order: 9
@@ -76,7 +76,7 @@ updated: 2026-12-02
 
 ### まわりの余白
 
-アイコンのまわりの空きは、[余白](../spacing/)の尺度から選び、入れ物の内側の余白として付ける。——Convention
+アイコンのまわりの空きは、[Spacing](../spacing/) の尺度から選び、入れ物の内側の余白として付ける。——Convention
 
 ### 形をそろえる
 

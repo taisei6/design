@@ -1,5 +1,5 @@
 ---
-title: 現在地を知る
+title: Wayfinding
 nav: Wayfinding
 lead: 今どこにいるかが、いつでもわかる。
 order: 3

@@ -1,5 +1,5 @@
 ---
-title: タグの群
+title: Tag group
 nav: Tag group
 lead: いくつものタグを、まとめて並べ、そろえる。
 order: 305
@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 ## よい使い方
 
-タグの群（tag group）は、関係のある [タグ](/design/components/tag/) を並べる入れ物。並びとそろえは群が受け持つ。
+タグの群（tag group）は、関係のある [Tag](/design/components/tag/) を並べる入れ物。並びとそろえは群が受け持つ。
 
 ### 群の中のタグは、同じ種類にそろえる
 
@@ -48,7 +48,7 @@ updated: 2026-12-02
 
 ### スライド
 
-タグを並べるときの間は、[タグ](/design/components/tag/) のスライドの値（16）に従う。——Draft
+タグを並べるときの間は、[Tag](/design/components/tag/) のスライドの値（16）に従う。——Draft
 
 ### 印刷する文書
 
@@ -56,7 +56,7 @@ Web・Wiki と同じ。——Draft
 
 ## 値
 
-群だけの値はない。タグの値は [タグ](/design/components/tag/) のページにある。
+群だけの値はない。タグの値は [Tag](/design/components/tag/) のページにある。
 
 ## 根拠と出典
 

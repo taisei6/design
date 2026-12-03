@@ -1,6 +1,6 @@
 ---
 slug: components/navigation-system
-title: ナビゲーションの骨格
+title: Navigation system
 nav: Navigation system
 lead: ページを区画に分け、サイトの中の現在地と、ほかのページへの道を示す。
 order: 704
@@ -77,7 +77,7 @@ updated: 2026-12-03
 - 上のナビの高さは 64px（`--layout-header`）。Atlassian の 56px より高い。
 - 左ナビの幅は 260px（`--layout-nav`）で固定。幅は変えられない。Atlassian の既定 320px・最小 240px とは違う。
 - 画面の幅が 900px 以下になると、左ナビは隠れる。上のナビのメニューのボタン（`aria-expanded` 付き）で、画面いっぱいに重ねて開く。Atlassian の 1,023px とは境目が違う。
-- 区画の印は、左ナビ（`nav`、名前「ルールブックの目次」）、本文（`main`）、目次（`aside`、名前「このページの目次」）、前後のページ（`nav`、名前「前後のページ」）。
+- 区画の印は、左ナビ（`nav`、名前「Rulebook navigation」）、本文（`main`）、目次（`aside`、名前「On this page」）、前後のページ（`nav`、名前「Previous and next pages」）。
 - 飛ばすリンクは、まだない。
 
 ### Wiki（Quartz）

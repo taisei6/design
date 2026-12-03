@@ -1,5 +1,5 @@
 ---
-title: メニュー
+title: Menu
 nav: Menu
 lead: 選べる項目を並べて、移動したり、動作を選んだりできるようにする。
 order: 703

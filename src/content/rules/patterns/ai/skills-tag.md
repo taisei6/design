@@ -1,5 +1,5 @@
 ---
-title: スキルのタグ
+title: Skills tag
 nav: Skills tag
 lead: Rovo のスキル（決まった AI の操作）を示す、いちばんの目印。
 order: 112

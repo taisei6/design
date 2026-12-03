@@ -1,5 +1,5 @@
 ---
-title: AI の色
+title: AI color
 nav: AI color
 lead: AI が動いていることを示す、印としての色。Rovo では4つのブランド色と、濃い黒・白を使う。
 order: 105
@@ -7,7 +7,7 @@ group: AI
 updated: 2026-12-03
 ---
 
-このページは、土台の[色](/design/foundations/color/)との差分だけを書く。AI の画面でも、文字、地、線のふつうの色は土台の決まりに従う。Atlassian の AI の決まり（Rovo UI）が足しているのは、AI だと見分けるための印の色だけだ。——Convention
+このページは、土台の [Color](/design/foundations/color/) との差分だけを書く。AI の画面でも、文字、地、線のふつうの色は土台の決まりに従う。Atlassian の AI の決まり（Rovo UI）が足しているのは、AI だと見分けるための印の色だけだ。——Convention
 
 ## よい使い方
 
@@ -29,7 +29,7 @@ AI が動いているときは、4色を薄めずに、はっきり区切った�
 
 ### 色だけで AI だと伝えない
 
-色の見分けにくい人がいる。AI の操作には、[AI のアイコン](../icon/)や言葉も付ける。——Standard
+色の見分けにくい人がいる。AI の操作には、[AI icon](../icon/) や言葉も付ける。——Standard
 
 ## 詳細
 
@@ -46,11 +46,11 @@ Rovo では、Atlassian のブランド色から4つを組み合わせる。—�
 
 ### 4色が出る場所と、並べる順
 
-4色がよく出るのは、生成中の状態（[生成中の枠](../generative-border/)）、Rovo のロゴ、Rovo の小さな絵（[AI のイラスト](../illustration/)）の3つ。どれも Rovo の色のトークンを使う。並べる順は、時計回りに青 → 紫 → サフラン → ライムにする。——Convention
+4色がよく出るのは、生成中の状態（[Generative border](../generative-border/)）、Rovo のロゴ、Rovo の小さな絵（[AI illustration](../illustration/)）の3つ。どれも Rovo の色のトークンを使う。並べる順は、時計回りに青 → 紫 → サフラン → ライムにする。——Convention
 
 ### 黒と白で、AI の操作をふつうの UI と分ける
 
-Rovo では、明るいテーマで濃い黒、ダークで純白を、少しだけ使う。AI の操作を、ふつうの UI と見分けるためだ。塗る色は `color.rovo.background.brand.bold`。AI の主ボタン（[AI のボタン](../button/)）、カーソル、共同編集で相手の位置を示す印（telepointer）に使う。——Convention
+Rovo では、明るいテーマで濃い黒、ダークで純白を、少しだけ使う。AI の操作を、ふつうの UI と見分けるためだ。塗る色は `color.rovo.background.brand.bold`。AI の主ボタン（[AI button](../button/)）、カーソル、共同編集で相手の位置を示す印（telepointer）に使う。——Convention
 
 ### 土台の色との違い
 

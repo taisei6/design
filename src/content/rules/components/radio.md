@@ -1,5 +1,5 @@
 ---
-title: ラジオボタン
+title: Radio
 nav: Radio
 lead: いくつかの選択肢から、1つだけを選ばせる入力の部品。
 order: 109

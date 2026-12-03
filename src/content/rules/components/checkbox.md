@@ -1,5 +1,5 @@
 ---
-title: チェックボックス
+title: Checkbox
 nav: Checkbox
 lead: いくつかの選択肢から、0個以上を選ばせる入力の部品。
 order: 103

@@ -10,7 +10,7 @@ const date = updated?.toISOString().slice(0, 10);
   )}
   <h1>{title}</h1>
   <p class="lead">{lead}</p>
-  {date && <p class="meta"><span class="chip">更新 <time datetime={date}>{date}</time></span></p>}
+  {date && <p class="meta"><span class="chip">Updated <time datetime={date}>{date}</time></span></p>}
   <slot />
 </div>
 

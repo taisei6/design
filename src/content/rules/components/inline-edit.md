@@ -1,5 +1,5 @@
 ---
-title: その場で編集
+title: Inline edit
 nav: Inline edit
 lead: 読む表示と編集する表示を、同じページの上で切り替える。
 order: 1004

@@ -1,5 +1,5 @@
 ---
-title: 動き
+title: Motion
 nav: Motion
 lead: 何が変わったか、なぜ変わったか、次に何をするかを伝えるための動き。飾りには使わない。
 order: 8

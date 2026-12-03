@@ -1,5 +1,5 @@
 ---
-title: オブジェクト
+title: Object
 nav: Object
 lead: 内容の種類を、決まった色の付いたアイコンで表す。
 order: 206

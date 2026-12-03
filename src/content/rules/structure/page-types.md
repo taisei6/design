@@ -1,5 +1,5 @@
 ---
-title: ページの種類
+title: Page types
 nav: Page types
 lead: ページの種類ごとに、決まった組み方を使う。
 order: 2

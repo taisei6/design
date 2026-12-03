@@ -1,5 +1,5 @@
 ---
-title: タイル
+title: Tile
 nav: Tile
 lead: 角の丸い正方形の入れ物に、絵文字やロゴなどを入れて、名詞を表す。
 order: 207

@@ -1,5 +1,5 @@
 ---
-title: パンくず
+title: Breadcrumbs
 nav: Breadcrumbs
 lead: サイトの階層の中で、いまのページがどこにあるかを、上の段から順に示す。
 order: 701

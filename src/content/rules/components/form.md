@@ -1,5 +1,5 @@
 ---
-title: フォーム
+title: Form
 nav: Form
 lead: 人に情報を入れてもらい、送ってもらうためのまとまり。
 order: 108

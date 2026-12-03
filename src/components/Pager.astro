@@ -5,9 +5,9 @@ interface Props { prev?: Link; next?: Link }
 const { prev, next } = Astro.props;
 ---
 {(prev || next) && (
-  <nav class="pager" aria-label="前後のページ">
-    {prev ? <a href={prev.href}><small>前のページ</small><b>{prev.title}</b></a> : <span />}
-    {next ? <a href={next.href} class="next"><small>次のページ</small><b>{next.title}</b></a> : <span />}
+  <nav class="pager" aria-label="Previous and next pages">
+    {prev ? <a href={prev.href}><small>Previous</small><b>{prev.title}</b></a> : <span />}
+    {next ? <a href={next.href} class="next"><small>Next</small><b>{next.title}</b></a> : <span />}
   </nav>
 )}
 

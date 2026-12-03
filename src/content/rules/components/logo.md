@@ -1,5 +1,5 @@
 ---
-title: ロゴ
+title: Logo
 nav: Logo
 lead: ブランドやアプリを、語、記号、またはその組み合わせで表す。
 order: 205

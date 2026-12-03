@@ -1,7 +1,7 @@
 ---
 group: AI
 slug: patterns/ai
-title: AI の場面
+title: AI
 nav: Overview
 lead: AI が人と関わる場面の、見た目と振る舞いの決まり。Atlassian の Rovo UI を写した入口のページ。
 order: 101
@@ -37,7 +37,7 @@ Atlassian は、AI の場面を作るか、どう作るかを決めるときに�
 
 ### 私たちの場合：AI であることは言葉と構造で示す
 
-私たちは Rovo の色・動き・イラストを持たない。AI が書いた、変えた、提案したことは、言葉で示す。返信の構造は[チャットの返信](../../foundations/content/chat-replies/)に従う。——Draft
+私たちは Rovo の色・動き・イラストを持たない。AI が書いた、変えた、提案したことは、言葉で示す。返信の構造は [Chat replies](../../foundations/content/chat-replies/) に従う。——Draft
 
 ## 詳細
 
@@ -45,9 +45,9 @@ Atlassian は、AI の場面を作るか、どう作るかを決めるときに�
 
 | ページ | Atlassian の名前 | 中身 |
 |---|---|---|
-| [AI とのやりとり](interaction/) | AI interaction guidelines | AI が文脈をつかみ、動き、人と責任を持って働くための8つの指針 |
-| [人とエージェント](multiplayer/) | AMP Patterns | 人と AI のエージェントが同じチームで働くときの型 |
-| [AI の声と調子](voice-and-tone/) | Voice and tone（Rovo） | AI が話すときに、ふつうの声と調子に足す決まり |
+| [AI interaction](interaction/) | AI interaction guidelines | AI が文脈をつかみ、動き、人と責任を持って働くための8つの指針 |
+| [Human and agent](multiplayer/) | AMP Patterns | 人と AI のエージェントが同じチームで働くときの型 |
+| [AI voice and tone](voice-and-tone/) | Voice and tone（Rovo） | AI が話すときに、ふつうの声と調子に足す決まり |
 
 ### Rovo の土台と部品
 
@@ -55,14 +55,14 @@ Rovo UI には、上のほかに Rovo だけの土台（色、重なり、動き
 
 | ページ | 中身 |
 |---|---|
-| [AI の色](color/) | 4色の順と、AI の操作だけに使う黒と白 |
-| [AI の面の高さ](elevation/) | AI の浮く面 |
-| [AI の動き](motion/) | 生成中と、順に出す動き |
-| [AI のアイコン](icon/) | AI を示すアイコン |
-| [AI のイラスト](illustration/) | AI の場面のイラスト |
-| [生成中の枠](generative-border/) | 生成中を示す4色の枠 |
-| [AI のボタン](button/) | AI を呼び出すボタン |
-| [スキルのタグ](skills-tag/) | AI のスキルを示すタグ |
+| [AI color](color/) | 4色の順と、AI の操作だけに使う黒と白 |
+| [AI elevation](elevation/) | AI の浮く面 |
+| [AI motion](motion/) | 生成中と、順に出す動き |
+| [AI icon](icon/) | AI を示すアイコン |
+| [AI illustration](illustration/) | AI の場面のイラスト |
+| [Generative border](generative-border/) | 生成中を示す4色の枠 |
+| [AI button](button/) | AI を呼び出すボタン |
+| [Skills tag](skills-tag/) | AI のスキルを示すタグ |
 
 ## 媒体ごとの違い
 

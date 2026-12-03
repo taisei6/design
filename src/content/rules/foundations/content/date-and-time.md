@@ -1,6 +1,6 @@
 ---
 group: Content
-title: 日付と時刻
+title: Date and time
 nav: Date and time
 lead: 日付と時刻を、はっきり、いつも同じ形で書く。
 order: 3.4

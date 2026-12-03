@@ -1,5 +1,5 @@
 ---
-title: カレンダー
+title: Calendar
 nav: Calendar
 lead: 1か月分の日付を表の形で見せ、その中から日付を選ばせる部品。
 order: 102

@@ -1,5 +1,5 @@
 ---
-title: 見出し
+title: Heading
 nav: Heading
 lead: ページの題名と、中身の区切りを示す。
 order: 1003
@@ -7,7 +7,7 @@ group: Text and data display
 updated: 2026-12-02
 ---
 
-見出しの大きさの段そのものは、[文字](../../foundations/typography/)のページで決める。このページは、見出しの使い方と段の付け方を決める。
+見出しの大きさの段そのものは、[Typography](../../foundations/typography/) のページで決める。このページは、見出しの使い方と段の付け方を決める。
 
 ## よい使い方
 
@@ -31,13 +31,13 @@ updated: 2026-12-02
 
 ### 大きさは文字の段から選ぶ
 
-見出しの大きさ、太さ、本文との大きさの関係（段の差をはっきり付ける、本文より小さくしない、本文の2倍以内）は、[文字](../../foundations/typography/)の「見出しの使い分け」に従う。新しい大きさを作らない。——Convention
+見出しの大きさ、太さ、本文との大きさの関係（段の差をはっきり付ける、本文より小さくしない、本文の2倍以内）は、[Typography](../../foundations/typography/) の「見出しの使い分け」に従う。新しい大きさを作らない。——Convention
 
 ## 詳細
 
 ### 部品の中の文字に見出しを使わない
 
-ボタン、入力欄、小さなラベル、メニューの中の文字には、見出しを使わない。詳しくは[文字](../../foundations/typography/)に従う。——Convention
+ボタン、入力欄、小さなラベル、メニューの中の文字には、見出しを使わない。詳しくは [Typography](../../foundations/typography/) に従う。——Convention
 
 ### 色はふつうの文字の色
 
@@ -61,17 +61,17 @@ Atlassian の見出しの部品は、大きさから段の数字を自動で決�
 
 ルールブックは、題名の帯の題名を `h1`、区画を `h2`、まとまりを `h3` にする。大きさは `--font-h1`（40px）、`--font-h2`（24px）、`--font-h3`（20px）。`h2` の前には線を引く。——Convention
 
-ルールブックの `h1`（40px）は本文の2.5倍で、Atlassian の「本文の2倍以内」から外れている。直すかどうかは、[文字](../../foundations/typography/)のページで決める。——Draft
+ルールブックの `h1`（40px）は本文の2.5倍で、Atlassian の「本文の2倍以内」から外れている。直すかどうかは、[Typography](../../foundations/typography/) のページで決める。——Draft
 
 Wiki（Quartz）では、ページの題名が `h1` になる。本文の見出しは `##`（`h2`）から始め、段を飛ばさない。——Draft
 
 ### スライド
 
-1枚の題名が、そのスライドの一番上の見出しに当たる。1枚に1つだけ置く。大きさは[文字](../../foundations/typography/)の「スライド」の節の6段から選ぶ（題名 56、表紙の題名 48、ラベル 20 など）。新しい段を作らない。——Convention
+1枚の題名が、そのスライドの一番上の見出しに当たる。1枚に1つだけ置く。大きさは [Typography](../../foundations/typography/) の「スライド」の節の6段から選ぶ（題名 56、表紙の題名 48、ラベル 20 など）。新しい段を作らない。——Convention
 
 スライドの題名（56px）は本文（32px）の 1.75 倍で、「本文の2倍以内」に合っている。——Draft
 
-小見出し（欧文の大文字、灰色）は、[文字](../../foundations/typography/)の決まりに従う。見出しの段の数には数えない。——Draft
+小見出し（欧文の大文字、灰色）は、[Typography](../../foundations/typography/) の決まりに従う。見出しの段の数には数えない。——Draft
 
 ### 印刷する文書
 
@@ -87,7 +87,7 @@ Web と同じく、題名を1つにし、段を飛ばさない。——Draft
 | 色 | `--color-text` | `#292A2E` |
 | 濃い地の上の色 | `--color-text-inverse` | `#FFFFFF` |
 
-スライドの値は [文字](../../foundations/typography/)のページと [slides.css](/design/slides.css) にある。
+スライドの値は [Typography](../../foundations/typography/) のページと [slides.css](/design/slides.css) にある。
 
 ## 根拠と出典
 

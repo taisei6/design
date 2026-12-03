@@ -1,5 +1,5 @@
 ---
-title: スライダー
+title: Range
 nav: Range
 lead: 線の上のつまみを動かして、おおよその値を選ばせる部品。
 order: 110

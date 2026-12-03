@@ -1,5 +1,5 @@
 ---
-title: 導線
+title: Flows
 nav: Flows
 lead: 読む人が迷わずに目的の場所へたどり着く道筋。
 order: 3

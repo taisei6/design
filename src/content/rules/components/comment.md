@@ -1,5 +1,5 @@
 ---
-title: コメント
+title: Comment
 nav: Comment
 lead: ページや作業について、人の意見ややりとりを並べて見せる部品。
 order: 104

@@ -1,5 +1,5 @@
 ---
-title: 横の面
+title: Panel
 nav: Panel
 lead: 本文の横に開き、ページを離れずに関連する情報や短い作業を見せる。
 order: 403

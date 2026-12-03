@@ -1,5 +1,5 @@
 ---
-title: 回る印
+title: Spinner
 nav: Spinner
 lead: 中身を読み込んでいることを、回る印で知らせる。
 order: 503

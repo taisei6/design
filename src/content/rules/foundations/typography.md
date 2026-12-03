@@ -1,5 +1,5 @@
 ---
-title: 文字
+title: Typography
 nav: Typography
 lead: 書体、大きさ、行送り、1行の長さ。
 order: 7
@@ -99,7 +99,7 @@ Atlassian は文字の大きさを rem で指定する。ブラウザの文字�
 
 ### 階層は大きさ、太さ、色で作る
 
-いちばん大事な所は、文字の段と太さで目を引く。主な内容と補足は、大きさと文字の色（`--color-text` → `--color-text-subtle` → `--color-text-subtlest`）で分ける。見出しに色は付けない（[色](../color/)を参照）。——Convention
+いちばん大事な所は、文字の段と太さで目を引く。主な内容と補足は、大きさと文字の色（`--color-text` → `--color-text-subtle` → `--color-text-subtlest`）で分ける。見出しに色は付けない（[Color](../color/) を参照）。——Convention
 
 ### 数字を目立たせる段（metric）
 

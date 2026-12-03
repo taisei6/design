@@ -1,5 +1,5 @@
 ---
-title: ツールチップ
+title: Tooltip
 nav: Tooltip
 lead: 押せる部品にマウスを重ねたり、キーボードで選んだりしたときに、その部品を短く説明する。
 order: 804

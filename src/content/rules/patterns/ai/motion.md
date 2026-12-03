@@ -1,5 +1,5 @@
 ---
-title: AI の動き
+title: AI motion
 nav: AI motion
 lead: AI が話を聞いて合わせていると感じさせる動き。値は土台と同じで、強さを場面に合わせる。
 order: 107
@@ -7,7 +7,7 @@ group: AI
 updated: 2026-12-03
 ---
 
-このページは、土台の[動き](/design/foundations/motion/)との差分だけを書く。動きを使ってよいかの判断、時間、曲線は土台の決まりに従う。
+このページは、土台の [Motion](/design/foundations/motion/) との差分だけを書く。動きを使ってよいかの判断、時間、曲線は土台の決まりに従う。
 
 ## よい使い方
 
@@ -26,8 +26,8 @@ Rovo の動きは、流れるように続き、人らしく見えるようにす
 | 強さ | Rovo の例 |
 |---|---|
 | 控えめ（subtle） | AI でない選択肢と並ぶ所で、マウスを重ねるとアイコンが動く |
-| 目的のある（purposeful） | 生成の最中であることを示すため、モザイク模様の枠が動き続ける（[生成中の枠](../generative-border/)） |
-| 表情豊か（expressive） | 着地の画面のような AI 専用の面で、小さな絵が振り付けどおりに全部動く（[AI のイラスト](../illustration/)） |
+| 目的のある（purposeful） | 生成の最中であることを示すため、モザイク模様の枠が動き続ける（[Generative border](../generative-border/)） |
+| 表情豊か（expressive） | 着地の画面のような AI 専用の面で、小さな絵が振り付けどおりに全部動く（[AI illustration](../illustration/)） |
 
 これは、土台の「よく見る動きほど短く、控えめにする」を、AI の場面に当てはめたものと読める。——Draft
 
@@ -80,7 +80,7 @@ AI の動きは使わない。土台の動きの決まりに従う。——Draft
 
 ## 値
 
-AI だけの値はない。土台の[動き](/design/foundations/motion/)の値を使う。
+AI だけの値はない。土台の [Motion](/design/foundations/motion/) の値を使う。
 
 参考に、Atlassian の順に出す部品の見本（Examples）では、各要素の出方と消え方を次の組にしている。
 

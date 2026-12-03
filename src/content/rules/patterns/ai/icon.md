@@ -1,5 +1,5 @@
 ---
-title: AI のアイコン
+title: AI icon
 nav: AI icon
 lead: AI で動く機能と、生成する操作を表すアイコン。きらめき（sparkle）の形が AI の目印になる。
 order: 108
@@ -7,7 +7,7 @@ group: AI
 updated: 2026-12-03
 ---
 
-このページは、土台の[アイコン](/design/foundations/iconography/)と部品の[アイコン](/design/components/icon/)との差分だけを書く。
+このページは、土台の [Iconography](/design/foundations/iconography/) と部品の [Icon](/design/components/icon/) との差分だけを書く。
 
 ## よい使い方
 
@@ -25,7 +25,7 @@ AI の操作だと気づいてもらう目印として、きらめき（sparkle�
 
 ### 目立たせたいときは、icon tile と言葉を組にする
 
-操作をもっと目立たせたいときは、アイコンを色の付いた四角の台に載せた icon tile（[タイル](/design/components/tile/)）を使い、言葉と組にする。Rovo のチャットの画面で、操作を目立たせる例がある。——Convention
+操作をもっと目立たせたいときは、アイコンを色の付いた四角の台に載せた icon tile（[Tile](/design/components/tile/)）を使い、言葉と組にする。Rovo のチャットの画面で、操作を目立たせる例がある。——Convention
 
 ## 詳細
 
@@ -51,7 +51,7 @@ AI の操作を表すアイコンが足りないときは、Atlassian の新し�
 
 ### アイコンの色
 
-Rovo の4色のアイコン用の名前（`color.rovo.icon.blue` など）がある。値と使い方は[AI の色](../color/)に書いた。Rovo のアイコンのページには、どのアイコンにどの色を使うかは書いていない。
+Rovo の4色のアイコン用の名前（`color.rovo.icon.blue` など）がある。値と使い方は [AI color](../color/) に書いた。Rovo のアイコンのページには、どのアイコンにどの色を使うかは書いていない。
 
 ## 媒体ごとの違い
 
@@ -69,7 +69,7 @@ AI の話をするスライドで、AI を指す記号としてきらめきの�
 
 ## 値
 
-AI のアイコンだけの値はない。大きさと色は土台の[アイコン](/design/foundations/iconography/)の値を使う。Rovo の4色は[AI の色](../color/)の値を見る（tokens.css の `--color-rovo-icon-*`）。
+AI のアイコンだけの値はない。大きさと色は土台の [Iconography](/design/foundations/iconography/) の値を使う。Rovo の4色は [AI color](../color/) の値を見る（tokens.css の `--color-rovo-icon-*`）。
 
 ## 根拠と出典
 

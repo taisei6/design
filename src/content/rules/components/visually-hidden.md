@@ -1,5 +1,5 @@
 ---
-title: 目に見えない文字
+title: Visually hidden
 nav: Visually hidden
 lead: 画面には出さず、読み上げにだけ伝える文字を置く。
 order: 1007
@@ -41,7 +41,7 @@ updated: 2026-12-02
 
 ### Web・Wiki
 
-ルールブックと Wiki で使う。同じ名前のリンクが並ぶ場所などに置く。ルールブックの[注記の箱](../section-message/)は、種類の名前をこの方法で読み上げに伝えている。——Draft
+ルールブックと Wiki で使う。同じ名前のリンクが並ぶ場所などに置く。ルールブックの [Section message](../section-message/) は、種類の名前をこの方法で読み上げに伝えている。——Draft
 
 ### スライド
 

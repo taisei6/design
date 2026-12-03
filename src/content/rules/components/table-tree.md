@@ -1,5 +1,5 @@
 ---
-title: 入れ子の表
+title: Table tree
 nav: Table tree
 lead: 開いたり閉じたりできる行で、入れ子になった情報を見せる。
 order: 1006
@@ -49,8 +49,8 @@ updated: 2026-12-02
 
 | したいこと | 使う部品 |
 |---|---|
-| 入れ子のない、簡単な表 | ふつうの HTML の[表](../table/) |
-| ページ送り、並べ替え、行の入れ替え | [操作できる表](../dynamic-table/) |
+| 入れ子のない、簡単な表 | ふつうの HTML の [Table](../table/) |
+| ページ送り、並べ替え、行の入れ替え | [Dynamic table](../dynamic-table/) |
 
 ## 媒体ごとの違い
 

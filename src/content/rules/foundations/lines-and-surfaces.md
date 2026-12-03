@@ -1,6 +1,6 @@
 ---
 slug: foundations/radius
-title: 角丸
+title: Radius
 nav: Radius
 lead: 角の丸みの段と、使い分け。部品の役割ごとに段を決め、全体の丸みをそろえる。
 order: 14
@@ -62,7 +62,7 @@ Atlassian は、値は変わることがあり、目安として見るように�
 | `radius.xlarge` | `radius.focus.xlarge` | 14px |
 | `radius.xxlarge` | `radius.focus.xxlarge` | 18px |
 
-輪の太さと色は[線](../border/)の「フォーカスの輪」に従う。——Convention
+輪の太さと色は [Border](../border/) の「フォーカスの輪」に従う。——Convention
 
 ## 媒体ごとの違い
 

@@ -1,5 +1,5 @@
 ---
-title: スライドの組み方
+title: Slides
 nav: Slides
 lead: 変えない数字（基礎）、判断の仕方（原則）、目指す水準（見本）の3層で、1枚ずつ組む。
 order: 5
@@ -28,15 +28,15 @@ updated: 2026-12-03
 
 | 項目 | 値 | ページ |
 |---|---|---|
-| 画面と余白 | 1920×1080、余白は上下左右 124 | [格子](../../foundations/grid/) |
-| 列 | 12列、列 99、間 44。n 列 = 143n − 44 | [格子](../../foundations/grid/) |
-| 行 | 12行、行 17、間 44。本文 y268〜956。m 行 = 61m − 44 | [格子](../../foundations/grid/) |
-| 見出し帯 | 小見出し y124、題名 y156〜228、題名の下 40 | [格子](../../foundations/grid/) |
-| 文字の段 | 題名 56/72、表紙 48/64、主文 40/64、本文 32/48、補足 24/40、ラベル 20/32 | [文字](../../foundations/typography/) |
-| 余白の段 | 16・32・48・64、箱の内側 40 | [余白](../../foundations/spacing/) |
-| 色 | tokens.css の役割。強調の青は1枚に1か所 | [色](../../foundations/color/) |
-| 角丸 | 8（写真・箱・タグ） | [角丸](../../foundations/radius/) |
-| ページ番号 | 右端 x1796、上端 y988、ラベルの段 | [格子](../../foundations/grid/) |
+| 画面と余白 | 1920×1080、余白は上下左右 124 | [Grid](../../foundations/grid/) |
+| 列 | 12列、列 99、間 44。n 列 = 143n − 44 | [Grid](../../foundations/grid/) |
+| 行 | 12行、行 17、間 44。本文 y268〜956。m 行 = 61m − 44 | [Grid](../../foundations/grid/) |
+| 見出し帯 | 小見出し y124、題名 y156〜228、題名の下 40 | [Grid](../../foundations/grid/) |
+| 文字の段 | 題名 56/72、表紙 48/64、主文 40/64、本文 32/48、補足 24/40、ラベル 20/32 | [Typography](../../foundations/typography/) |
+| 余白の段 | 16・32・48・64、箱の内側 40 | [Spacing](../../foundations/spacing/) |
+| 色 | tokens.css の役割。強調の青は1枚に1か所 | [Color](../../foundations/color/) |
+| 角丸 | 8（写真・箱・タグ） | [Radius](../../foundations/radius/) |
+| ページ番号 | 右端 x1796、上端 y988、ラベルの段 | [Grid](../../foundations/grid/) |
 
 主文と補足の行送り（64 と 60、40 と 36）は、見本を 60・36 で描いた所があり、どちらに合わせるかはまだ決めていない。——Draft
 
@@ -94,7 +94,7 @@ updated: 2026-12-03
 
 線は同じ種類の項目の境目、箱は「知らせたいこと」のまとまりに使う。余白だけで区切ると、項目が多いときに境目が弱くなる。——Draft
 
-箱の色は、ふつうのまとまりは沈んだ面（`--elevation-surface-sunken`）、知らせたいことは注記の箱（[色](../../foundations/color/)）。——Convention
+箱の色は、ふつうのまとまりは沈んだ面（`--elevation-surface-sunken`）、知らせたいことは注記の箱（[Color](../../foundations/color/)）。——Convention
 
 #### P12. 1枚で使う文字の段は、題名のほかに3つまで
 

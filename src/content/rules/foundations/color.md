@@ -1,5 +1,5 @@
 ---
-title: 色
+title: Color
 nav: Color
 lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System をそのまま使う。
 order: 6
@@ -94,7 +94,7 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 
 ### 薄い accent の地には縁を付ける
 
-薄い accent の地（`subtler` など）で 3:1 の差が要るときは、同じ色の accent の線（`color.border.accent.*`）で縁を付ける。濃い地（`bolder`）は、それだけで差が足りる。グラフには accent ではなく、グラフ用の色（[図](../figures/)）を使う。——Convention
+薄い accent の地（`subtler` など）で 3:1 の差が要るときは、同じ色の accent の線（`color.border.accent.*`）で縁を付ける。濃い地（`bolder`）は、それだけで差が足りる。グラフには accent ではなく、グラフ用の色（[Figures](../figures/)）を使う。——Convention
 
 ### 黄色の accent は避ける
 
@@ -112,7 +112,7 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 
 ### まとまりを囲む地
 
-ふつうのまとまりは `--elevation-surface-sunken`（灰色の地）で囲む。読む人に知らせたいことは、[注記の箱](../../components/section-message/)（`--color-background-information` など）にする。灰色の地は、白い地（`--elevation-surface`）の上でだけ使う。——Convention
+ふつうのまとまりは `--elevation-surface-sunken`（灰色の地）で囲む。読む人に知らせたいことは、[Section message](../../components/section-message/)（`--color-background-information` など）にする。灰色の地は、白い地（`--elevation-surface`）の上でだけ使う。——Convention
 
 ### 文中のハイライト
 
@@ -134,7 +134,7 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 
 ### スライド
 
-青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は[図](../figures/)に従う。——Draft
+青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](../figures/) に従う。——Draft
 
 流れ図の要の箱と予定表の到達点は、薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
 

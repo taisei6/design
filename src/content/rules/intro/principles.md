@@ -1,5 +1,5 @@
 ---
-title: 考え方
+title: Principles
 nav: Principles
 lead: このルールブックが何を大事にしているか。
 order: 1

@@ -1,5 +1,5 @@
 ---
-title: 読み進める
+title: Reading
 nav: Reading
 lead: 長いページを、迷わずに最後まで読む。
 order: 2

@@ -1,5 +1,5 @@
 ---
-title: 使い方
+title: How to use
 nav: How to use
 lead: ルールブックの読み方と、AI がどう使うか。媒体ごとに変わる値の一覧。
 order: 3
@@ -14,10 +14,10 @@ AI（Claude Code、Codex）は、文書・図・スライド・Web ページを�
 
 | 作るもの | まず読む章 |
 |---|---|
-| 文章（Wiki、README、報告） | [言葉](../../foundations/content/)、[文字](../../foundations/typography/) |
-| チャットの返信 | [チャットの返信](../../foundations/content/chat-replies/) |
-| 図・グラフ | [図](../../foundations/figures/)、[色](../../foundations/color/) |
-| スライド | [格子](../../foundations/grid/)、[文字](../../foundations/typography/)、[余白](../../foundations/spacing/) の「スライド」の節 |
+| 文章（Wiki、README、報告） | [Content](../../foundations/content/)、[Typography](../../foundations/typography/) |
+| チャットの返信 | [Chat replies](../../foundations/content/chat-replies/) |
+| 図・グラフ | [Figures](../../foundations/figures/)、[Color](../../foundations/color/) |
+| スライド | [Grid](../../foundations/grid/)、[Typography](../../foundations/typography/)、[Spacing](../../foundations/spacing/) の「スライド」の節 |
 | Web ページ・アプリの画面 | 土台の全章と、使う部品のページ |
 
 ### 値はトークンの名前で使う
@@ -26,7 +26,7 @@ AI（Claude Code、Codex）は、文書・図・スライド・Web ページを�
 
 ### 印で守る強さを見る
 
-決まりの末尾の印（Research、Standard、Convention、Draft）で、根拠の強さがわかる。Draft はまだ確かめていない決まりなので、迷ったらユーザーに確かめる。詳しくは[根拠の印](../evidence/)。——Convention
+決まりの末尾の印（Research、Standard、Convention、Draft）で、根拠の強さがわかる。Draft はまだ確かめていない決まりなので、迷ったらユーザーに確かめる。詳しくは [Evidence](../evidence/)。——Convention
 
 ## 媒体ごとの値
 
@@ -37,13 +37,13 @@ AI（Claude Code、Codex）は、文書・図・スライド・Web ページを�
 | 本文の文字の大きさ | 16px | 10pt | 変えられない | 変えられない | 変えられない |
 | 行送り | 1.8倍 | 1.8倍（18pt） | 変えられない | 変えられない | 変えられない |
 | 1行の字数 | 目安30字、上限40字 | 40字（A4で約141mm） | 変えられない | 変えられない | 変えられない |
-| 書体 | [文字](../../foundations/typography/)の指定 | 基本ゴシックか基本明朝 | 本文は Default、読み物は Serif | 変えられない | 変えられない |
-| 見出しと段落の余白 | [余白](../../foundations/spacing/)の値 | 余白の値を pt に換算 | 変えられない | 変えられない | 変えられない |
-| そのまま効く決まり | すべて | すべて | 原稿の書き方、構造、色、図 | 原稿の書き方、構造、図 | 原稿の書き方、[チャットの返信](../../foundations/content/chat-replies/)の構造 |
+| 書体 | [Typography](../../foundations/typography/) の指定 | 基本ゴシックか基本明朝 | 本文は Default、読み物は Serif | 変えられない | 変えられない |
+| 見出しと段落の余白 | [Spacing](../../foundations/spacing/) の値 | 余白の値を pt に換算 | 変えられない | 変えられない | 変えられない |
+| そのまま効く決まり | すべて | すべて | 原稿の書き方、構造、色、図 | 原稿の書き方、構造、図 | 原稿の書き方、[Chat replies](../../foundations/content/chat-replies/) の構造 |
 
 PDF・印刷の列は、まだ確かめていない値。——Draft
 
-「原稿の書き方」は、和文と英数字のあいだの半角スペース、半角の数字と英字、強調のしかたを指す（[言葉](../../foundations/content/)）。
+「原稿の書き方」は、和文と英数字のあいだの半角スペース、半角の数字と英字、強調のしかたを指す（[Content](../../foundations/content/)）。
 
 ## 変更履歴
 

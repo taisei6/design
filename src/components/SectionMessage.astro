@@ -7,12 +7,12 @@ interface Props { kind?: Kind; title?: string }
 const { kind = 'information', title } = Astro.props;
 // 色だけに頼らないよう、形の違うアイコンと、読み上げ用の言葉を付ける
 const ICON: Record<Kind, string> = { information: 'i', success: '✓', warning: '!', danger: '×', discovery: '★' };
-const WORD: Record<Kind, string> = { information: '情報', success: '成功', warning: '注意', danger: '危険', discovery: '新しいこと' };
+const WORD: Record<Kind, string> = { information: 'Information', success: 'Success', warning: 'Warning', danger: 'Error', discovery: 'Discovery' };
 ---
 <div class={`msg ${kind}`} role="note">
   <span class="icon" aria-hidden="true">{ICON[kind]}</span>
   <div class="body">
-    <span class="sr">{WORD[kind]}：</span>
+    <span class="sr">{WORD[kind]}: </span>
     {title && <p class="title">{title}</p>}
     <div class="text"><slot /></div>
   </div>

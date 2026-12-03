@@ -1,5 +1,5 @@
 ---
-title: リンク
+title: Link
 nav: Link
 lead: 押すと、サイトの中の別の場所や、ほかのサイトへ移る。
 order: 702

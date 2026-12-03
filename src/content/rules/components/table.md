@@ -1,5 +1,5 @@
 ---
-title: 表
+title: Table
 nav: Table
 lead: 値や比較を、行と列で見せる。
 order: 1005
@@ -7,7 +7,7 @@ group: Text and data display
 updated: 2026-12-03
 ---
 
-Atlassian の Table は試作の部品で、いまは製品での利用を勧めていない（代わりに[操作できる表](../dynamic-table/)を勧めている）。使い方のページもない。このページでは、Atlassian が「簡単な表はふつうの HTML の表で作る」としていることに従い、Table の見本と、Dynamic table・Table tree の表の決まりから、ふつうの表の決まりをまとめる。
+Atlassian の Table は試作の部品で、いまは製品での利用を勧めていない（代わりに [Dynamic table](../dynamic-table/) を勧めている）。使い方のページもない。このページでは、Atlassian が「簡単な表はふつうの HTML の表で作る」としていることに従い、Table の見本と、Dynamic table・Table tree の表の決まりから、ふつうの表の決まりをまとめる。
 
 ## よい使い方
 
@@ -54,8 +54,8 @@ Atlassian の Table は試作の部品で、いまは製品での利用を勧め
 
 | したいこと | 使う部品 |
 |---|---|
-| 並べ替え、ページ送り、行の入れ替え、行を選ぶ | [操作できる表](../dynamic-table/) |
-| 行を開いて、入れ子の行を見せる | [入れ子の表](../table-tree/) |
+| 並べ替え、ページ送り、行の入れ替え、行を選ぶ | [Dynamic table](../dynamic-table/) |
+| 行を開いて、入れ子の行を見せる | [Table tree](../table-tree/) |
 
 ### 横にはみ出すときは、まず表を簡単にする
 
@@ -71,7 +71,7 @@ Wiki の表は、Atlassian の本文の表と同じにしている。行の高�
 
 ### スライド
 
-表を置くときも、線は横だけにする。文字は[文字](../../foundations/typography/)の「スライド」の節の段から選び、20px より小さくしない。——Draft
+表を置くときも、線は横だけにする。文字は [Typography](../../foundations/typography/) の「スライド」の節の段から選び、20px より小さくしない。——Draft
 
 ### 印刷する文書
 

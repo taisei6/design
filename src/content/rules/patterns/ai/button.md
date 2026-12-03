@@ -1,5 +1,5 @@
 ---
-title: AI のボタン
+title: AI button
 nav: AI button
 lead: AI を呼び出し、AI の操作を始めるボタン。見つけやすく、信頼でき、作業の流れを止めないようにする。
 order: 111
@@ -7,7 +7,7 @@ group: AI
 updated: 2026-12-03
 ---
 
-このページは、部品の[ボタン](/design/components/button/)との差分だけを書く。部分、状態、ラベルの書き方は土台のボタンと同じだ。
+このページは、部品の [Button](/design/components/button/) との差分だけを書く。部分、状態、ラベルの書き方は土台のボタンと同じだ。
 
 ## よい使い方
 
@@ -61,7 +61,7 @@ Rovo のボタンの見た目は、Rovo の体験の中の主な操作に付け�
 
 ### スライド
 
-ボタンは使わない（[ボタン](/design/components/button/)と同じ）。——Convention
+ボタンは使わない（[Button](/design/components/button/) と同じ）。——Convention
 
 ### 印刷する文書
 

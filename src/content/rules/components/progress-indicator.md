@@ -1,5 +1,5 @@
 ---
-title: 段階の点
+title: Progress indicator
 nav: Progress indicator
 lead: いくつかの段階のうち、いまどこにいるかを点の並びで示す。
 order: 901
@@ -55,7 +55,7 @@ updated: 2026-12-02
 
 | したいこと | 使う部品 |
 |---|---|
-| 何画面にもまたがる作業の段階を、名前付きで見せる | [段階の道のり](../progress-tracker/) |
+| 何画面にもまたがる作業の段階を、名前付きで見せる | [Progress tracker](../progress-tracker/) |
 | 何ページもある中身を行き来する | ページ送り（pagination） |
 
 ## 媒体ごとの違い

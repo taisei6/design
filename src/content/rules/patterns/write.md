@@ -1,5 +1,5 @@
 ---
-title: 書く
+title: Editing
 nav: Editing
 lead: ルールに沿って、新しいページを書く。
 order: 4

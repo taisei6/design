@@ -1,5 +1,5 @@
 ---
-title: 面の高さ
+title: Elevation
 nav: Elevation
 lead: 画面の土台になる、重なった面。面の色と影の組で、浮きと沈みを表す。
 order: 12
@@ -18,7 +18,7 @@ updated: 2026-12-02
 
 ### まとめるだけなら、余白か線を使う
 
-raised は見た目がにぎやかになる。中身をまとめるだけなら、余白か線（[線](../border/)）で足りる。強調に使うときは、画面の中の1か所に絞る。——Convention
+raised は見た目がにぎやかになる。中身をまとめるだけなら、余白か線（[Border](../border/)）で足りる。強調に使うときは、画面の中の1か所に絞る。——Convention
 
 ### 浮いた面を増やさない
 
@@ -84,7 +84,7 @@ overflow は、中身が見えている範囲の外へスクロールしたこ�
 
 ### 面の色を背景色に替えるとき
 
-面の色は無彩色（neutral）でできている。ほかの色が要るときだけ、面の名前を不透明な背景色の名前に替えてよい。そのときは、ホバーや押した状態も背景色の決まり（[色](../color/)）に合わせる。——Convention
+面の色は無彩色（neutral）でできている。ほかの色が要るときだけ、面の名前を不透明な背景色の名前に替えてよい。そのときは、ホバーや押した状態も背景色の決まり（[Color](../color/)）に合わせる。——Convention
 
 ### 重なりの順（z-index）
 
@@ -106,7 +106,7 @@ overflow は、中身が見えている範囲の外へスクロールしたこ�
 
 ### Web・Wiki
 
-ページの地は default（`--elevation-surface`）、まとまりの地と見本の舞台は sunken（`--elevation-surface-sunken`）にする（[色](../color/)の「まとまりを囲む地」）。メニューやツールチップのように浮く部品を作るときは、上の overlay の決まりに従う。raised と overlay の面と影は、tokens.css の `--elevation-surface-raised`、`--elevation-surface-overlay`、`--elevation-shadow-raised`、`--elevation-shadow-overlay` などを使う。——Draft
+ページの地は default（`--elevation-surface`）、まとまりの地と見本の舞台は sunken（`--elevation-surface-sunken`）にする（[Color](../color/) の「まとまりを囲む地」）。メニューやツールチップのように浮く部品を作るときは、上の overlay の決まりに従う。raised と overlay の面と影は、tokens.css の `--elevation-surface-raised`、`--elevation-surface-overlay`、`--elevation-shadow-raised`、`--elevation-shadow-overlay` などを使う。——Draft
 
 ### スライド
 

@@ -1,5 +1,5 @@
 ---
-title: 複数行の入力欄
+title: Text area
 nav: Text area
 lead: 何行にもわたる長い文を入れさせる入力の部品。
 order: 112

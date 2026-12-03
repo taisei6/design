@@ -1,5 +1,5 @@
 ---
-title: アイコン
+title: Icon
 nav: Icon
 lead: 操作、もの、場所、よくある動作を、小さな記号で表す。
 order: 203

@@ -1,5 +1,5 @@
 ---
-title: ポップアップ
+title: Popup
 nav: Popup
 lead: 押したものの近くに、短い中身を重ねて見せる。
 order: 803

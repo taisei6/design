@@ -1,5 +1,5 @@
 ---
-title: アバターの群
+title: Avatar group
 nav: Avatar group
 lead: いくつものアバターを、重ねるか格子に並べて、ひとまとまりで見せる。
 order: 202
@@ -36,7 +36,7 @@ updated: 2026-12-02
 
 ### 使える大きさ
 
-大きさは [アバター](/design/components/avatar/) と同じ。ただし xsmall は小さすぎて要素を正しく描けないので、群では使えない。——Convention
+大きさは [Avatar](/design/components/avatar/) と同じ。ただし xsmall は小さすぎて要素を正しく描けないので、群では使えない。——Convention
 
 ### アクセシビリティ
 
@@ -60,7 +60,7 @@ updated: 2026-12-02
 
 ## 値
 
-群だけの値はない。大きさと角丸は [アバター](/design/components/avatar/) の値を使う。
+群だけの値はない。大きさと角丸は [Avatar](/design/components/avatar/) の値を使う。
 
 ## 根拠と出典
 

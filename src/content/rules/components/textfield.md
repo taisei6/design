@@ -1,5 +1,5 @@
 ---
-title: 文字の入力欄
+title: Text field
 nav: Text field
 lead: 1行の文字を入れたり、書き直したりさせる入力の部品。
 order: 113

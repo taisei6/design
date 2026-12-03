@@ -1,5 +1,5 @@
 ---
-title: タブ
+title: Tabs
 nav: Tabs
 lead: 同じページの中で、似た情報をまとまりに分け、切り替えて見せる。
 order: 706

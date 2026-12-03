@@ -1,5 +1,5 @@
 ---
-title: アバター
+title: Avatar
 nav: Avatar
 lead: 人や、プロジェクトなどの実体を、小さな画像で表す。
 order: 201

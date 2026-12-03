@@ -1,5 +1,5 @@
 ---
-title: その場の小窓
+title: Inline dialog
 nav: Inline dialog
 lead: 押したものの近くに、少しの情報や操作を浮かべて見せる。
 order: 802

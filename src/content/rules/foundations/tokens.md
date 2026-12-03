@@ -1,5 +1,5 @@
 ---
-title: トークン
+title: Tokens
 nav: Tokens
 lead: 色・余白・文字などの決めごとに名前を付けて、1か所にしまう仕組み。部品やページは値ではなく名前で使う。
 order: 1
@@ -75,18 +75,18 @@ Atlassian の CSS は `--ds-` を頭に付け、`color.` を落とす。私た�
 
 テーマ（theme）は、トークンの値の組だ。同じ名前のまま値の組を切り替えると、全体の見た目が変わる。明るいとき、ダーク、高コントラストは、色のテーマの例だ。色以外のテーマもある。詰めた表示と広い表示、動きを減らす表示、文字の設定などだ。——Convention
 
-私たちのダークの値は、tokens.css の `:root[data-color-mode="dark"]` にある。Atlassian と同じく、`<html>` の `data-color-mode` で切り替える。詳しくは[色](../color/)のダークモードの節にある。——Convention
+私たちのダークの値は、tokens.css の `:root[data-color-mode="dark"]` にある。Atlassian と同じく、`<html>` の `data-color-mode` で切り替える。詳しくは [Color](../color/) のダークモードの節にある。——Convention
 
 ### トークンの種類
 
 | 種類 | 何に使うか | このルールブックの該当ページ |
 |---|---|---|
-| 色（color） | 文字、リンク、アイコン、背景、線、覆い（blanket）、グラフ、読み込み中の仮の形（skeleton） | [色](../color/) |
-| 面（elevation） | 面の高さと影 | [面の高さ](../elevation/) |
+| 色（color） | 文字、リンク、アイコン、背景、線、覆い（blanket）、グラフ、読み込み中の仮の形（skeleton） | [Color](../color/) |
+| 面（elevation） | 面の高さと影 | [Elevation](../elevation/) |
 | 透明度（opacity） | 使えない画像、読み込み中の下にある内容 | このページの「値」 |
-| 余白（space） | 要素どうしの縦と横の間 | [余白](../spacing/) |
-| 文字（typography） | 書体、大きさ、太さ、行送り | [文字](../typography/) |
-| 動き（motion） | 動きの時間、加速の曲線、変わる性質 | [動き](../motion/) |
+| 余白（space） | 要素どうしの縦と横の間 | [Spacing](../spacing/) |
+| 文字（typography） | 書体、大きさ、太さ、行送り | [Typography](../typography/) |
+| 動き（motion） | 動きの時間、加速の曲線、変わる性質 | [Motion](../motion/) |
 
 ### 透明度は2つだけ
 

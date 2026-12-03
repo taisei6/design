@@ -1,5 +1,5 @@
 ---
-title: 一覧
+title: Gallery
 nav: Overview
 lead: 好きなデザインを観点ごとに集め、測った値と学んだことを残す。
 order: 0

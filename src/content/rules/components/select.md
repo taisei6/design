@@ -1,5 +1,5 @@
 ---
-title: 選択欄
+title: Select
 nav: Select
 lead: 一覧から1つ、または複数を選ばせる入力の部品。
 order: 111

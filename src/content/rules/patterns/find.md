@@ -1,5 +1,5 @@
 ---
-title: 探す
+title: Finding
 nav: Finding
 lead: 目的のページを見つける。
 order: 1

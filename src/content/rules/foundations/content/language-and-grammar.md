@@ -1,6 +1,6 @@
 ---
 group: Content
-title: 言葉と文法
+title: Language and grammar
 nav: Language and grammar
 lead: 書式、文法、約物（句読点や記号）の決まり。文章を明快にし、どのページでもそろえる。
 order: 3.2
@@ -136,7 +136,7 @@ Atlassian は、見出しを動詞で始め、動名詞（-ing）を避ける。
 
 ### スライド
 
-上のとおり。欧文の小見出しは、すべて大文字で書く（[文字](../../typography/)の「小見出しは欧文だけで書く」）。これは下の「文頭だけ大文字」の例外。——Convention
+上のとおり。欧文の小見出しは、すべて大文字で書く（[Typography](../../typography/) の「小見出しは欧文だけで書く」）。これは下の「文頭だけ大文字」の例外。——Convention
 
 ### 印刷する文書
 
@@ -158,7 +158,7 @@ Atlassian は、見出しを動詞で始め、動名詞（-ing）を避ける。
 ## 根拠と出典
 
 - [Atlassian Design System — Style, grammar, and punctuation](https://atlassian.design/foundations/content/language-and-grammar)
-- [言葉](../)の「原稿の書き方」（強調、半角の数字）
+- [Content](../) の「原稿の書き方」（強調、半角の数字）
 
 ## 変更履歴
 

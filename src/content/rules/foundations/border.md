@@ -1,5 +1,5 @@
 ---
-title: 線
+title: Border
 nav: Border
 lead: 境目を示し、部品を分け、強調するための線。太さと色の組で決める。
 order: 13
@@ -48,7 +48,7 @@ Atlassian は、値は変わることがあり、目安として見るように�
 
 ### フォーカスの輪の作り方
 
-自分で作る押せる部品には、コードでは Focusable 部品を、デザインでは Figma のライブラリの Focus Ring 部品を使う。輪の位置と角の丸みは[角丸](../radius/)の「フォーカスの輪」に従う。——Convention
+自分で作る押せる部品には、コードでは Focusable 部品を、デザインでは Figma のライブラリの Focus Ring 部品を使う。輪の位置と角の丸みは [Radius](../radius/) の「フォーカスの輪」に従う。——Convention
 
 ### 部品が持つ線は、そのまま使う
 
@@ -62,11 +62,11 @@ Atlassian の部品が自分で縁やフォーカスの輪を持っていると�
 - フォーカスあり、選択なし
 - 選択中で、キーボードのフォーカスもある
 
-フォーカスが加わっても、選択中の印は見えたままにする（[色](../color/)の「選択中と現在地」）。キーボードの動きと、明るいとき・ダークの両方を確かめる。——Convention
+フォーカスが加わっても、選択中の印は見えたままにする（[Color](../color/) の「選択中と現在地」）。キーボードの動きと、明るいとき・ダークの両方を確かめる。——Convention
 
 ### 線の色
 
-線の色は、役割の名前で選ぶ。ふつうの区切りと縁は `--color-border`、3:1 が要る線は `--color-border-bold`、状態の線は `--color-border-success` などを使う。使い分けは[色](../color/)に従う。——Convention
+線の色は、役割の名前で選ぶ。ふつうの区切りと縁は `--color-border`、3:1 が要る線は `--color-border-bold`、状態の線は `--color-border-success` などを使う。使い分けは [Color](../color/) に従う。——Convention
 
 ## 媒体ごとの違い
 
@@ -76,7 +76,7 @@ Atlassian の部品が自分で縁やフォーカスの輪を持っていると�
 
 ### スライド
 
-スライドは余白を Web の2倍で組む（[余白](../spacing/)）。線も、タグの縁（`--slide-tag-border-width`）と要の箱の縁（`--slide-highlight-border-width`）は 2px にしている。キーボードの操作がないので、フォーカスの輪は使わない。——Draft
+スライドは余白を Web の2倍で組む（[Spacing](../spacing/)）。線も、タグの縁（`--slide-tag-border-width`）と要の箱の縁（`--slide-highlight-border-width`）は 2px にしている。キーボードの操作がないので、フォーカスの輪は使わない。——Draft
 
 ### 印刷する文書
 

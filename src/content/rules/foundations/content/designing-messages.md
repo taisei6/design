@@ -1,6 +1,6 @@
 ---
 group: Content
-title: 知らせの設計
+title: Designing messages
 nav: Designing messages
 lead: 知らせ（message）の種類を選び、合う部品と、色とアイコンを選ぶ。
 order: 3.5
@@ -43,7 +43,7 @@ updated: 2026-12-02
 
 ### 色とアイコンで、中身と急ぎの度合いを示す
 
-種類に合う色の役割を使う。たとえば黄は注意、緑は成功を表すことが多い。色だけで種類を伝えず、アイコンの形と言葉でも伝える。色の役割は[色](../../color/)に従う。——Convention
+種類に合う色の役割を使う。たとえば黄は注意、緑は成功を表すことが多い。色だけで種類を伝えず、アイコンの形と言葉でも伝える。色の役割は [Color](../../color/) に従う。——Convention
 
 ## 詳細
 
@@ -51,8 +51,8 @@ updated: 2026-12-02
 
 | 部品 | 使う場面 | 出る場所 |
 |---|---|---|
-| [空の状態](../../../components/empty-state/) | 見せるものが何もないとき（課題のないボード、空になった受信箱、結果のない検索） | 画面全体、または枠や表の中 |
-| [画面上部の帯](../../../components/banner/) | システム全体に関わる重大なことだけ（データや機能を失う注意など） | 画面のいちばん上。下の中身を押し下げる |
+| [Empty state](../../../components/empty-state/) | 見せるものが何もないとき（課題のないボード、空になった受信箱、結果のない検索） | 画面全体、または枠や表の中 |
+| [Banner](../../../components/banner/) | システム全体に関わる重大なことだけ（データや機能を失う注意など） | 画面のいちばん上。下の中身を押し下げる |
 | 浮かぶ知らせ | 確認、警告、受け付けたことの知らせ。ほとんど操作の要らないもの | 中身に重なって、画面の左下に出る |
 | 注記の箱 | 画面の特定の区画で起きたことを知らせる | 関わる区画の上 |
 | 文中の知らせ | 必要な操作や、大事な情報を知らせる | アイコンと短い言葉。触ると全文が出る |
@@ -63,7 +63,7 @@ updated: 2026-12-02
 
 ### 書き方
 
-知らせの調子は[声と調子](../voice-and-tone/)の6つの原則に従う。エラーと注意は「知らせて、信頼を得る」、成功は「思いがけない心地よさで、喜ばせる」が主になる。文の決まりは[言葉と文法](../language-and-grammar/)に従う。——Convention
+知らせの調子は [Voice and tone](../voice-and-tone/) の6つの原則に従う。エラーと注意は「知らせて、信頼を得る」、成功は「思いがけない心地よさで、喜ばせる」が主になる。文の決まりは [Language and grammar](../language-and-grammar/) に従う。——Convention
 
 ## 媒体ごとの違い
 
@@ -73,7 +73,7 @@ updated: 2026-12-02
 
 ### スライド
 
-注記の箱を、囲みの地として使ってよい（[注記の箱](../../../components/section-message/)の「スライド」）。ほかの部品は使わない。——Draft
+注記の箱を、囲みの地として使ってよい（[Section message](../../../components/section-message/) の「スライド」）。ほかの部品は使わない。——Draft
 
 ### 印刷する文書
 
@@ -81,7 +81,7 @@ updated: 2026-12-02
 
 ## 値
 
-色は[色](../../color/)の役割（`--color-background-information`、`--color-background-success`、`--color-background-warning`、`--color-background-danger`、`--color-background-discovery`）を使う。このページで新しく使う値はない。
+色は [Color](../../color/) の役割（`--color-background-information`、`--color-background-success`、`--color-background-warning`、`--color-background-danger`、`--color-background-discovery`）を使う。このページで新しく使う値はない。
 
 ## 根拠と出典
 

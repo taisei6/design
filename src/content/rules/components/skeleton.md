@@ -1,5 +1,5 @@
 ---
-title: 仮の形
+title: Skeleton
 nav: Skeleton
 lead: 中身を読み込んでいる間、中身の代わりに置いて場所を取っておく。
 order: 502
@@ -27,7 +27,7 @@ updated: 2026-12-02
 
 ### 中身が来たらすぐ外す
 
-中身の準備ができたら、すぐに仮の形を外す。進み具合や終わったことを伝える必要があるときは、[進み具合の棒](../progress-bar/)や[回る印](../spinner/)を使う。——Convention
+中身の準備ができたら、すぐに仮の形を外す。進み具合や終わったことを伝える必要があるときは、[Progress bar](../progress-bar/) や [Spinner](../spinner/) を使う。——Convention
 
 ## 詳細
 

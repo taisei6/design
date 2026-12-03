@@ -24,7 +24,7 @@ const chapters = CHAPTERS.map((ch) => {
   return { ...ch, rows };
 }).filter((ch) => ch.rows.length > 0);
 ---
-<nav class="sidenav" id="sidenav" aria-label="ルールブックの目次">
+<nav class="sidenav" id="sidenav" aria-label="Rulebook navigation">
   <div lang="en">
   <ul class="top">
     <li style="--depth:0"><a href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>

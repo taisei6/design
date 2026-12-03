@@ -1,5 +1,5 @@
 ---
-title: 段階の道のり
+title: Progress tracker
 nav: Progress tracker
 lead: 何画面にもまたがる作業の段階と、いまどこまで進んだかを示す。
 order: 902
@@ -51,7 +51,7 @@ updated: 2026-12-02
 
 ### ほかの部品との使い分け
 
-1つの画面の中で、いまどこにいるかだけを簡単に示したいときは、[段階の点](../progress-indicator/)を使う。——Convention
+1つの画面の中で、いまどこにいるかだけを簡単に示したいときは、[Progress indicator](../progress-indicator/) を使う。——Convention
 
 ## 媒体ごとの違い
 

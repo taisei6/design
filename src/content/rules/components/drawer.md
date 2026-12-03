@@ -1,5 +1,5 @@
 ---
-title: ドロワー
+title: Drawer
 nav: Drawer
 lead: 画面の横からすべり出る板。いまのページにいたまま、わきの作業をする。
 order: 801

@@ -1,5 +1,5 @@
 ---
-title: ページ送り
+title: Pagination
 nav: Pagination
 lead: 多すぎる結果を、いくつかのページに分けて、ページの間を行き来できるようにする。
 order: 705
@@ -57,7 +57,7 @@ updated: 2026-12-02
 
 いまは使わない。どちらも、ページ送りが要るほど長い一覧がない。——Draft
 
-ルールブックの本文の下にある「前のページ・次のページ」（`src/components/Pager.astro`）は、章の中を順に読むための部品で、この部品ではない。——Draft
+ルールブックの本文の下にある「Previous・Next」（`src/components/Pager.astro`）は、章の中を順に読むための部品で、この部品ではない。——Draft
 
 ### スライド
 

@@ -1,5 +1,5 @@
 ---
-title: 日時の入力欄
+title: Date time picker
 nav: Date time picker
 lead: 日付と時刻を組にして入力させる部品。フォームの中でよく使う。
 order: 105

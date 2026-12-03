@@ -1,6 +1,6 @@
 ---
 group: Content
-title: 包摂的な書き方
+title: Inclusive writing
 nav: Inclusive writing
 lead: だれも置いていかない言葉で書く。決めつけや固定観念を避け、人を尊重する。
 order: 3.1

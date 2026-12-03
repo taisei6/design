@@ -1,5 +1,5 @@
 ---
-title: ロゴ
+title: Logos
 nav: Logos
 lead: ブランドや作品を表す、言葉か絵、またはその組み合わせ。決めた形を崩さず、読みやすく置く。
 order: 11

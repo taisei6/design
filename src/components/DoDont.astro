@@ -3,7 +3,7 @@
 // 使い方：<DoDont kind="do" caption="…">図</DoDont>
 interface Props { kind: 'do' | 'dont'; caption: string }
 const { kind, caption } = Astro.props;
-const label = kind === 'do' ? 'よい' : 'よくない';
+const label = kind === 'do' ? 'Do' : "Don't";
 ---
 <figure class:list={['dd', kind]}>
   <div class="fig"><slot /></div>

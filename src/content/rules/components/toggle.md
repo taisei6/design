@@ -1,5 +1,5 @@
 ---
-title: 切り替えスイッチ
+title: Toggle
 nav: Toggle
 lead: 何かを入れたり切ったりする設定を、その場で切り替える部品。
 order: 114

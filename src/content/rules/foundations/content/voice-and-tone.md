@@ -1,6 +1,6 @@
 ---
 group: Content
-title: 声と調子
+title: Voice and tone
 nav: Voice and tone
 lead: どんな人柄で話すか（声）と、読む人の状況に合わせてどう話し方を変えるか（調子）。
 order: 3.3
