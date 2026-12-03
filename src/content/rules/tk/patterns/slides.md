@@ -35,7 +35,7 @@ group: Patterns
 | 見出し帯 | 小見出し y124、題名 y156〜228、題名の下 40 | [Grid](/design/foundations/grid/) |
 | 文字の段 | 題名 56/72、表紙 48/64、主文 40/64、本文 32/48、補足 24/40、ラベル 20/32 | [Typography](/design/foundations/typography/) |
 | 余白の段 | 16・32・48・64、箱の内側 40 | [Spacing](/design/foundations/spacing/) |
-| 色 | tokens.css の役割。強調の青は1枚に1か所 | [Color](/design/foundations/color/) |
+| 色 | tokens.css の役割。強調の色（Teal）は1枚に1か所 | [Color](/design/foundations/color/) |
 | 角丸 | 8（写真・箱・タグ） | [Radius](/design/foundations/radius/) |
 | ページ番号 | 右端 x1796、上端 y988、ラベルの段 | [Grid](/design/foundations/grid/) |
 
@@ -95,7 +95,7 @@ group: Patterns
 
 線は同じ種類の項目の境目、箱は「知らせたいこと」のまとまりに使う。余白だけで区切ると、項目が多いときに境目が弱くなる。——Draft
 
-箱の色は、ふつうのまとまりは沈んだ面（`--elevation-surface-sunken`）、知らせたいことは注記の箱（[Color](/design/foundations/color/)）。——Convention
+箱の色は、ふつうのまとまりは沈んだ面（`--elevation-surface-sunken`）。知らせたいことと要の箱は、Teal の薄い地（`.slide-highlight`、[Color](/design/foundations/color/) の「スライド」）。——Convention
 
 #### P12. 1枚で使う文字の段は、題名のほかに3つまで
 
@@ -103,7 +103,7 @@ group: Patterns
 
 #### P13. 色の強調は1枚に1か所。基本は太字
 
-強調の青を使い切らないよう、ふだんの強調は太字にする。——Convention
+強調の色（Teal）を使い切らないよう、ふだんの強調は太字にする。——Convention
 
 ## 仕上げの確かめ方
 
@@ -128,8 +128,8 @@ group: Patterns
 | 3 扉 | 左に題名、右に縦の写真2枚を端まで | P10 |
 | 4 しくみ | 題名、主文、写真と説明のセット3つ（各4列） | P2、P9 |
 | 6 背景 | 写真と文のセットを上下2段、文の上に線 | P2、P3、P11 |
-| 7 研究 1 | 写真2枚、番号つきの3項目、注記の箱 | P3、P4、P11 |
-| 8 研究 2 | 大きな写真と注記の箱（写真の高さは箱を除いた残り）、右に3項目 | P3、P5、P11 |
+| 7 研究 1 | 写真2枚、番号つきの3項目、知らせたいことの箱 | P3、P4、P11 |
+| 8 研究 2 | 大きな写真と知らせたいことの箱（写真の高さは箱を除いた残り）、右に3項目 | P3、P5、P11 |
 | 9 展示 | 大きな写真、右に文と写真 | P3、P4 |
 | 10 反応 | 写真2枚、線で区切った5項目 | P11 |
 | 11 研究 3 | 横の動画とふつうの箱、右に文 | P5 |
@@ -160,3 +160,5 @@ group: Patterns
 |---|---|
 | 2026-12-03 | 初版。スライドの決まりを基礎・判断の原則・見本の3層にした |
 | 2026-12-03 | 主文と補足の行送りを 64・40 のままで確定した（採用した見本がこの値で組まれていたため） |
+| 2026-12-03 | ブランドの色が Teal になったのに合わせ、「強調の青」を「強調の色（Teal）」に直した。要の箱も Teal にそろえた（[Color](/design/foundations/color/) の「スライド」） |
+| 2026-12-03 | 知らせたいことの箱も、注記の青から要の箱と同じ Teal の地（`.slide-highlight`）にした（スライドの子の提案でユーザーが決めた） |

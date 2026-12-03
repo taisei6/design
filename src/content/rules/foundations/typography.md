@@ -203,7 +203,7 @@ Figma の文字の書式は、1つのスタイルに1つの書体しか持てな
 
 #### 小見出しは灰色
 
-小見出しは、太字の灰色（`--color-text-subtlest`）にする。強調の青は1枚に1か所までなので、毎枚に出る小見出しには使わない。——Convention
+小見出しは、太字の灰色（`--color-text-subtlest`）にする。強調の色（Teal）は1枚に1か所までなので、毎枚に出る小見出しには使わない。——Convention
 
 ### 印刷する文書
 
@@ -274,3 +274,4 @@ Figma の文字の書式は、1つのスタイルに1つの書体しか持てな
 | 2026-12-02 | Web の書体と文字の段、使い分けを加えた。Atlassian の Typography をトレースした |
 | 2026-12-03 | スライドの文字を格子の行に乗せないことにした（本文の上端と下端にそろえる） |
 | 2026-12-03 | Atlassian と照合し、3つの原則、Atlassian のブランドの書体とアプリの書体、文字のスタイルとトークン、見出しと本文の段（Atlassian の値、段落の間）、コードの文字の大きさを足した。段の使い分け、書き方、1行の長さ、階層を [Applying typography](/design/foundations/typography/applying-typography/) に、大きさの比と行送りの決め方を [App typefaces and scale](/design/foundations/typography/product-typefaces-and-scale/) に移した |
+| 2026-12-03 | ブランドの色が Teal になったのに合わせ、スライドの小見出しの節の「強調の青」を「強調の色（Teal）」に直した |

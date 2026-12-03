@@ -133,9 +133,9 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 ### スライド
 
-ブランドの色（Teal）は、主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
+ブランドの色（Teal）は、主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は、ふつうのまとまりは上の「まとまりを囲む地」に従う。知らせたいことの箱（わかったこと、できたことなど）は、下の要の箱と同じ Teal の地にする。Web の注記（Section message の information の青）とは分ける。1枚の中で青と Teal が混ざらないようにするため。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
 
-流れ図の要の箱と予定表の到達点は、注記（information）と同じ薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
+流れ図の要の箱と予定表の到達点は、ブランドの色（Teal）の薄い地（`--slide-highlight-background`、`--brand-100` `#E7F9FF`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の縁（`--slide-highlight-border`、`--brand-600` `#3C97AD`）を付ける。強調の語と要の箱が同じ話をしているときに、同じ色でつながるようにするため。青と Teal は似ているが同じではないので、1枚に並ぶと色をそろえ損ねたように見える。濃い面（`--color-background-brand-bold`）と太い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。——Draft
 
 ### 印刷する文書
 
@@ -192,3 +192,5 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 | 2026-12-03 | Atlassian と照合し、accent の10色、役割を状況で選ぶこと、下のページへの案内を足した。accent の細かい決まりは [Accents](/design/foundations/color/accents/)、色の呼び方は [Color picker swatches](/design/foundations/color/color-picker-swatches/) へ移した（中身は変えていない） |
 | 2026-12-03 | Web の地を明るい灰（`#EEEEEE`）にし、青のアクセントを橙の印と黒の文字に替えたが、同じ日に Atlassian の色（白の地と青）に戻した。試した中身は git の履歴（a1b0797、d4ef53b）と TK Wiki の判断の記録にある |
 | 2026-12-03 | ブランドの色を Atlassian の青から Teal（`#0B7A8F`）にした。値は Atlassian の custom theme の手順で作った 10 段（`--brand-*`）。フォーカス・情報・訪問済みは青・紫のまま |
+| 2026-12-03 | スライドの要の箱を、注記と同じ薄い青から Teal の段（地 `--brand-100`、縁 `--brand-600`）にした。強調の語の Teal と並んだとき、青と Teal が混ざって見えるため（スライドの子の比較でユーザーが決めた） |
+| 2026-12-03 | スライドの知らせたいことの箱も、注記の青から要の箱と同じ Teal の地にした。Web の注記は青のまま（スライドの子の提案でユーザーが決めた） |

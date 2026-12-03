@@ -55,9 +55,10 @@
   - 縁 2px（Web の 1px の2倍）、文字 32/48 の太字、高さ 64、左右の余白 24、タグの間 16。
 
   要の箱（2026-12-02 決定）
-  - 流れ図の要の箱：地は薄い青、縁 2px の青、文字はふつうの色の太字。予定表の到達点：地は薄い青、文字はふつうの色の太字（縁なし）。
-  - 値は information の役割と同じだが、意味は「注記」ではないので、tokens.css に役割を足さず、部品の値としてここに置く。
-  - 手順の番号の丸と年の下線は灰色（--color-border-bold）。青い面（brand-bold）と 3px の青い枠は使わない。
+  - 流れ図の要の箱：地は Teal の薄い段（--brand-100）、縁 2px（--brand-600）、文字はふつうの色の太字。予定表の到達点：同じ地、縁なし（.slide-highlight--plain）。
+  - 「知らせたいこと」の箱（わかったこと、できたことなど）も同じ形にする（2026-12-03）。Web の注記（Section message の information の青）とは分ける。
+  - 値は brand の段から取る。tokens.css に役割を足さず、部品の値としてここに置く。
+  - 手順の番号の丸と年の下線は灰色（--color-border-bold）。濃い面（brand-bold）と 3px の枠は使わない。
 
   文字の段（2026-12-02 決定）
   - 6段。行送りは 8 の倍数（余白の段と同じ単位）。文字の大きさは 8 の倍数でなくてよい。文字は行の格子に乗せない。
@@ -115,9 +116,10 @@
   --slide-tag-gap: 16px;
   --slide-tag-border-width: 2px;
 
-  /* 要の箱（流れ図の要、予定表の到達点）。1枚に1か所まで */
-  --slide-highlight-background: var(--color-background-information);
-  --slide-highlight-border: var(--color-border-information);
+  /* 要の箱（流れ図の要、予定表の到達点）と「知らせたいこと」の箱。
+     強調の語と同じブランドの色（Teal）にそろえる（2026-12-03、12-02 の「注記と同じ薄い青」を置き換え） */
+  --slide-highlight-background: var(--brand-100);
+  --slide-highlight-border: var(--brand-600);
   --slide-highlight-border-width: 2px;
 
   /* 文字の段（太さ 大きさ/行送り 書体） */
@@ -162,7 +164,7 @@
   box-sizing: border-box;
 }
 
-/* 要の箱。予定表の到達点のように縁を付けないときは .slide-highlight--plain を足す */
+/* 要の箱と「知らせたいこと」の箱。予定表の到達点のように縁を付けないときは .slide-highlight--plain を足す */
 .slide-highlight {
   padding: var(--slide-box-padding);
   background: var(--slide-highlight-background);
