@@ -75,7 +75,7 @@ Atlassian の大きさの段は、短三度（minor third）の比で作る。16
 
 ### スライド
 
-書体は [Typography](/design/foundations/typography/) の「スライド」の決定（基準は游ゴシック体 × Helvetica Neue、Figma は IBM Plex Sans JP × Inter）に従う。スライドの6段は 1.2倍の比で作っていない。行送りは 4 ではなく 8 の倍数にそろえている。——Convention
+書体は [Typography](/design/foundations/typography/) の「スライド」の決定（基準は游ゴシック体 × Helvetica Neue、Figma は IBM Plex Sans JP × Inter）に従う。スライドの7段は 1.2倍の比で作っていない。行送りは 4 ではなく 8 の倍数にそろえている。——Convention
 
 ### 印刷する文書
 

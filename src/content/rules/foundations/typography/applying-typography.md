@@ -167,7 +167,7 @@ Atlassian の古い製品（Data Center）では、新しい機能に Atlassian 
 
 ### スライド
 
-段は [Typography](/design/foundations/typography/) の「スライド」の6段を使う。見出しは短く書く、文字を切らない、階層は大きさと太さと色で作る、の3つはスライドでも守る。——Draft
+段は [Typography](/design/foundations/typography/) の「スライド」の7段を使う。見出しは短く書く、文字を切らない、階層は大きさと太さと色で作る、の3つはスライドでも守る。——Draft
 
 ### 印刷する文書
 

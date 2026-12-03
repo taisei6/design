@@ -33,7 +33,7 @@ group: Patterns
 | 列 | 12列、列 99、間 44。n 列 = 143n − 44 | [Grid](/design/foundations/grid/) |
 | 行 | 12行、行 17、間 44。本文 y268〜956。m 行 = 61m − 44 | [Grid](/design/foundations/grid/) |
 | 見出し帯 | 小見出し y124、題名 y156〜228、題名の下 40 | [Grid](/design/foundations/grid/) |
-| 文字の段 | 題名 56/72、表紙 48/64、主文 40/64、本文 32/48、補足 24/40、ラベル 20/32 | [Typography](/design/foundations/typography/) |
+| 文字の段 | 特大 72/88、題名 56/72、表紙 48/64、主文 40/64、本文 32/48、補足 24/40、ラベル 20/32 | [Typography](/design/foundations/typography/) |
 | 余白の段 | 16・32・48・64、箱の内側 40 | [Spacing](/design/foundations/spacing/) |
 | 色 | tokens.css の役割。強調の色（Teal）は1枚に1か所 | [Color](/design/foundations/color/) |
 | 角丸 | 8（写真・箱・タグ） | [Radius](/design/foundations/radius/) |
@@ -153,7 +153,6 @@ group: Patterns
 
 組みながら仮に決め、見本ごと了承されたもの（1つずつは確かめていない）。正式な決まりにするかは、まだ決めていない。——Draft
 
-- 名前と締めの語は 72 / 88 の太字（6段にない大きさ）
 - 表紙の白い重ねは、もとの deck のまま
 
 ### よく使う配置
@@ -175,3 +174,4 @@ group: Patterns
 | 2026-12-03 | ブランドの色が Teal になったのに合わせ、「強調の青」を「強調の色（Teal）」に直した。要の箱も Teal にそろえた（[Color](/design/foundations/color/) の「スライド」） |
 | 2026-12-03 | 知らせたいことの箱も、注記の青から要の箱と同じ Teal の地（`.slide-highlight`）にした（スライドの子の提案でユーザーが決めた） |
 | 2026-12-04 | 動画の枠を決めた（P9 を足し、もとの P9〜P13 を P10〜P14 に繰り下げた）。比率が 16:9／9:16 に近い区画（ずれ 2% 以内）に置き、ずれは端を少し切る。見本の 11〜13 枚目を直し、「動画の枠は区画いっぱい、16:9 は保たない」を仮の決まりから外した（スライドの子の比較でユーザーが決めた） |
+| 2026-12-04 | 文字の段に特大 72/88 を足した（[Typography](/design/foundations/typography/) の「スライド」）。仮の決まりから「名前と締めの語は 72 / 88」を外した |
