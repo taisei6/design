@@ -53,7 +53,11 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 | 控えめ（subtle） | `--color-text-subtle`、ふだんは下線なし。マウスを重ねると下線 | ナビ、パンくずなど、置き場所でリンクとわかるところ |
 | 反転（inverse） | `--color-text-inverse` | 濃い地の上 |
 
-訪れたことのあるリンクは `--color-link-visited`（紫）にする。反転のリンクは、コントラストが足りなくなるので訪問済みの色を付けない。——Convention
+Atlassian は、訪れたことのあるリンクを `--color-link-visited`（紫）にする。反転のリンクは、コントラストが足りなくなるので訪問済みの色を付けない。——Convention
+
+### 読み物のサイトでは訪問済みの色を付けない
+
+このルールブックや TK Wiki のように、同じ人が何度も読み返すサイトでは、訪問済みのリンクも `--color-link`（青）のままにする。読み返すうちにほとんどのリンクが訪問済みになり、紫ばかりになって、どれを読んだかの手がかりにならないため。訪問済みの色は、検索結果や長い一覧など、初めて見るリンクがたくさん並び、読んだものを見分ける必要がある画面でだけ使う。トークン（`--color-link-visited`）の値は Atlassian のまま残す。——Draft
 
 リンクは、まわりの文字の書体と大きさを受け継ぐ。文の中では、必要なら次の行に折り返す。——Convention
 
@@ -83,14 +87,14 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 `src/styles/base.css` の `.prose a` で、本文のリンクを Atlassian のふつうのリンクと同じにしている。——Draft
 
 - 色は `--color-link`、下線は 1px、文字からの距離 3px。
-- 訪問済みは `--color-link-visited`、押している間は `--color-link-pressed`、訪問済みで押している間は `--color-link-visited-pressed`。
+- 押している間は `--color-link-pressed`。訪問済みの色は付けない（上の「読み物のサイトでは訪問済みの色を付けない」）。
 - 外へ出るリンクにアイコンは付けず、同じ窓で開く。Atlassian の「新しい窓は必要なときだけ」に合っている。
 
 本文の外にある移動の部品は、控えめなリンクにしている。左ナビ（`SideNav.astro`）は `--color-text-subtle`、目次（`Toc.astro`）は `--color-text-subtlest`（重ねると下線）、前後のページ（`Pager.astro`）は `--color-text` で、どれも青にせず下線も付けない。——Draft
 
 ### Wiki（Quartz）
 
-本文のリンク（`article a`）は、`quartz/styles/custom.scss` でルールブックと同じ色・下線・訪問済みの色にしている。——Draft
+本文のリンク（`article a`）は、`quartz/styles/custom.scss` でルールブックと同じ色・下線にしている。訪問済みの色は付けない。——Draft
 
 - バックリンクやページの一覧のリンクは、控えめなリンク（`--color-text-subtle`、下線なし）にしている。
 - マウスを重ねても、リンク先の中身を小さく見せる窓は出さない（Quartz の `enablePopovers: false`）。ユーザーが選んだ。——Convention
@@ -110,8 +114,8 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 |---|---|---|
 | `--color-link` | `#1868DB` | ふつうのリンク |
 | `--color-link-pressed` | `#1558BC` | 押している間 |
-| `--color-link-visited` | `#803FA5` | 訪問済み |
-| `--color-link-visited-pressed` | `#48245D` | 訪問済みで押している間 |
+| `--color-link-visited` | `#803FA5` | 訪問済み。読み物のサイトでは使わない |
+| `--color-link-visited-pressed` | `#48245D` | 訪問済みで押している間。読み物のサイトでは使わない |
 | `--color-text-subtle` | `#505258` | 控えめなリンク |
 | `--color-text-inverse` | `#FFFFFF` | 反転のリンク |
 | 下線 | 1px、文字から 3px | このルールブックと Wiki の値。Atlassian は太さと距離を決めていない（ブラウザの既定） |
@@ -132,3 +136,4 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 | 2026-12-02 | 初版。Atlassian の Link をトレースした。ルールブックと Wiki の今の形との違いを書いた |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
 | 2026-12-03 | Atlassian と照合し、ナビの項目と編集できる中身でのリンクの使い分け、見た目を変えるときは anchor で組むこと、短い句に張る理由を足した |
+| 2026-12-03 | 読み物のサイト（ルールブック、TK Wiki）では訪問済みの色（紫）を付けない決まりを足した。読み返すとリンクが紫ばかりになるため。トークンの値は Atlassian のまま |

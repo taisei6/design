@@ -24,11 +24,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose h2 + *, .prose h3 + * { margin-top: var(--gap-heading-to-text); }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: var(--space-1); }
-/* 文中のリンクは色と下線の両方で示す（色だけに頼らない） */
+/* 文中のリンクは色と下線の両方で示す（色だけに頼らない）。読み物のサイトなので訪問済みの色は付けない（Link のページ） */
 .prose a { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.prose a:visited { color: var(--color-link-visited); }
 .prose a:active { color: var(--color-link-pressed); }
-.prose a:visited:active { color: var(--color-link-visited-pressed); }
 .prose code { font: 0.8125em var(--family-mono); background: var(--color-background-neutral); border-radius: var(--radius-4); padding: 2px 5px; }
 /* 文中のコードが長くて行に収まらないときは、どこででも折り返す（パッケージの名前など）。コードの塊（pre）は横に動かすので折り返さない */
 .prose :not(pre) > code { overflow-wrap: anywhere; }
