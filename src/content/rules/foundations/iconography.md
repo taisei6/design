@@ -118,7 +118,7 @@ Web と同じ。色だけで状態を伝えず、形と言葉でも伝える。�
 | `--color-icon-success` | `#6A9A23` | `#82B536` | 成功の状態 |
 | `--color-icon-danger` | `#C9372C` | `#F15B50` | 危険の状態 |
 | `--color-icon-warning` | `#E06C00` | `#FBC828` | 注意の状態 |
-| `--color-icon-information` | `#505258` | `#4688EC` | 情報の状態 |
+| `--color-icon-information` | `#357DE8` | `#4688EC` | 情報の状態 |
 | `--color-icon-discovery` | `#AF59E1` | `#BF63F3` | 新しいこと |
 
 ふつうのアイコン（意味のないアイコン）の色は次のとおり。

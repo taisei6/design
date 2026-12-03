@@ -22,9 +22,9 @@ Atlassian では非推奨。代わりは基本の部品の [Focusable](/design/c
 
 フォーカスが見えることは、WCAG の達成基準 2.4.7 でも求められている。——Standard
 
-### 枠は外側に 2px 離して、2px の黒い線
+### 枠は外側に 2px 離して、2px の青い線
 
-ふだんは、選んだものの外側に、2px 離して 2px の線を引く。色は `--color-border-focused` にする。Atlassian の枠は青だが、ルールブックでは黒（`#292A2E`）にする。橙（`#EF5600`）は灰の塗り（`#DEDEDF`）の上で 3:1 に届かず、どこにでも出る枠には向かないので使わない。——Convention
+ふだんは、選んだものの外側に、2px 離して 2px の線を引く。色は `--color-border-focused` にする。——Convention
 
 <Example code={`:focus-visible {\n  outline: var(--border-width-focused) solid var(--color-border-focused);\n  outline-offset: 2px;\n}`}>
   <span style="display:inline-block;padding:6px 12px;border-radius:var(--radius-4);border:1px solid var(--color-border);font:var(--font-ui);outline:var(--border-width-focused) solid var(--color-border-focused);outline-offset:2px">外側の枠</span>
@@ -74,7 +74,7 @@ Windows のハイコントラストなど、OS が色を決めるモード（for
 
 ### 色の差
 
-枠の黒 `#292A2E` と灰の地 `#EEEEEE` の比は約 12:1、白い面の上では約 14:1、灰の塗り `#DEDEDF` の上でも約 11:1 で、どの地の上でも WCAG 1.4.11（UI の部品は 3:1 以上）を大きく満たす。Atlassian の青 `#4688EC` は灰の地の上で約 3.0:1 と境目になる。ダークは Atlassian の青のままで、`#8FB8F6` と面 `#1F1F21` の比は約 8:1 である。——Standard
+枠の青 `#4688EC` と白い地の比は約 3.5:1 で、WCAG 1.4.11（UI の部品は 3:1 以上）を満たす。ダークの `#8FB8F6` と面 `#1F1F21` の比は約 8:1 である。——Standard
 
 ### Atlassian での名前
 
@@ -95,7 +95,7 @@ Atlassian では、Focus ring という部品は古いものになった。い�
 
 - 部品ごとに枠を書き直さない。全体の決まりを使う。——Draft
 - 左のナビや目次のように、項目が詰まって並ぶところだけ、内側の枠（`outline-offset: -2px`）に変える。——Draft
-- 現在地の印（黒の太字と橙の線）とフォーカスの枠は別のものである。現在地の項目にフォーカスが来たら、両方を見せる。——Convention
+- 現在地の印（`--color-background-selected` など）とフォーカスの枠は別のものである。現在地の項目にフォーカスが来たら、両方を見せる。——Convention
 - 角の丸い部品では、枠も同じ丸みに沿う（`outline` は `border-radius` に沿って描かれる）。——Draft
 - 確かめ方：ページを開き、タブキーだけで最後まで移る。どこにいるかが常に見えればよい。——Draft
 
@@ -111,7 +111,7 @@ Atlassian では、Focus ring という部品は古いものになった。い�
 
 | 役割 | 明るいとき | ダーク | 補足 |
 |---|---|---|---|
-| `--color-border-focused` | `#292A2E` | `#8FB8F6` | Atlassian の `color.border.focused` |
+| `--color-border-focused` | `#4688EC` | `#8FB8F6` | Atlassian の `color.border.focused` |
 | `--border-width-focused` | 2px | 2px | Atlassian の `border.width.focused` |
 | 外側との間 | 2px | 2px | `outline-offset: 2px`。内側に引くときは `-2px`。Atlassian も固定の値で書いている（トークンではない） |
 | 強制カラーモードの線 | 1px | 1px | Atlassian の `border.width` |
@@ -132,5 +132,3 @@ Atlassian では、Focus ring という部品は古いものになった。い�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Focus ring（いまは Focusable）をトレースした |
 | 2026-12-03 | Atlassian と照合し、非推奨と後継（Focusable）の案内をページの冒頭に置いた |
-| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
-| 2026-12-03 | 青のアクセントをやめたのに合わせ、枠の色（青から黒）と色の差の説明と、現在地の印の書き方を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

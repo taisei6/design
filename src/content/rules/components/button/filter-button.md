@@ -82,7 +82,7 @@ updated: 2026-12-03
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-accent-gray-subtler` | `#DDDEE1` | 選んでいないときの数の地。文字は `--color-text` `#292A2E` |
-| `--color-background-information-subtle` | `#080F214A` | 選んだときの数の地。文字は `--color-text-information-bolder` `#1E1F21` |
+| `--color-background-information-subtle` | `#8FB8F6` | 選んだときの数の地。文字は `--color-text-information-bolder` `#123263` |
 | `--color-background-disabled` | `#0515240F` | 押せない・読み込み中の数の地。文字は `--color-text-disabled` `#080F214A` |
 | `--radius-2` | 2px | 数の印の角。Atlassian の `radius.xsmall` |
 | 数の印の幅 | 最小 24px、左右の内側 4px | Atlassian の `space.300`、`space.050`。tokens.css の `--space-6`、`--space-1` |
@@ -100,4 +100,3 @@ Atlassian は、選んだ状態を中立の色で見せる新しい見せ方を�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の Filter button をトレースした |
-| 2026-12-03 | 青のアクセントをやめたのに合わせ、値の表の選んだときの数の色（青から中立の灰）を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

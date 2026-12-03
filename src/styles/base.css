@@ -26,7 +26,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose li + li { margin-top: var(--space-1); }
 /* 文中のリンクは色と下線の両方で示す（色だけに頼らない） */
 .prose a { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.prose a:hover { text-decoration-color: var(--brand-orange); text-decoration-thickness: 2px; }
 .prose a:visited { color: var(--color-link-visited); }
 .prose a:active { color: var(--color-link-pressed); }
 .prose a:visited:active { color: var(--color-link-visited-pressed); }

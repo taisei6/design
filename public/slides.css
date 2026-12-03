@@ -116,9 +116,8 @@
   --slide-tag-border-width: 2px;
 
   /* 要の箱（流れ図の要、予定表の到達点）。1枚に1か所まで */
-  /* 2026-12-03 に Web の information を灰にしたが、スライドは変えていないので、もとの青の値に固定した */
-  --slide-highlight-background: var(--blue-100);
-  --slide-highlight-border: var(--blue-600);
+  --slide-highlight-background: var(--color-background-information);
+  --slide-highlight-border: var(--color-border-information);
   --slide-highlight-border-width: 2px;
 
   /* 文字の段（太さ 大きさ/行送り 書体） */
@@ -134,7 +133,7 @@
   height: var(--slide-height);
   box-sizing: border-box;
   padding: var(--slide-margin-top) var(--slide-margin-x) var(--slide-margin-bottom);
-  background: var(--neutral-0); /* スライドの地は白のまま（2026-12-03 に Web の地 --elevation-surface を灰にしたが、スライドは変えていない） */
+  background: var(--elevation-surface);
   color: var(--color-text);
   font-family: var(--family-sans);
 }

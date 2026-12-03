@@ -87,5 +87,3 @@ extended と full は、新しいページとの見分けがつきにくい。�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Drawer をトレースした |
 | 2026-12-03 | Atlassian と照合し、部分の組み合わせ（中身・横の帯・閉じるボタン）を足した。暗い幕を Blanket のページにつないだ |
-| 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
-| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |

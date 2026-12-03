@@ -114,9 +114,9 @@ const chapters = CHAPTERS.map((ch) => {
   }
   details[open] > summary .chevron svg { transform: rotate(90deg); }
 
-  /* 現在地：黒の太字＋左端の橙の印（2×12、角なし）。面は塗らない（橙の印は地 #EEEEEE の上でだけ 3:1 を保つ。2026-12-03） */
-  .row[aria-current='page'] { background: none; color: var(--color-text-selected); font-weight: 600; }
-  .row[aria-current='page']:hover { background: none; }
+  /* 現在地：選択の面＋選択の文字＋左端の印（2×12、角なし）。文字の太さは 500 のまま */
+  .row[aria-current='page'] { background: var(--color-background-selected); color: var(--color-text-selected); }
+  .row[aria-current='page']:hover { background: var(--color-background-selected-hovered); }
   .row[aria-current='page']::before {
     content: "";
     position: absolute;

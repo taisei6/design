@@ -122,9 +122,9 @@ tokens.css にあるもの。
 
 | 名前 | 明るいとき | ダーク |
 |---|---|---|
-| `--elevation-surface` | `#EEEEEE` | `#1F1F21` |
-| `--elevation-surface-hovered` | `#E7E7E7` | `#242528` |
-| `--elevation-surface-sunken` | `#E7E7E7` | `#18191A` |
+| `--elevation-surface` | `#FFFFFF` | `#1F1F21` |
+| `--elevation-surface-hovered` | `#F0F1F2` | `#242528` |
+| `--elevation-surface-sunken` | `#F8F8F8` | `#18191A` |
 | `--elevation-surface-pressed` | `#DDDEE1` | `#2B2C2F` |
 | `--elevation-surface-raised` | `#FFFFFF` | `#242528` |
 | `--elevation-surface-raised-hovered` | `#F0F1F2` | `#2B2C2F` |
@@ -148,4 +148,3 @@ tokens.css にあるもの。
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Elevation をトレースした |
-| 2026-12-03 | 明るいときの地（default）を `#EEEEEE` の灰に、hovered と sunken を `#E7E7E7` にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」）。raised と overlay は白のまま |

@@ -71,13 +71,6 @@
   --blue-850: #144794;
   --blue-900: #123263;
 
-  /* ルールブックのアクセント（2026-12-03）。taito-hasegawa.com の橙。Atlassian の段にない値。
-     地 #EEEEEE に 3.0:1 なので、文字には使わず、地の上に置く印（現在地の線、選んだタブの下線など）だけに使う。
-     hovered と pressed は OKLCH の明度を 0.05 ずつ下げた値（sRGB に収めるため丸めた） */
-  --brand-orange: #EF5600;
-  --brand-orange-hovered: #DD4400;
-  --brand-orange-pressed: #CB3200;
-
   --purple-100: #F8EEFE;
   --purple-200: #EED7FC;
   --purple-300: #D8A0F7;
@@ -164,51 +157,45 @@
   /* ===== 2. 役割 ===== */
 
   /* 面（elevation.surface） */
-  /* 地は白ではなく明るい灰（taito-hasegawa.com の地と同じ #EEEEEE、2026-12-03）。Atlassian の段にない値なので直に書く。
-     sunken と hovered は、Atlassian の白→#F8F8F8 と同じく 7 だけ暗くした。カードやポップアップ（raised・overlay）は白のまま */
-  --elevation-surface: #EEEEEE;                       /* 枠の中の地 */
-  --elevation-surface-hovered: #E7E7E7;
-  --elevation-surface-sunken: #E7E7E7;                /* 枠の外、題名の帯、見本の舞台 */
+  --elevation-surface: var(--neutral-0);              /* 枠の中の地 */
+  --elevation-surface-hovered: var(--neutral-200);
+  --elevation-surface-sunken: var(--neutral-100);     /* 枠の外、題名の帯、見本の舞台 */
 
   /* 文字（色の濃さで階層を作る。見出しにも色は付けない） */
   --color-text: var(--neutral-1000);            /* 本文、題名、見出し */
-  /* 文字の濃さは 2 段（2026-12-03）。灰の地では明度の幅が狭いので、subtle と subtlest は同じ値にし、
-     その間は大きさと太さで分ける。値は #EEEEEE の上で 6.7:1（APCA Lc 77、本文に足りる濃さ） */
   --color-text-subtle: var(--neutral-800);      /* 導入文、ナビの項目 */
-  --color-text-subtlest: var(--neutral-800);    /* 補足、パンくず、目次、日付 */
+  --color-text-subtlest: var(--neutral-700);    /* 補足、パンくず、目次、日付 */
   --color-text-inverse: var(--neutral-0);       /* 濃い面の上の文字 */
-  /* 青のアクセントはやめた（2026-12-03）。選択中・現在地と強調の語は、色ではなく黒の太字で示す */
-  --color-text-selected: var(--neutral-1000);   /* 選択中・現在地の文字。太さ 600 と組にする */
-  --color-text-brand: var(--neutral-1000);          /* 強調したい語（太字と組にする。多用しない） */
+  --color-text-selected: var(--blue-700);       /* 選択中・現在地の文字 */
+  --color-text-brand: var(--blue-700);          /* 強調したい語（太字と組にする。多用しない） */
 
   /* リンク（文中では下線も付ける） */
-  /* リンクは 2 段目の灰と下線（#EEEEEE の上で 6.7:1）。本文の黒とは下線で見分ける。訪ねたリンクも色を変えない（2026-12-03） */
-  --color-link: var(--neutral-800);
-  --color-link-pressed: var(--neutral-1000);
-  --color-link-visited: var(--neutral-800);
-  --color-link-visited-pressed: var(--neutral-1000);
+  --color-link: var(--blue-700);
+  --color-link-pressed: var(--blue-800);
+  --color-link-visited: var(--purple-800);
+  --color-link-visited-pressed: var(--purple-900);
 
   /* 背景 */
   --color-background-neutral: var(--neutral-200a);                 /* 小札、コード */
   --color-background-neutral-subtle-hovered: var(--neutral-200a);  /* 押せるものに重ねる */
   --color-background-neutral-subtle-pressed: var(--neutral-300a);
-  --color-background-brand-bold: var(--neutral-1000);              /* 主ボタン（1つの区画に1つ）。黒地に白い文字 */
-  --color-background-brand-bold-hovered: var(--neutral-1100);
-  --color-background-brand-bold-pressed: var(--neutral-1200);
-  --color-background-selected: var(--neutral-200a);                /* 選択中の面（中立の灰）。橙の印はこの上に置かない */
-  --color-background-selected-hovered: var(--neutral-300a);
-  --color-background-selected-bold: var(--brand-orange);           /* 現在地の左端の印、チェックした欄の地 */
+  --color-background-brand-bold: var(--blue-700);                  /* 主ボタン（1つの区画に1つ） */
+  --color-background-brand-bold-hovered: var(--blue-800);
+  --color-background-brand-bold-pressed: var(--blue-850);
+  --color-background-selected: var(--blue-100);                    /* 選択中・現在地の面 */
+  --color-background-selected-hovered: var(--blue-200);
+  --color-background-selected-bold: var(--blue-700);               /* 現在地の左端の印 */
   --color-background-success: var(--lime-100);                     /* よい例の説明 */
   --color-background-danger: var(--red-100);                       /* よくない例の説明 */
   --color-background-warning: var(--orange-100);
-  --color-background-information: var(--neutral-200a);             /* 注記（青をやめ、中立の灰にした） */
+  --color-background-information: var(--blue-100);                 /* 注記 */
   --color-background-discovery: var(--purple-100);                 /* 新しいこと */
 
   /* 小さなラベル（lozenge）の地。状態を示すときだけ */
   --color-background-success-subtler: var(--lime-200);
   --color-background-warning-subtler: var(--orange-200);
   --color-background-danger-subtler: var(--red-200);
-  --color-background-information-subtler: var(--neutral-300a);
+  --color-background-information-subtler: var(--blue-200);
   --color-background-discovery-subtler: var(--purple-200);
 
   /* 意味のない色（accent）。文中のハイライト（==語==）に使う */
@@ -217,40 +204,40 @@
   /* 線 */
   --color-border: var(--neutral-300a);          /* 骨格の区切り、部品の縁 */
   --color-border-bold: var(--neutral-600);      /* 3:1 が要る線（表の見出しの下など） */
-  --color-border-focused: var(--neutral-1000);  /* キーボードで選んだときの枠。2px と組にする。黒なので、どの地の上でも 9:1 以上 */
-  --color-border-selected: var(--brand-orange); /* 選択中のタブの下線など。2px と組にする。地の上にだけ置く */
+  --color-border-focused: var(--blue-500);      /* キーボードで選んだときの枠。2px と組にする */
+  --color-border-selected: var(--blue-700);     /* 選択中のタブの下線など。2px と組にする */
   --color-border-success: var(--lime-600);
   --color-border-danger: var(--red-600);
   --color-border-warning: var(--orange-600);
-  --color-border-information: var(--neutral-600);
+  --color-border-information: var(--blue-600);
   --color-border-discovery: var(--purple-600);
 
   /* 小さなラベル（lozenge）の縁。飾りの線なので 3:1 は要らない */
   --color-border-success-subtle: var(--lime-300);
   --color-border-warning-subtle: var(--orange-300);
   --color-border-danger-subtle: var(--red-300);
-  --color-border-information-subtle: var(--neutral-400);
+  --color-border-information-subtle: var(--blue-300);
   --color-border-discovery-subtle: var(--purple-300);
 
   /* アイコン（意味のある色） */
   --color-icon-success: var(--lime-600);
   --color-icon-danger: var(--red-700);
   --color-icon-warning: var(--orange-600);
-  --color-icon-information: var(--neutral-800);
+  --color-icon-information: var(--blue-600);
   --color-icon-discovery: var(--purple-600);
 
   /* 状態の文字（薄い面の上で使う） */
   --color-text-success: var(--lime-800);
   --color-text-danger: var(--red-800);
   --color-text-warning: var(--orange-800);
-  --color-text-information: var(--neutral-1000);
+  --color-text-information: var(--blue-800);
   --color-text-discovery: var(--purple-800);
 
   /* 小さなラベル（lozenge）の文字 */
   --color-text-success-bolder: var(--lime-900);
   --color-text-warning-bolder: var(--orange-900);
   --color-text-danger-bolder: var(--red-900);
-  --color-text-information-bolder: var(--neutral-1100);
+  --color-text-information-bolder: var(--blue-900);
   --color-text-discovery-bolder: var(--purple-900);
 
   /* グラフ（印だけに使う。軸・目盛・凡例は文字と線の役割を使う） */
@@ -332,7 +319,7 @@
   --color-background-warning-bold: var(--orange-300);  /* 上の文字は warning-inverse */
   --color-background-danger-bold: var(--red-700);
   --color-background-success-bold: var(--lime-700);
-  --color-background-information-subtle: var(--neutral-400a);
+  --color-background-information-subtle: var(--blue-300);
   --color-background-success-subtle: var(--lime-300);
   --color-background-danger-subtle: var(--red-300);
   --color-background-discovery-subtle: var(--purple-300);
@@ -350,7 +337,7 @@
   --color-icon: var(--neutral-1000);  /* 意味のないアイコン */
   --color-icon-subtle: var(--neutral-800);
   --color-icon-subtlest: var(--neutral-700);
-  --color-icon-brand: var(--brand-orange);
+  --color-icon-brand: var(--blue-700);
   --color-icon-inverse: var(--neutral-0);
   --color-icon-warning-inverse: var(--neutral-1000);
 
@@ -396,14 +383,14 @@
   --font-weight-medium: 500;
 
   /* 入力欄・押せない状態・操作の状態（Forms and inputs） */
-  --color-border-input: var(--neutral-600);  /* 灰の地の上で 3:1 を保つため Atlassian の neutral-500 より 1 段濃い */
+  --color-border-input: var(--neutral-500);
   --color-background-input: var(--neutral-0);
   --color-background-input-hovered: var(--neutral-100);
   --color-background-input-pressed: var(--neutral-0);
   --color-border-disabled: #0515240F;
   --color-icon-disabled: #080F214A;
-  --color-background-selected-bold-hovered: var(--brand-orange-hovered);
-  --color-background-selected-bold-pressed: var(--brand-orange-pressed);
+  --color-background-selected-bold-hovered: var(--blue-800);
+  --color-background-selected-bold-pressed: var(--blue-900);
   --color-background-warning-bold-hovered: #FCA700;
   --color-background-warning-bold-pressed: var(--orange-500);
   --color-background-danger-bold-hovered: var(--red-800);
@@ -564,8 +551,8 @@
   --color-chart-gray-boldest: #505258;
 
   /* ドラッグ＆ドロップと、押せる部品の動き（2026-12-03。Primitives・Pragmatic drag and drop のページから） */
-  --color-background-droptarget: var(--neutral-200a);
-  --color-background-droptarget-hovered: var(--neutral-300a);
+  --color-background-droptarget: var(--blue-100);
+  --color-background-droptarget-hovered: var(--blue-200);
   --motion-button-hovered: background-color var(--motion-duration-short) var(--motion-easing-out-practical), border-color var(--motion-duration-short) var(--motion-easing-out-practical);
   --motion-button-pressed: background-color var(--motion-duration-short) var(--motion-easing-out-practical), border-color var(--motion-duration-short) var(--motion-easing-out-practical);
   --motion-listitem-hovered: background-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), color var(--motion-duration-xxshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xxshort) var(--motion-easing-out-practical);
@@ -600,8 +587,8 @@
   --color-background-warning-subtler-pressed: #FBC828;
   --color-background-danger-subtler-hovered: #FFB8B2;
   --color-background-danger-subtler-pressed: #FD9891;
-  --color-background-information-subtler-hovered: var(--neutral-400a);
-  --color-background-information-subtler-pressed: #050C1F75;  /* Atlassian の color.skeleton.subtle と同じ中立の透明の灰 */
+  --color-background-information-subtler-hovered: #ADCBFB;
+  --color-background-information-subtler-pressed: #8FB8F6;
   --color-background-discovery-subtler-hovered: #E3BDFA;
   --color-background-discovery-subtler-pressed: #D8A0F7;
   --color-background-neutral-hovered: #0B120E24;

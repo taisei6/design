@@ -50,7 +50,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
     color: var(--color-text-subtlest);
     text-decoration: none;
   }
-  a:hover { color: var(--color-text); text-decoration: underline; }
+  a:hover { color: var(--color-text-subtle); text-decoration: underline; }
   li:has(> a[aria-current]) { border-left-color: var(--color-border-selected); }
-  a[aria-current] { color: var(--color-text-selected); font-weight: 600; }
+  a[aria-current] { color: var(--color-text-selected); }
 </style>
