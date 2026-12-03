@@ -1,9 +1,9 @@
 ---
 title: Avatar
-nav: Avatar
+nav: Overview
 lead: 人や、プロジェクトなどの実体を、小さな画像で表す。
 order: 201
-group: Images and icons
+group: Images and icons/Avatar
 updated: 2026-12-03
 ---
 
@@ -67,15 +67,15 @@ xsmall の名前は段階を踏んで変わる。いまの版では 16px は xxs
 
 ### 文字と並べるときは Avatar item で包む
 
-名前や状態などの文字をアバターの横に並べるときは、アバター項目（Avatar item）で包む。文字は主（primary text）と副（secondary text）の2段にでき、両方を組み合わせてよい（名前とメールアドレスなど）。入りきらない文字は、既定で末尾を省く。ただし役に立つ文字は、なるべく省かない。——Convention
+名前や状態などの文字をアバターの横に並べるときは、アバター項目（Avatar item）で包む。主と副の2段の文字、省き方の決まりは [Avatar item](/design/components/avatar/avatar-item/) に書く。——Convention
 
 ### 読み込み中は Avatar skeleton を出す
 
-アバターの読み込み中は、同じ形（円、四角、六角形）と大きさの骨組み（Avatar skeleton）を出す。色は既定で親の文字色を受け継ぐ。指定もでき、濃さは標準（normal）と強め（strong）の2段。くわしくは [Skeleton](/design/components/skeleton/)。——Convention
+アバターの読み込み中は、同じ形と大きさの骨組みを出す。色と濃さの決まりは [Avatar skeleton](/design/components/avatar/avatar-skeleton/) に書く。——Convention
 
 ### 画像の代わりに中身を作れる
 
-画像の代わりに、文字やアイコンを入れた独自のアバターを作れる（Avatar content）。そのときも大きさなどアバターの決まりはそのまま効く。——Convention
+画像の代わりに、文字やアイコンを入れた独自のアバターを作れる。決まりは [Avatar content](/design/components/avatar/avatar-content/) に書く。——Convention
 
 ### アクセシビリティ
 
@@ -114,7 +114,6 @@ xsmall の名前は段階を踏んで変わる。いまの版では 16px は xxs
 - [Atlassian Design System — Avatar（Usage）](https://atlassian.design/components/avatar/usage)：形の使い分け、部位、アクセシビリティ
 - [Atlassian Design System — Avatar（Examples）](https://atlassian.design/components/avatar/examples)：状態と在席の種類、大きさと場面、使えない状態、ツールチップ
 - [Atlassian Design System — Avatar（Migration guide）](https://atlassian.design/components/avatar/migration-guide)：xsmall から xxsmall への移り変わり
-- [Atlassian Design System — Avatar item](https://atlassian.design/components/avatar/avatar-item/examples)、[Avatar content](https://atlassian.design/components/avatar/avatar-content/examples)、[Avatar skeleton](https://atlassian.design/components/avatar/avatar-skeleton/examples)：文字との並べ方、独自の中身、読み込み中
 - [@atlaskit/avatar 31.0.5](https://unpkg.com/@atlaskit/avatar@31.0.5/dist/es2019/avatar-sizes.js)：大きさと四角の角丸の値（`avatar-sizes.js`、`avatar-radius.js`）
 
 ## 変更履歴
@@ -123,3 +122,4 @@ xsmall の名前は段階を踏んで変わる。いまの版では 16px は xxs
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Avatar をトレースした |
 | 2026-12-03 | Atlassian と照合し、xsmall の名前の移り変わり、Avatar item・Avatar skeleton・Avatar content の決まりを足した |
+| 2026-12-03 | 下のページ（Avatar content、Avatar item、Avatar skeleton）を別のページに分け、ここには要約とリンクを残した |

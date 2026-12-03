@@ -1,9 +1,9 @@
 ---
 title: Date time picker
-nav: Date time picker
+nav: Overview
 lead: 日付と時刻を組にして入力させる部品。フォームの中でよく使う。
 order: 105
-group: Forms and inputs
+group: Forms and inputs/Date time picker
 updated: 2026-12-03
 ---
 
@@ -17,7 +17,7 @@ updated: 2026-12-03
 
 ### 日付だけ、時刻だけなら別の部品にする
 
-日付だけなら日付の入力欄（Date picker）、時刻だけなら時刻の入力欄（Time picker）を使う。どちらも、このページの決まりのうち、日付の欄・時刻の欄にかかわるものに従う。——Convention
+日付だけなら日付の入力欄（[Date picker](/design/components/datetime-picker/date-picker/)）、時刻だけなら時刻の入力欄（[Time picker](/design/components/datetime-picker/time-picker/)）を使う。それぞれの決まりは、その下のページに書く。——Convention
 
 ## 詳細
 
@@ -41,7 +41,9 @@ updated: 2026-12-03
 
 時刻の欄に時計のボタンを付けると、キーボードで欄に来ただけでは一覧が開かない。人は時計のボタンを押すか、打ち始めて、合う時刻の候補を出す。——Convention
 
-時刻の欄は、キーボードで直接書き換えられるようにもできる。——Convention
+### 欄ごとの決まりは下のページに書く
+
+時刻の欄だけの決まり（キーボードで書き換えられる時刻など）は [Time picker](/design/components/datetime-picker/time-picker/) に書く。日付の欄だけの決まり（選べない日の3つの決め方など）は [Date picker](/design/components/datetime-picker/date-picker/) に書く。
 
 ### フォームでは、ラベルと補足の文を付ける
 
@@ -102,8 +104,7 @@ updated: 2026-12-03
 
 - [Atlassian Design System — Date time picker（Usage）](https://atlassian.design/components/datetime-picker/usage)：部分、アクセシビリティ、ラベル、地域の設定
 - [Atlassian Design System — Date time picker（Examples）](https://atlassian.design/components/datetime-picker/examples)：確かめの文、選べない日、消すボタン、書き方、今日の印、フォーム、間隔
-- [Atlassian Design System — Date picker](https://atlassian.design/components/datetime-picker/date-picker/usage)（[Examples](https://atlassian.design/components/datetime-picker/date-picker/examples)）：日付だけの欄
-- [Atlassian Design System — Time picker](https://atlassian.design/components/datetime-picker/time-picker/usage)（[Examples](https://atlassian.design/components/datetime-picker/time-picker/examples)）：時刻だけの欄、時計のボタン、書き換えられる時刻
+- 日付だけの欄と時刻だけの欄の出典は、下のページ（[Date picker](/design/components/datetime-picker/date-picker/)、[Time picker](/design/components/datetime-picker/time-picker/)）に書く
 - [Atlassian Design System — Elevation](https://atlassian.design/foundations/elevation)：重なる面と影は組で使う
 - `@atlaskit/datetime-picker` と `@atlaskit/tokens` 20.15.0：値
 
@@ -113,3 +114,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Date time picker をトレースした |
 | 2026-12-03 | Atlassian と照合し、今日の印、時計のボタンの動き、書き換えられる時刻、フォームでのラベルと間隔、地域ごとの書き方の例を足した。下のページ（Date picker、Time picker）の決まりもこのページにまとめた |
+| 2026-12-03 | 下のページ（Date picker、Time picker）を別のページに分け、ここには要約とリンクを残した |

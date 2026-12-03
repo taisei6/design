@@ -1,9 +1,9 @@
 ---
 title: Date label
-nav: Date label
+nav: Overview
 lead: 日付を示し、必要なら期限の状態も色とアイコンで伝える。
 order: 302
-group: Labels
+group: Labels/Date label
 updated: 2026-12-03
 ---
 import Example from '../../../components/Example.astro';
@@ -28,7 +28,7 @@ import Example from '../../../components/Example.astro';
 
 ### 押させたいときは、別の部品を使う
 
-日付のラベルは押せない。押すとカレンダーが開くような日付が要るときは、date label dropdown trigger を使う。日付のラベルに自分で機能を足さない。——Convention
+日付のラベルは押せない。押すとカレンダーが開くような日付が要るときは、[Date label dropdown trigger](/design/components/date-label/date-label-dropdown-trigger/) を使う。日付のラベルに自分で機能を足さない。押せる版の決まりは、そのページに書く。——Convention
 
 ### 本文の中に置かない
 
@@ -68,7 +68,8 @@ import Example from '../../../components/Example.astro';
 - 状態の情報は [Lozenge](/design/components/lozenge/)。
 - 件数や数は [Badge](/design/components/badge/)。
 - 分類や属性を示すラベルは [Tag](/design/components/tag/)。
-- 人、チーム、スペース、プロジェクトに付けるラベルは Avatar tag（Tag の下の部品）。——Convention
+- 押せる日付は [Date label dropdown trigger](/design/components/date-label/date-label-dropdown-trigger/)。
+- 人、チーム、スペース、プロジェクトに付けるラベルは [Avatar tag](/design/components/tag/avatar-tag/)。——Convention
 
 ### 形
 
@@ -114,3 +115,4 @@ Wiki のページの更新日は、題名の下に中立の日付ラベルとし
 | 2026-12-02 | 初版。Atlassian の Date label をトレースした |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
 | 2026-12-03 | Atlassian と照合し、関係する部品を足した |
+| 2026-12-03 | 下のページ（Date label dropdown trigger）を別のページとして作り、ここからリンクした |

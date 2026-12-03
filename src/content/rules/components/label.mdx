@@ -1,10 +1,10 @@
 ---
 slug: components/tag
 title: Tag
-nav: Tag
+nav: Overview
 lead: 内容を分類し、整理するための、控えめな小さな札。
 order: 304
-group: Labels
+group: Labels/Tag
 updated: 2026-12-03
 ---
 import Label from '../../../components/Label.astro';
@@ -47,7 +47,7 @@ Atlassian の tag には、分類を見分けるための色が10ある（灰、
 
 ### もの（内容）に関する情報だけに使う
 
-tag は、ものや内容に関する情報のためのもの。人、チーム、プロジェクト、スペースには、アバターの付いた avatar tag を使う。——Convention
+tag は、ものや内容に関する情報のためのもの。人、チーム、プロジェクト、スペースには、アバターの付いた [Avatar tag](/design/components/tag/avatar-tag/) を使う。——Convention
 
 ### 「タグ」の機能には、その名前と # の印を使う
 
@@ -89,26 +89,13 @@ tag は [Tag group](/design/components/tag-group/) の中に並べ、並びと�
 
 ### 人やチームには Avatar tag
 
-Avatar tag は、人、AI のエージェント、チーム、プロジェクト、スペースに付ける札。見つけやすくし、その先へ移れるようにする。それ以外のものには tag を使う。押せない札、リンク、外せる札のどれにもでき、tag と同じく [Tag group](/design/components/tag-group/) の中に並べる。——Convention
-
-| 種類 | 表すもの | アバターと札の形 |
-|---|---|---|
-| 人（user、既定） | 一人ひとりの利用者 | 丸いアバター、両端の丸い札 |
-| エージェント（agent） | Rovo のような AI のエージェント | 六角形のアバター |
-| そのほか（other） | チーム、プロジェクト、スペース | 四角いアバター、角の丸い四角の札 |
-
-- 部位は、名前、アバター、閉じるボタン（任意）、確認済みの印（任意）。——Convention
-- 確認済みの印（verified）は、確認されたチームだけに付ける。ほかの avatar tag には付けない。——Convention
-- 人とそれ以外は形で分ける。種類を正しく選び、文書の分類のような一般のものには使わない。——Convention
-- ほかのラベルといっしょに並ぶと、目がうるさくなる。数を控える。——Convention
-- 利用者が書く長い文やプロンプトの中には置かない。——Convention
-- 名前が最大の幅を超えたら末尾を「…」で切り、ポインタを重ねるとツールチップで全文が出るようにする。——Convention
+人、AI のエージェント、チーム、プロジェクト、スペースには、アバター付きの札（Avatar tag）を使う。それ以外のものには tag を使う。種類と形、確認済みの印、言葉の決まりは [Avatar tag](/design/components/tag/avatar-tag/) に書く。——Convention
 
 ### 関係する部品
 
 - 状態や大事な属性は [Lozenge](/design/components/lozenge/)。
 - 件数や点数は [Badge](/design/components/badge/)。
-- 人、チーム、スペース、プロジェクトには、上の Avatar tag。——Convention
+- 人、チーム、スペース、プロジェクトには [Avatar tag](/design/components/tag/avatar-tag/)。——Convention
 
 ### 言葉の書き方
 
@@ -158,7 +145,6 @@ lozenge の値は [lozenge のページ](/design/components/lozenge/) にある�
 
 - [Atlassian Design System — Tag（Usage）](https://atlassian.design/components/tag/usage)：分類には tag、状態には使わない、もの専用、# の印、本文に置かない、色の印、部位、言葉の書き方
 - [Atlassian Design System — Tag（Examples）](https://atlassian.design/components/tag/examples)：色、リンク、外せる tag（既定）、バッジ、色の印
-- [Atlassian Design System — Avatar tag（Usage）](https://atlassian.design/components/tag/avatar-tag/usage)、[Examples](https://atlassian.design/components/tag/avatar-tag/examples)：人やチームの札の種類、形、確認済みの印、言葉
 - [Atlassian Design System — Lozenge](https://atlassian.design/components/lozenge/usage)：状態のラベル
 - [@atlaskit/tag 17.1.5](https://unpkg.com/@atlaskit/tag@17.1.5/dist/es2019/tag-new/tag-new.js)：形と縁の値、最大の幅
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
@@ -171,3 +157,4 @@ lozenge の値は [lozenge のページ](/design/components/lozenge/) にある�
 | 2026-12-02 | スライドのタグの形を決めた（縁 2px、文字 32 の太字、高さ 64） |
 | 2026-12-02 | Tag のページにした。lozenge の決まりは [lozenge のページ](/design/components/lozenge/) に移した。Atlassian の Tag をトレースした |
 | 2026-12-03 | Atlassian と照合し、既定で外せること、バッジと色の印の色、Avatar tag の決まり、関係する部品を足した |
+| 2026-12-03 | 下のページ（Avatar tag）を別のページに分け、ここには要約とリンクを残した |

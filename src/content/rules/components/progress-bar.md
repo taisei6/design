@@ -1,10 +1,10 @@
 ---
 title: Progress bar
-nav: Progress bar
+nav: Overview
 lead: 保存や読み込みのような、システムの処理がどこまで進んだかを示す。
 order: 501
-group: Loading
-updated: 2026-12-02
+group: Loading/Progress bar
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -25,7 +25,7 @@ updated: 2026-12-02
 
 ### 終わったことをはっきり示す
 
-先に進むために要ることが済んだら、成功の状態（success）にして、終わったことをはっきり示す。——Convention
+先に進むために要ることが済んだら、成功の状態（success）にして、終わったことをはっきり示す。決まりは [Success progress bar](/design/components/progress-bar/success-progress-bar/) に書く。——Convention
 
 ## 詳細
 
@@ -41,8 +41,10 @@ updated: 2026-12-02
 | 種類 | 使う場面 |
 |---|---|
 | ふつう（default） | ほとんどの場面 |
-| 成功（success） | 処理が終わったとき |
-| 反転（inverse） | 濃い地の上 |
+| 成功（success） | 処理が終わったとき。[Success progress bar](/design/components/progress-bar/success-progress-bar/) |
+| 反転（inverse） | 濃い地の上。[Transparent progress bar](/design/components/progress-bar/transparent-progress-bar/) |
+
+成功と反転は、Atlassian では別の部品（下のページ）になっている。それぞれの決まりと値は下のページに書く。——Convention
 
 ### 割合がわからないときは、流れる線にする
 
@@ -68,12 +70,11 @@ updated: 2026-12-02
 |---|---|---|---|
 | 入れ物の地 | `--color-background-neutral` | `#0515240F` / `#CECED912` | |
 | 線（ふつう） | `--color-background-neutral-bold` | `#292A2E` / `#CECFD2` | Atlassian の `color.background.neutral.bold` |
-| 線（成功） | `--color-background-success-bold` | `#5B7F24` / `#94C748` | Atlassian の `color.background.success.bold` |
-| 入れ物の地（反転） | `--color-background-inverse-subtle` | `#00000029` / `#FFFFFF29` | Atlassian の `color.background.inverse.subtle` |
-| 線（反転） | `--elevation-surface` | `#FFFFFF` / `#1F1F21` | |
 | 高さ | — | 6px | |
 | 角の丸み | `--radius-full` | 全部丸める | |
 | 線の伸びる速さ | — | 0.2 秒 | 割合がわからないときの流れは 2 秒で1回 |
+
+成功の線の色は [Success progress bar](/design/components/progress-bar/success-progress-bar/)、反転の入れ物と線の色は [Transparent progress bar](/design/components/progress-bar/transparent-progress-bar/) に書く。
 
 ## 根拠と出典
 
@@ -87,3 +88,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Progress bar をトレースした |
+| 2026-12-03 | 下のページ（Success progress bar、Transparent progress bar）を別のページに分け、ここには要約とリンクを残した |

@@ -1,13 +1,13 @@
 ---
 title: Code
-nav: Code
+nav: Overview
 lead: 文中の短いコードと、何行もあるコードを、本文と見分けて示す。
 order: 1001
-group: Text and data display
+group: Text and data display/Code
 updated: 2026-12-03
 ---
 
-Atlassian の Code には、文中に置く短いコード（code）と、何行もあるコードのかたまり（code block）の2つがある。このページでは両方を扱う。
+Atlassian の Code には、文中に置く短いコード（code）と、何行もあるコードのかたまり（code block）の2つがある。このページでは文中のコードと、両方に共通する決まりを扱う。かたまりの決まりは [Code block](/design/components/code/code-block/) に書く。
 
 ## よい使い方
 
@@ -21,7 +21,7 @@ Atlassian の Code には、文中に置く短いコード（code）と、何行
 
 ### 1行を超えるコードは、かたまりにする
 
-関数やファイル全体など、1行や1つの式を超えるコードは、書式を保ったまま、コードのかたまりで示す。——Convention
+関数やファイル全体など、1行や1つの式を超えるコードは、書式を保ったまま、コードのかたまりで示す。かたまりの決まりは [Code block](/design/components/code/code-block/) に書く。——Convention
 
 ### 文字と地のコントラストは 4.5:1 以上
 
@@ -29,24 +29,9 @@ Atlassian の Code には、文中に置く短いコード（code）と、何行
 
 ## 詳細
 
-### コードのかたまりの部分
+### コードのかたまり
 
-| 部分 | 役割 | 必須か |
-|---|---|---|
-| コード（code snippet） | 等幅の文字で書いたコードの行 | 必須 |
-| 行番号（line numbers） | コードの左に出す番号。既定では出す | 任意 |
-
-### 行番号は、元のコードに合わせて始めてよい
-
-すでにあるコードの一部を引くときは、行番号を元のファイルの行から始めてよい。——Convention
-
-### 見てほしい行は、強く示す
-
-特定の行に注意を向けたいときは、その行を強く示す（line highlighting）。1行、範囲、いくつかの範囲を選べる。——Convention
-
-### 長い行は、横に送るのが既定
-
-長い行は、既定ではかたまりを横にスクロールして見せる。折り返す設定もある。——Convention
+コードのかたまりは、行番号を出せ、見てほしい行を強く示せる。長い行は既定で横にスクロールする。部分、行番号、行の強調、長い行の決まりは [Code block](/design/components/code/code-block/) に書く。——Convention
 
 ### 文中のコードは、本文の文字に合わせて縮む
 
@@ -77,17 +62,14 @@ Web と同じく、文中のコードとかたまりを分ける。——Draft
 | 地（文中もかたまりも） | `--color-background-neutral` | `#0515240F` | |
 | 文中の角の丸み | `--radius-4` | 4px | `radius.small` |
 | 文中の内側の余白 | — | 上下 2px、左右 0.5 文字 | |
-| かたまりの角の丸み | `--radius-8` | 8px | `radius.large` |
-| かたまりの行の高さ | — | 20px | |
-| かたまりの上下の余白 | `--space-2` | 8px | |
-| 強く示す行の左の印 | `--color-border-focused` | 4px の線 | |
+
+かたまりの角の丸み、行の高さ、余白、強く示す行の値は [Code block](/design/components/code/code-block/) に書く。
 
 ## 根拠と出典
 
 - [Atlassian Design System — Code（Usage）](https://atlassian.design/components/code/usage)：コントラスト
 - [Atlassian Design System — Code（Examples）](https://atlassian.design/components/code/examples)：文中のコードを使う場面
-- [Atlassian Design System — Code block（Usage）](https://atlassian.design/components/code/code-block/usage)：かたまりを使う場面、部分
-- [Atlassian Design System — Code block（Examples）](https://atlassian.design/components/code/code-block/examples)：行番号、行の強調、長い行
+- かたまりの出典は [Code block](/design/components/code/code-block/) のページに書く
 - [Atlassian Design System — Applying typography](https://atlassian.design/foundations/typography/applying-typography)：コードの書式はコードだけに使う
 - Atlassian の `@atlaskit/code` 20.1.0（`code.compiled.css`、`code-block.compiled.css`）：地、角の丸み、余白
 - [WCAG 2.2 — 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)：4.5:1
@@ -98,3 +80,4 @@ Web と同じく、文中のコードとかたまりを分ける。——Draft
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Code と Code block をトレースした |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
+| 2026-12-03 | 下のページ（Code block）を別のページに分け、ここには要約とリンクを残した |

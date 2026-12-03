@@ -51,9 +51,9 @@ updated: 2026-12-03
 ### 関係する部品
 
 - [Avatar](/design/components/avatar/)：群の一つひとつ。
-- Avatar item：一つひとつのアバターを包む部品。
+- [Avatar item](/design/components/avatar/avatar-item/)：一つひとつのアバターを包む部品。
 - 在席（presence）：アバターの状態を示す印。
-- Avatar skeleton：読み込み中の姿。——Convention
+- [Avatar skeleton](/design/components/avatar/avatar-skeleton/)：読み込み中の姿。——Convention
 
 ## 媒体ごとの違い
 

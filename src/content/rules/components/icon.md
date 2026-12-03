@@ -1,9 +1,9 @@
 ---
 title: Icon
-nav: Icon
+nav: Overview
 lead: 操作、もの、場所、よくある動作を、小さな記号で表す。
 order: 203
-group: Images and icons
+group: Images and icons/Icon
 updated: 2026-12-03
 ---
 
@@ -47,7 +47,7 @@ updated: 2026-12-03
 |---|---|
 | 16（既定） | ほとんどの場所 |
 | 12（小） | 小さな文字の横（署名の行など）、lozenge のような小さな部品の中、ボタンやメニューの山形（chevron）。読みにくいので控えめに |
-| 16 より大きい | ふつうのアイコンにはない。色の付いた地に載せる icon tile（20、24、32、40、48）を使う |
+| 16 より大きい | ふつうのアイコンにはない。色の付いた地に載せる [Icon tile](/design/components/icon/icon-tile/)（20、24、32、40、48）を使う |
 
 ### 余白はアイコンに持たせない
 
@@ -63,32 +63,17 @@ updated: 2026-12-03
 
 ### 16px より大きく見せたいときは Icon tile
 
-アイコンタイル（Icon tile）は、アイコンを色の付いた四角い地に載せる部品。大きさや角の丸みは [Tile](/design/components/tile/) から受け継ぐ。見出しや文のまとまりの横で、アイコンを目立たせたいときに使う。——Convention
-
-- 部位は2つ：前のアイコン（アイコンの一覧から自由に選べる）と、地（既定は `--color-background-neutral`、濃い版はアクセント色の決まった組から選ぶ）。——Convention
-- 大きさは5段：xsmall（20px）、small（24px）、medium（32px、既定）、large（40px）、xlarge（48px）。20px より小さいものはないので、ふつうのアイコンを使う。——Convention
-- 色は既定の版と濃い（bold）版から選ぶ。独自の色に変えない。——Convention
-- 濃い版は控えめに、ひとつだけで立つ要素に使う。一覧や表のような詰まった場所には使わない。——Convention
-- 大きさは、横に並ぶ中身の高さに合わせる。それより小さいタイルを選ばない。——Convention
-- 1行の本文のような小さな要素の横には置かない。そこではふつうのアイコンを使う。タイルは大きな中身のまとまりの目印にとっておく。——Convention
-- ページやバグなど Atlassian 固有の種類を表すタイルは、Object tile（[Object](/design/components/object/) の下の部品）を使う。アイコン以外を載せるなら [Tile](/design/components/tile/)。——Convention
+アイコンタイル（Icon tile）は、アイコンを色の付いた四角い地に載せ、20〜48px に大きくして目立たせる部品。部位、大きさ、色、濃い版の使いどころは [Icon tile](/design/components/icon/icon-tile/) に書く。——Convention
 
 ### 動くアイコン（Animated icon）
 
-触れたときに一度だけ動くアイコンがある（Atlassian では先行公開の段階）。——Convention
-
-- 動くのは、動かせと指示されたときだけ。1回だけ動く。動きを減らす設定の人には動かない。——Convention
-- 大きさはいつも 16px。代替テキストと色の決まりは、ふつうのアイコンと同じ。色が変わっても動きは同じ。——Convention
-- 動かすきっかけは、ボタンとアイコンを包む Animated icon trigger で決める。包むのは、ボタン1つやリンク1つの、いちばん小さい範囲にする。道具の帯全体を包むと、どれか1つに触れただけで全部が動く。——Convention
-- 操作の中身を先に見せるアイコンは、ポインタを重ねたとき（hover）に動かす。離すと止まる。操作が済んだことを確かめるアイコンは、押したとき（click）に動かし、最後まで動かす。——Convention
-- キーボードで入ったフォーカスは、ポインタを重ねたのと同じに扱う。きっかけの部品は役割や名前を足さないので、アイコンやボタンにふつうどおり名前を付ける。——Convention
-- 通信の開始のように、ポインタ以外のきっかけでも動かせる。——Convention
+触れたときに一度だけ動くアイコンがある（Atlassian では先行公開の段階）。いつも 16px で、動きを減らす設定の人には動かない。決まりは [Animated icon](/design/components/icon/animated-icon/) に、動かすきっかけの決まりは [Animated icon trigger](/design/components/icon/animated-icon-trigger/) に書く。——Convention
 
 ### 関係する部品
 
 - アイコンの描き方は、土台の [Iconography](/design/foundations/iconography/)。
 - 新しいアイコンを足すときは、Atlassian の手順（Iconography の「アイコンを足す」）に従う。
-- 色の付いた地に載せるなら Icon tile。アイコンだけのボタンは [Button](/design/components/button/) の Icon button。——Convention
+- 色の付いた地に載せるなら [Icon tile](/design/components/icon/icon-tile/)。アイコンだけのボタンは [Icon button](/design/components/button/icon-button/)。——Convention
 
 ## 媒体ごとの違い
 
@@ -117,8 +102,6 @@ Atlassian の大きさの段は、画面の 14px 前後の文字に合わせた�
 
 - [Atlassian Design System — Icon（Usage）](https://atlassian.design/components/icon/usage)：記号の選び方、種類、使いすぎ、ラベル、大きさ、余白
 - [Atlassian Design System — Icon（Examples）](https://atlassian.design/components/icon/examples)：12px の使い道、色のトークン、余白の設定（spacing）の廃止
-- [Atlassian Design System — Icon tile（Usage）](https://atlassian.design/components/icon/icon-tile/usage)、[Icon tile（Examples）](https://atlassian.design/components/icon/icon-tile/examples)：部位、大きさの段、色、濃い版の使いどころ
-- [Atlassian Design System — Animated icon](https://atlassian.design/components/icon/animated-icon/examples)、[Animated icon trigger](https://atlassian.design/components/icon/animated-icon-trigger/usage)：動くアイコンの決まり
 - [Atlassian Design System — Icon explorer](https://atlassian.design/components/icon/icon-explorer)：アイコンの一覧と使い道の説明（一覧そのものは写していない）
 - [Atlassian Design System — Iconography](https://atlassian.design/foundations/iconography)：アイコンの描き方
 - [WCAG 2.2 — 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)：押せる範囲 24×24px
@@ -129,3 +112,4 @@ Atlassian の大きさの段は、画面の 14px 前後の文字に合わせた�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Icon をトレースした |
 | 2026-12-03 | Atlassian と照合し、余白の設定の廃止、小さなアイコンへの置き換え、Icon tile、Animated icon と Animated icon trigger、関係する部品を足した |
+| 2026-12-03 | 下のページ（Icon tile、Animated icon、Animated icon trigger）を別のページに分け、ここには要約とリンクを残した |

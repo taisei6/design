@@ -1,9 +1,9 @@
 ---
 title: Lozenge
-nav: Lozenge
+nav: Overview
 lead: 状態や優先度のような、読む人の判断や行動を左右する属性を、目立つ小さな札で示す。
 order: 303
-group: Labels
+group: Labels/Lozenge
 updated: 2026-12-03
 ---
 import Label from '../../../components/Label.astro';
@@ -58,7 +58,7 @@ lozenge は、作業の状態（作業中、完了）、システムの状態（
 
 ### 押させたいときは、別の部品を使う
 
-lozenge は押せない。押すと状態を切り替えるメニューが開くようなものが要るときは、lozenge dropdown trigger を使う。lozenge に自分で機能を足さない。——Convention
+lozenge は押せない。押すと状態を切り替えるメニューが開くようなものが要るときは、[Lozenge dropdown trigger](/design/components/lozenge/lozenge-dropdown-trigger/) を使う。lozenge に自分で機能を足さない。——Convention
 
 ## 詳細
 
@@ -101,18 +101,11 @@ lozenge は押せない。押すと状態を切り替えるメニューが開く
 
 ### 押せる版（Lozenge dropdown trigger）
 
-lozenge dropdown trigger は、lozenge を押せるようにし、メニューを開いて属性を切り替えさせる部品。いまの属性を見せ、関係するほかのラベルに替えられる。——Convention
-
-- 部位は、アイコン（任意）、ラベル、バッジ（任意）、下向きの山形（chevron）。山形が、押すとメニューが開くことを示す。——Convention
-- 押して開くのは、ラベルを替えるためのメニューか小窓（[Dropdown menu](/design/components/dropdown-menu/) か [Popup](/design/components/popup/)）。読むだけの情報を出すためには使わない。——Convention
-- メニューが開いている間は、選ばれた姿（selected）にする。メニューから選んだ変更を保存している間は、読み込み中の姿にする。——Convention
-- 大きさは、まわりの要素に合わせる。ほかのボタンと並べるときは、ゆったりした版（高さ 32px）にする。——Convention
-- 言葉の決まりは lozenge と同じ。文頭だけ大文字にし、固有名詞と略語はそのまま。利用者が作った既存のラベルは、元の大文字・小文字を保つ。——Convention
-- 色は lozenge と同じく、意味の色6つと意味のない色10。最大の幅も 200px。切れた言葉は、押して開くメニューの項目で読めるようにする。——Convention
+押せる lozenge（Lozenge dropdown trigger）は、lozenge を押せるようにし、メニューを開いて属性を切り替えさせる部品。部位、選ばれた姿、大きさ、言葉の決まりは [Lozenge dropdown trigger](/design/components/lozenge/lozenge-dropdown-trigger/) に書く。——Convention
 
 ### 関係する部品
 
-- 押せる lozenge は、上の Lozenge dropdown trigger。
+- 押せる lozenge は [Lozenge dropdown trigger](/design/components/lozenge/lozenge-dropdown-trigger/)。
 - 件数や点数は [Badge](/design/components/badge/)。
 - 説明のためのメタデータや情報は [Tag](/design/components/tag/)。——Convention
 
@@ -151,7 +144,6 @@ lozenge を文の途中に入れない。ページの題名の下や、表の列
 
 - [Atlassian Design System — Lozenge（Usage）](https://atlassian.design/components/lozenge/usage)：使いどころ、部位、tag との使い分け、色の組、塗りのアイコン、言葉の書き方、アクセシビリティ
 - [Atlassian Design System — Lozenge（Examples）](https://atlassian.design/components/lozenge/examples)：意味の色ごとの場面と言葉、ゆったりした版、最大の幅
-- [Atlassian Design System — Lozenge dropdown trigger（Usage）](https://atlassian.design/components/lozenge/lozenge-dropdown-trigger/usage)、[Examples](https://atlassian.design/components/lozenge/lozenge-dropdown-trigger/examples)：押せる版の部位、使いどころ、選ばれた姿、大きさ、言葉
 - [@atlaskit/lozenge 17.0.12](https://unpkg.com/@atlaskit/lozenge@17.0.12/dist/es2019/new/lozenge-base.js)：地・縁・文字の組み合わせ、形の値
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
 
@@ -162,3 +154,4 @@ lozenge を文の途中に入れない。ページの題名の下や、表の列
 | 2026-12-02 | 初版。「小さなラベル」のページから lozenge の決まり（見本、言葉で状態を書く、色の強さの順、形、本文に置かない、Wiki とスライドでの使い方、値）を移した |
 | 2026-12-02 | Atlassian の Lozenge をトレースした（使いどころ、部位、色の組、塗りのアイコン、押させたいとき、言葉の長さ、ゆったりした版） |
 | 2026-12-03 | Atlassian と照合し、バッジの使い方の例、Lozenge dropdown trigger の決まり、関係する部品を足した |
+| 2026-12-03 | 下のページ（Lozenge dropdown trigger）を別のページに分け、ここには要約とリンクを残した |

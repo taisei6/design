@@ -1,9 +1,9 @@
 ---
 title: Radio
-nav: Radio
+nav: Overview
 lead: いくつかの選択肢から、1つだけを選ばせる入力の部品。
 order: 109
-group: Forms and inputs
+group: Forms and inputs/Radio
 updated: 2026-12-03
 ---
 
@@ -13,7 +13,7 @@ updated: 2026-12-03
 
 ### たいていはまとまり（radio group）で使う
 
-選択肢の一覧を見せるときは、ラジオボタンのまとまり（Radio group）を使う。1つずつのラジオボタンを使うのは、表の中に並べるなど、縦に積めないときだけにする。——Convention
+選択肢の一覧を見せるときは、ラジオボタンのまとまり（[Radio group](/design/components/radio/radio-group/)）を使う。1つずつのラジオボタンを使うのは、表の中に並べるなど、縦に積めないときだけにする。——Convention
 
 ### 危険な選択肢を最初に選んでおかない
 
@@ -29,11 +29,9 @@ updated: 2026-12-03
 
 選んだ状態は塗った丸、選んでいない状態は中が空の丸で示す。別の選択肢を押すと、いまの選択が外れる。——Convention
 
-### まとまりは縦に積む
+### まとまりの決まりは Radio group に書く
 
-ラジオボタンのまとまり（Radio group）は、一覧から1つを選ばせるときに使う（例：曜日を選ぶ）。いつも縦に積む。——Convention
-
-まとまりにフォーカスがあるときは、矢印キーで選択を変えられる。まとまりを押せない状態にすると、マウスの形で選べないことを示す。まとまりを押せなくすると、中の選択肢の設定より優先され、すべてが押せなくなる。——Convention
+ラジオボタンのまとまりは、いつも縦に積む。矢印キーで選択を変えられ、まとまりごと押せなくすると中の選択肢もすべて押せなくなる。詳しい決まりは [Radio group](/design/components/radio/radio-group/) に書く。——Convention
 
 ### 並べる順
 
@@ -101,7 +99,7 @@ updated: 2026-12-03
 
 - [Atlassian Design System — Radio（Usage）](https://atlassian.design/components/radio/usage)：使う場面、部分、アクセシビリティ、並べる順、避けること
 - [Atlassian Design System — Radio（Examples）](https://atlassian.design/components/radio/examples)：表の中で使う場合、誤り、必須
-- [Atlassian Design System — Radio group](https://atlassian.design/components/radio/radio-group/usage)（[Examples](https://atlassian.design/components/radio/radio-group/examples)）：縦に積む、矢印キー、まとまりごと押せなくする
+- まとまり（Radio group）の出典は、下のページ（[Radio group](/design/components/radio/radio-group/)）に書く
 - [Atlassian Design System — Radio（Upgrade guide）](https://atlassian.design/components/radio/upgrade-guide)：古い `@atlaskit/field-radio-group` から移る手引き（開発用。決まりの違いはない）
 - `@atlaskit/radio` 10.2.7 と `@atlaskit/tokens` 20.15.0：値
 
@@ -111,3 +109,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Radio をトレースした |
 | 2026-12-03 | Atlassian と照合し、下のページ（Radio group）の決まり（縦に積む、矢印キー、まとまりごと押せなくする）を足した |
+| 2026-12-03 | 下のページ（Radio group）を別のページに分け、ここには要約とリンクを残した |
