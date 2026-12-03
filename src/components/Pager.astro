@@ -25,5 +25,5 @@ const { prev, next } = Astro.props;
   /* 前後のページは移動の部品なので、文中のリンクの色（青）にしない */
   b { font-weight: var(--font-weight-medium); color: var(--color-text); }
   .next { text-align: right; }
-  @media (max-width: 767px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
+  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
 </style>

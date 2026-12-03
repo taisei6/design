@@ -90,19 +90,20 @@ Atlassian の Figma の配置の部品には、既定の格子が入っている
 
 ### このルールブックの骨格
 
-このルールブックは、ヘッダー、左のナビ、ページの頭、本文の領域でできている。寸法は atlassian.design の部品のページを測って合わせた（2026-12-03）。本文の領域の中は、本文の列と目次の2列で、12列の格子は使っていない。読み物なので、本文の列の幅は `--layout-measure`（640px、16px の文字で約40字）までに抑えている。Atlassian の本文の列（最大 756px）より狭い。——Convention
+このルールブックは、ヘッダー、左のナビ、題名の帯、本文の領域でできている。[TK Wiki](https://taisei6.github.io/wiki/) と同じ骨格で、値も同じ tokens.css の `--layout-*` を使う。本文の領域の中は、本文の列と目次の2列で、12列の格子は使っていない。読み物なので、本文の列の幅を `--layout-measure`（640px、16px の文字で約40字）までに抑えている。——Convention
 
-<svg viewBox="0 0 1440 560" width="100%" role="img" aria-label="1440px の幅でのルールブックの骨格。上にヘッダー、左にナビ、右にページの頭と、本文の列と目次" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1440" height="560" style="fill:var(--elevation-surface)"/><rect x="350" y="71" width="1090" height="200" style="fill:var(--elevation-surface-sunken)"/><g style="fill:var(--color-background-information)"><rect x="405" y="303" width="640" height="240"/><rect x="1201" y="303" width="184" height="160"/></g><g style="stroke:var(--color-border);stroke-width:1;fill:none"><line x1="0" y1="71" x2="1440" y2="71"/><line x1="350" y1="71" x2="350" y2="560"/></g><g style="fill:var(--color-text-subtle);font:400 18px var(--family-sans)"><text x="32" y="42">ヘッダー 高さ 71（70 ＋ 線 1）</text><text x="24" y="110">左ナビ 350</text><text x="421" y="140">ページの頭 最小の高さ 380</text><text x="421" y="339">本文の列 最大 640</text><text x="1217" y="339">目次 184</text><text x="421" y="300" dy="-8">本文の領域 最大 1028</text></g></svg>
+<svg viewBox="0 0 1220 620" width="100%" role="img" aria-label="1440px の幅でのルールブックと TK Wiki の骨格。中央に幅 1220 の枠。上にヘッダー、左にナビ、右に題名の帯と、その下に本文の列と目次" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1220" height="620" style="fill:var(--elevation-surface)"/><g style="fill:var(--elevation-surface-sunken)"><rect x="260" y="64" width="960" height="276"/></g><g style="fill:var(--color-background-information)"><rect x="308" y="388" width="640" height="200"/><rect x="988" y="388" width="184" height="140"/><rect x="308" y="120" width="640" height="172"/></g><g style="stroke:var(--color-border-bold);stroke-width:1;fill:none"><line x1="0" y1="64" x2="1220" y2="64"/><line x1="260" y1="64" x2="260" y2="620"/><line x1="260" y1="340" x2="1220" y2="340"/></g><g style="fill:var(--color-text-subtle);font:400 18px var(--family-sans)"><text x="24" y="40">ヘッダー 高さ 64</text><text x="24" y="104">ナビ 260</text><text x="324" y="156">題名の帯：上 56・下 48、高さは中身で決まる</text><text x="324" y="424">本文の列 640</text><text x="1004" y="424">目次 184</text><text x="276" y="376">余白 48</text><text x="948" y="560">間 40</text><text x="1196" y="40" text-anchor="end">枠 1220（外は灰色の地）</text></g></svg>
 
 ### 画面幅ごとの変わり方（このルールブック）
 
 | 画面の幅 | 変わること |
 |---|---|
-| 1024px〜 | 左ナビ・本文の列・目次の3列。本文の領域の左右の余白は `--layout-content-gutter`（24px） |
-| 768〜1023px | 左ナビを隠し、ヘッダーの左のボタンで開く。本文の列と目次の2列 |
-| 〜767px | 目次も隠す。左右の余白を 12px にし、題名を 36px（479px 以下は 32px）にする |
+| 1101px〜 | ナビ・本文の列・目次の3列。本文の領域の外側の余白は `--layout-gutter`（48px）、本文の列と目次の間は 40px |
+| 901〜1100px | 目次を隠す。ナビと本文の列の2列 |
+| 601〜900px | ナビを隠し、ヘッダーの右のボタンで開く。余白は `--layout-gutter-tablet`（40px） |
+| 〜600px | 左右の余白を `--layout-gutter-mobile`（24px）、上下を 32px にし、題名を 28px にする |
 
-区切りの値（768、1024px）は Atlassian と同じ。`src/layouts/Doc.astro` と `src/layouts/Base.astro` に直接書いてあり、tokens.css にはない。——Convention
+区切りの値（600、900、1100px）は `src/layouts/Doc.astro` と `src/layouts/Base.astro` に直接書いてあり、tokens.css にはない。TK Wiki も同じ区切りを使う。Atlassian の区切り（480、768、1024、1440、1768px）とは違う。——Draft
 
 ## 媒体ごとの違い
 
@@ -158,17 +159,18 @@ Atlassian の Figma の配置の部品には、既定の格子が入っている
 
 ### Web
 
-値は [tokens.css](/design/tokens.css) にある。
+値は [tokens.css](/design/tokens.css) にある。TK Wiki も同じ値を使う。
 
 | 名前 | 値 | 使う所 |
 |---|---|---|
-| `--layout-header` | 71px | ヘッダーの高さ（下線を含む） |
-| `--layout-nav` | `clamp(240px, 350px, 50vw)` | 左のナビの幅 |
-| `--layout-content` | 1028px | ページの頭と本文の領域の最大の幅 |
-| `--layout-content-gutter` | 24px（`--space-6`）、767px 以下は 12px | 本文の領域の左右の余白 |
-| `--layout-band-min` | 380px | ページの頭の最小の高さ |
+| `--layout-frame` | 1220px | 枠の幅（中央に置き、外は `--elevation-surface-sunken` の地） |
+| `--layout-header` | 64px | ヘッダーの高さ |
+| `--layout-nav` | 260px | 左のナビの幅 |
 | `--layout-measure` | 640px | 本文の列の最大の幅 |
 | `--layout-toc` | 184px | 目次の幅 |
+| `--layout-gutter` | 48px（`--space-12`） | 本文の領域と題名の帯の左右の余白 |
+| `--layout-gutter-tablet` | 40px（`--space-10`） | 900px 以下の余白 |
+| `--layout-gutter-mobile` | 24px（`--space-6`） | 600px 以下の左右の余白 |
 
 Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」の表）と、格子の最大の幅（1296px、864px）は tokens.css にまだない。いまの媒体では12列の Web の格子を使っていない。
 
@@ -210,3 +212,4 @@ Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」�
 | 2026-12-03 | スライドの格子を組み直した。余白 124、12列（列 99、間 44）×12行（行 17、間 44）、本文 y268〜956。文字は行に乗せず、写真と図だけを行に合わせる。写真は区画に合わせて切り、細長さに限度を置く（「縦横比を保ち 5% 以内」は取り消し）。ページ番号は x1796・y988 |
 | 2026-12-03 | Atlassian と照合し、格子の作り方（Figma の目安線、コードの基本の部品）、Figma での格子の使い方、自動の配置、区切りの値がアプリで違いうること、狭い固定の格子からはみ出してよい要素、入れ物の中の目安線を足した |
 | 2026-12-03 | このルールブックの骨格を atlassian.design に合わせた寸法に書き直した（ヘッダー 71、ナビ 350、本文の領域 1028、区切り 768・1024） |
+| 2026-12-03 | 骨格を TK Wiki と同じ形に戻した（枠 1220、ヘッダー 64、ナビ 260、題名の帯は中身の高さ、区切り 600・900・1100）。atlassian.design に寄せた形は、帯とナビが大きすぎた |

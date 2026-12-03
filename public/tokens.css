@@ -278,19 +278,19 @@
   --font-label: 600 var(--size-12) / 2 var(--family-sans);       /* 小札 */
 
   /* 骨格の寸法 */
-  /* ルールブックの骨格（2026-12-03。atlassian.design の部品のページを測った値） */
-  --layout-header: 71px;                          /* ヘッダー：高さ 70 ＋ 下線 1 */
-  --layout-nav: clamp(240px, 350px, 50vw);        /* 左ナビ（1024px 以上で出す） */
-  --layout-content: 1028px;                       /* ページの頭と本文の領域の最大幅（左右の余白を含む） */
-  --layout-content-gutter: var(--space-6);        /* 本文の領域の左右の余白（767px 以下は 12） */
-  --layout-band-min: 380px;                       /* ページの頭の最小の高さ */
+  /* ルールブックと TK Wiki の骨格（2026-12-02 に決め、2026-12-03 に戻した。Wiki もこの値を使う） */
+  --layout-frame: 1220px;    /* 枠の幅（中央寄せ、外は sunken の地） */
+  --layout-header: 64px;     /* ヘッダー */
+  --layout-nav: 260px;       /* 左ナビ */
   --layout-measure: 640px;   /* 本文の列。16px で約40字 */
-  --layout-toc: 184px;
-  /* 前の骨格の値（2026-12-02）。いまのサイトでは使っていない */
-  --layout-frame: 1220px;
-  --layout-gutter: var(--space-12);
-  --layout-gutter-tablet: var(--space-10);
-  --layout-gutter-mobile: var(--space-6);
+  --layout-toc: 184px;       /* 目次 */
+  --layout-gutter: var(--space-12);         /* 余白 48（901px 以上） */
+  --layout-gutter-tablet: var(--space-10);  /* 余白 40（601〜900px） */
+  --layout-gutter-mobile: var(--space-6);   /* 余白 24（600px 以下） */
+  /* atlassian.design に寄せた骨格の値（2026-12-03 の昼）。帯と左ナビが大きすぎたので戻した。いまは使っていない */
+  --layout-content: 1028px;
+  --layout-content-gutter: var(--space-6);
+  --layout-band-min: 380px;
 
   /* 余白の役割 */
   --gap-heading-to-text: var(--space-2);   /* 見出し → 本文 */
@@ -909,10 +909,6 @@
   --color-background-droptarget-hovered: #123263;
 }
 
-/* 767px 以下では本文の領域の左右の余白を狭める（atlassian.design と同じ） */
-@media (max-width: 767px) {
-  :root { --layout-content-gutter: var(--space-3); }
-}
 
 /*
   ===== 動きの変わり方の型（@keyframes）=====

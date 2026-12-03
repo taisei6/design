@@ -1,5 +1,5 @@
 ---
-// 枠とヘッダー（atlassian.design の形）。すべてのページがこれを使う。
+// 枠とヘッダー（TK Wiki と同じ形）。すべてのページがこれを使う。
 import '../styles/base.css';
 import { SITE_TITLE, SITE_DESCRIPTION, url } from '../site';
 
@@ -24,16 +24,18 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
   <body>
     <div class="frame">
       <header class="header">
-        {hasNav && (
-          <!-- アイコンボタン：名前は見えない文字でボタンの中に置き、同じ名前をツールチップで見せる（Icon button・Tooltip のページ） -->
-          <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" lang="en">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" /><path d="M6 2.75v10.5" /></svg>
-            <span class="visually-hidden">Menu</span>
-          </button>
-          <!-- 中身がボタンの名前と同じなので、二重に読まれないよう読み上げからは隠す -->
-          <span class="tooltip" id="menu-tooltip" aria-hidden="true" lang="en" hidden>Menu</span>
-        )}
         <a class="logo" lang="en" href={url()}><span class="mark" aria-hidden="true"></span>{SITE_TITLE}</a>
+        <div class="bar">
+          {hasNav && (
+            <!-- アイコンボタン：名前は見えない文字でボタンの中に置き、同じ名前をツールチップで見せる（Icon button・Tooltip のページ） -->
+            <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" lang="en">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+              <span class="visually-hidden">Menu</span>
+            </button>
+            <!-- 中身がボタンの名前と同じなので、二重に読まれないよう読み上げからは隠す -->
+            <span class="tooltip" id="menu-tooltip" aria-hidden="true" lang="en" hidden>Menu</span>
+          )}
+        </div>
       </header>
       <slot />
     </div>
@@ -42,6 +44,14 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
       btn?.addEventListener('click', () => {
         const open = document.body.classList.toggle('nav-open');
         btn.setAttribute('aria-expanded', String(open));
+        // 開いたら、いまのページの行が見えるようにナビを動かす（広い画面では SideNav が読み込み時に同じことをする）
+        const nav = document.getElementById('sidenav');
+        const cur = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (open && nav && cur) {
+          const n = nav.getBoundingClientRect();
+          const r = cur.getBoundingClientRect();
+          if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+        }
       });
 
       // ツールチップ（Atlassian の Tooltip）：300ms 遅れて出て、300ms 遅れて消える。
@@ -73,31 +83,36 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 </html>
 
 <style>
-  /* atlassian.design の形：画面いっぱいの幅、白いヘッダー（高さ 70 ＋ 下線 1）、左右の余白 32 */
-  .frame { min-height: 100vh; background: var(--elevation-surface); }
+  /* TK Wiki と同じ形：幅 1220 の枠を中央に置き、外は sunken の地。ヘッダーは高さ 64、左はナビの列の幅 */
+  .frame {
+    max-width: calc(var(--layout-frame) + 2px); /* 中が 1220、左右の線 1 ずつ（TK Wiki と同じ） */
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--elevation-surface);
+    border-inline: 1px solid var(--color-border);
+  }
   .header {
     position: sticky;
     top: 0;
     z-index: 20;
     height: var(--layout-header);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0 var(--space-8);
+    display: grid;
+    grid-template-columns: var(--layout-nav) 1fr;
     background: var(--elevation-surface);
     border-bottom: 1px solid var(--color-border);
   }
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    height: 32px;
-    font: 600 var(--size-20) / 24px var(--family-sans);
+    gap: 10px;
+    padding: 0 var(--space-6);
+    font: 600 15px / 1 var(--family-sans);
     text-decoration: none;
     white-space: nowrap;
   }
-  .mark { width: 24px; height: 24px; border: 2px solid var(--color-text); border-radius: var(--radius-6); }
-  /* 左ナビを開くボタン（Atlassian の Expand side navigation と同じ 32×32、地なし） */
+  .mark { width: 20px; height: 20px; border: 1.5px solid var(--color-text); border-radius: 5px; }
+  .bar { display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--space-6); }
+  /* 左ナビを開くボタン（32×32、地なし。900px 以下で出す） */
   .menu {
     display: none;
     width: 32px;
@@ -120,11 +135,13 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     pointer-events: none;
   }
   .tooltip[hidden] { display: none; }
-  @media (max-width: 1023px) {
-    .header { padding: 0 var(--space-4); }
+  @media (max-width: 900px) {
+    .header { grid-template-columns: auto 1fr; }
+    .frame { border-inline: 0; }
     .menu { display: grid; }
   }
-  @media (max-width: 479px) {
-    .logo { font-size: var(--size-18); }
+  @media (max-width: 600px) {
+    .logo { padding: 0 var(--space-4); }
+    .bar { padding: 0 var(--space-4); }
   }
 </style>

@@ -32,8 +32,8 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 </script>
 
 <style>
-  /* 置き場所：atlassian.design の Contents と同じく、上から 80 で止まる。上下 4、右 12 の内側の余白、下に 32 */
-  .toc { position: sticky; top: 80px; align-self: start; padding: var(--space-1) var(--space-3) var(--space-1) 0; margin-bottom: var(--space-8); }
+  /* 置き場所：ヘッダーの下 48 で止まる（TK Wiki と同じ） */
+  .toc { position: sticky; top: calc(var(--layout-header) + var(--space-12)); align-self: start; }
   .label {
     margin: 0;
     padding: 0 0 6px var(--space-3);

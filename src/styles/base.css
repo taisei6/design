@@ -2,9 +2,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* 骨格の寸法（--layout-*）は tokens.css にある（2026-12-03 に移した） */
+/* 骨格の寸法（--layout-*）は tokens.css にある。TK Wiki も同じ値を使う */
 html { -webkit-text-size-adjust: 100%; color-scheme: light; scroll-padding-top: calc(var(--layout-header) + var(--space-6)); }
-body { background: var(--elevation-surface); color: var(--color-text); font: var(--font-body); }
+body { background: var(--elevation-surface-sunken); color: var(--color-text); font: var(--font-body); }
 a { color: inherit; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -30,6 +30,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose a:active { color: var(--color-link-pressed); }
 .prose a:visited:active { color: var(--color-link-visited-pressed); }
 .prose code { font: 0.8125em var(--family-mono); background: var(--color-background-neutral); border-radius: var(--radius-4); padding: 2px 5px; }
+/* 文中のコードが長くて行に収まらないときは、どこででも折り返す（パッケージの名前など）。コードの塊（pre）は横に動かすので折り返さない */
+.prose :not(pre) > code { overflow-wrap: anywhere; }
 .prose pre { font: var(--size-13) / 1.6 var(--family-mono); background: var(--elevation-surface-sunken); border-radius: var(--radius-8); padding: var(--space-4); overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
 /* Shiki が style 属性で付ける地の色を、ルールブックの面の色にそろえる */

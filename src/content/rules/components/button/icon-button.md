@@ -88,7 +88,7 @@ updated: 2026-12-03
 
 ### Web・Wiki
 
-このルールブックでは、上部の左にある、ナビを開くボタン（Menu）がアイコンボタンである。名前「Menu」は、目に見えない文（[Visually hidden](/design/components/visually-hidden/)）としてボタンの中に置き、同じ名前をヒント（[Tooltip](/design/components/tooltip/)）で見せる。——Draft
+このルールブックでは、画面幅 900px 以下で上部の右に出る、ナビを開くボタン（Menu）がアイコンボタンである。名前「Menu」は、目に見えない文（[Visually hidden](/design/components/visually-hidden/)）としてボタンの中に置き、同じ名前をヒント（[Tooltip](/design/components/tooltip/)）で見せる。——Draft
 
 Wiki で使うときも、名前を必ず付け、このページの決まりに従う。——Draft
 
