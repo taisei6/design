@@ -4,7 +4,7 @@ nav: Tile
 lead: 角の丸い正方形の入れ物に、絵文字やロゴなどを入れて、名詞を表す。
 order: 207
 group: Images and icons
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -29,6 +29,16 @@ icon tile、object tile、四角のアバターで足りるなら、そちらを
 大きさは 16 から 48 まで。隣に並ぶ中身の高さに近いものを選ぶ。隣より小さくしない。——Convention
 
 ## 詳細
+
+### タイルの仕組み
+
+タイルは、タイルの形をしたすべての要素の大きさ、余白、形の基準になる。いまこの基準を受け継いでいるのは icon tile と object tile。ふだんはこの2つを使い、それで足りないときだけタイルで独自のものを作る。——Convention
+
+| 部品 | 中身 | 使うもの |
+|---|---|---|
+| Tile | 何でも入る入れ物。大きさと角の丸みが決まっている | アイコンでもオブジェクトでもないもの（絵文字、外部のロゴ） |
+| Icon tile（[Icon](/design/components/icon/) の下） | アイコンを 16px より大きく見せる。色と大きさの組が決まっている | アイコン |
+| Object tile（[Object](/design/components/object/) の下） | Atlassian 固有の内容の種類を表す。色は種類ごとに決まっていて変えられない | オブジェクト |
 
 ### 部位は2つ
 
@@ -90,6 +100,7 @@ icon tile、object tile、四角のアバターで足りるなら、そちらを
 
 ## 根拠と出典
 
+- [Atlassian Design System — Tile（Overview）](https://atlassian.design/components/tile/overview)：タイルの仕組みと3つの部品の使い分け
 - [Atlassian Design System — Tile（Usage）](https://atlassian.design/components/tile/usage)：使いどころ、部位、種類、大きさの選び方
 - [Atlassian Design System — Tile（Examples）](https://atlassian.design/components/tile/examples)：大きさの段、地の色、縁、余白、明るさ、読み込み中、ラベル
 - [@atlaskit/tokens 20.15.0](https://unpkg.com/@atlaskit/tokens@20.15.0/dist/es2019/artifacts/themes/atlassian-shape.js)：`radius.tile` の値
@@ -99,3 +110,4 @@ icon tile、object tile、四角のアバターで足りるなら、そちらを
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Tile をトレースした |
+| 2026-12-03 | Atlassian と照合し、タイルの仕組み（Tile、Icon tile、Object tile の使い分け）を足した |

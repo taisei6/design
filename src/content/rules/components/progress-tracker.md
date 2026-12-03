@@ -4,7 +4,7 @@ nav: Progress tracker
 lead: 何画面にもまたがる作業の段階と、いまどこまで進んだかを示す。
 order: 902
 group: Status indicators
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -17,7 +17,7 @@ updated: 2026-12-02
 
 ### 段階の名前は1〜2語、1行
 
-段階の名前は、その段階の目的がはっきりわかる言葉にする。1行に収め、1〜2語で短く書く。——Convention
+段階の名前は、その段階の目的がはっきりわかる言葉にする。1行に収め、1〜2語で短く書く。言葉の書き方は [Content](/design/foundations/content/) の決まりに従う。——Convention
 
 ### 名前は、段階の中身が変わっても通じるものにする
 
@@ -33,6 +33,8 @@ updated: 2026-12-02
 | 済んだ（visited） | 名前はふつうの濃さの太字 | 押して戻れる（リンク） |
 | まだ（unvisited） | 名前は薄く、太字にしない | 押せない |
 | 戻れない（disabled） | 名前は淡い灰色の太字 | 押せない |
+
+すべての段階を終えたら、棒を最後まで塗り、すべての段階を済んだ姿にして、終わったことを示す。——Convention
 
 ### 部分
 
@@ -85,7 +87,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Progress tracker（Usage）](https://atlassian.design/components/progress-tracker/usage)：段階の数、部分、名前の書き方
-- [Atlassian Design System — Progress tracker（Examples）](https://atlassian.design/components/progress-tracker/examples)：状態、段階の間
+- [Atlassian Design System — Progress tracker（Examples）](https://atlassian.design/components/progress-tracker/examples)：状態、段階の間、すべて終えた姿
 - Atlassian の `@atlaskit/progress-tracker` 11.4.5（`progress-tracker.js`、`internal/*.compiled.css`）：色、大きさ、間、動き
 - `@atlaskit/tokens` 20.15.0（`atlassian-light.js`、`atlassian-dark.js`）：色の値
 
@@ -94,3 +96,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Progress tracker をトレースした |
+| 2026-12-03 | Atlassian と照合し、すべての段階を終えた姿と、言葉の書き方の参照を足した |

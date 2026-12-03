@@ -4,7 +4,7 @@ nav: Tabs
 lead: 同じページの中で、似た情報をまとまりに分け、切り替えて見せる。
 order: 706
 group: Navigation
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -59,7 +59,7 @@ updated: 2026-12-02
 
 ### 動き
 
-選んだタブの下線は、移る向きに合わせてすべるように動く。文字の色と、マウスを重ねたときの下線は、ふわっと切り替わる。動きを減らす設定の人には、動かさない。——Convention
+選んだタブの下線は、移る向きに合わせてすべるように動く。文字の色と、マウスを重ねたときの下線は、ふわっと切り替わる。動きを減らす設定の人には、動かさない。自分でタブを組むときも、この部品の動きを受け継ぐ形で組む。——Convention
 
 ### アクセシビリティ
 
@@ -70,6 +70,10 @@ updated: 2026-12-02
 ### 言葉の書き方
 
 タブのラベルは、短くはっきり書く（ふつうは1〜2語）。中身が一目でわかるようにする。あいまいで長いラベルにしない。——Convention
+
+### 関係する部品
+
+タブを選ぶと何が起きるかを伝えたいときは、タブに [Tooltip](/design/components/tooltip/)（tooltip）を添える。——Convention
 
 ## 媒体ごとの違い
 
@@ -102,7 +106,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Tabs（Usage）](https://atlassian.design/components/tabs/usage)：使う場面、階層、まとまりの分け方、アクセシビリティ、言葉の書き方、状態
-- [Atlassian Design System — Tabs（Examples）](https://atlassian.design/components/tabs/examples)：動き
+- [Atlassian Design System — Tabs（Examples）](https://atlassian.design/components/tabs/examples)：動き、タブに Tooltip を添える例
 - Atlassian の `@atlaskit/tabs` 21.3.2：色、下線、余白、動きの時間。フォーカスの枠は `@atlaskit/primitives` の Focusable による
 
 ## 変更履歴
@@ -110,3 +114,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Tabs をトレースした |
+| 2026-12-03 | Atlassian と照合し、Tooltip との関係と、自分で組むタブにも同じ動きを付けることを足した |

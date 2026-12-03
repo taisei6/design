@@ -4,7 +4,7 @@ nav: Dynamic table
 lead: 並べ替え、ページ送り、行の入れ替えができる表で、多くのデータを見せる。
 order: 1002
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -53,7 +53,7 @@ updated: 2026-12-02
 
 ### 行を消すとき
 
-操作がいくつかあるときは「その他の操作」のメニューに削除を入れ、そうでなければ閉じるアイコンで消せるようにする。消したあと、下の行は上に詰める。キーボードのフォーカスは、次の操作できる要素に移す。ダイアログで確かめてから消したときは、元のきっかけの次の要素に移す。——Convention
+操作がいくつかあるときは「その他の操作」のメニューに削除を入れ、そうでなければ閉じるアイコンで消せるようにする。消したあと、下の行は上に詰める。キーボードのフォーカスは、次の操作できる要素に移す。ダイアログで確かめてから消したときは、元のきっかけの次の要素に移す。フォーカスを移さないと、ページの先頭に戻ってしまい、支援技術を使う人は元の場所までたどり直すことになる。——Convention
 
 ### エラー
 
@@ -74,6 +74,31 @@ updated: 2026-12-02
 ### マスをつなげてよい
 
 1つのマスを、いくつかの列にまたがらせてよい（colSpan）。——Convention
+
+### 並べ替えは、マスごとの鍵で決まる
+
+並べ替えの順は、マスごとに与えた鍵（key）の値で決まる。数と文字列では並ぶ順が違うので、列の中身に合った型の鍵を使う。——Convention
+
+### 行の順を、ドラッグで入れ替えられる
+
+行をドラッグして順位を付け直せるようにできる（drag and drop）。——Convention
+
+### ページ送りは、1ページを超えたときに出る
+
+1ページの行数を決めると、行がそれを超えたときに、表の下に [Pagination](../pagination/) が出る。——Convention
+
+### 行そのものを操作できるようにしてよい
+
+行に、クリックやキー操作で動く働きを持たせてよい。——Convention
+
+### 関係する部品
+
+- 空のとき → [Empty state](../empty-state/)
+- ページ送り → [Pagination](../pagination/)
+- 行の中身を詳しく見せる・入力する → [Modal dialog](../modal-dialog/)
+- 表の中で操作する部品 → [Select](../select/)、[Dropdown menu](../dropdown-menu/)、[Avatar](../avatar/)
+
+——Convention
 
 ## 媒体ごとの違い
 
@@ -105,7 +130,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Dynamic table（Usage）](https://atlassian.design/components/dynamic-table/usage)：使う場面、部分、アクセシビリティ、編集、削除、エラー
-- [Atlassian Design System — Dynamic table（Examples）](https://atlassian.design/components/dynamic-table/examples)：読み込み中、空、横のはみ出し、マスのつなぎ、強く示す行、削除のあとのフォーカス
+- [Atlassian Design System — Dynamic table（Examples）](https://atlassian.design/components/dynamic-table/examples)：読み込み中、空、横のはみ出し、マスのつなぎ、強く示す行、削除のあとのフォーカス、並べ替え、行の入れ替え、ページ送り、操作できる行
 - Atlassian の `@atlaskit/dynamic-table` 19.3.10（`styled/*.compiled.css`）：文字、線、余白、行の色
 - [WCAG 2.2 — 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)：表の構造
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
@@ -115,3 +140,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Dynamic table をトレースした |
+| 2026-12-03 | Atlassian と照合し、並べ替えの鍵、行の入れ替え、ページ送りの出方、操作できる行、関係する部品、削除後のフォーカスの理由を足した |

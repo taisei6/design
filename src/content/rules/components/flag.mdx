@@ -4,7 +4,7 @@ nav: Flag
 lead: 確認や軽い警告など、ほとんど操作の要らない知らせを、画面の左下に重ねて出す。
 order: 603
 group: Messaging
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import Example from '../../../components/Example.astro';
 
@@ -70,6 +70,21 @@ import Example from '../../../components/Example.astro';
 | エラー（error） | 赤の濃い地 | 白 | ボタン |
 
 情報の通知は、読み込み中を知らせるときにも使う。——Convention
+
+アイコンと色は、知らせの種類に合わせる。種類と違う色のアイコンにしない。——Convention
+
+### 自動で消える通知は情報と成功だけ
+
+自動で消える通知（auto dismiss flag）は、8秒で消える。8秒は、読むための最短の時間でもある。これより短くしない。——Convention
+
+- 自動で消してよいのは、情報と成功の通知だけ。注意とエラーは、見逃すと困るので自動で消さない。
+- 自動で消える通知に行動（リンク）を付けても、8秒のうちに読んで押せない人が多い。押せることが大事なら、消えない通知にする。
+
+### 通知はまとまりの中に出す
+
+通知は、ふつう通知のまとまり（flag group）の中に出す。まとまりは、出るときと消えるときの動きを受け持つ。——Convention
+
+モーダルダイアログなど、フォーカスを閉じ込める部品が開いているときは、まとまりをその部品の中に置く。外に置くと、支援技術を使う人が通知にたどり着けない。——Convention
 
 ### 重なり方
 
@@ -151,6 +166,8 @@ import Example from '../../../components/Example.astro';
 - [Atlassian Design System — Flag（Usage）](https://atlassian.design/components/flag/usage)：2つの種類、部品の構成、重なり方、言葉の書き方、アクセシビリティ
 - [Atlassian Design System — Flag（Examples）](https://atlassian.design/components/flag/examples)：種類ごとの使い方、注意とエラーを自動で消さないこと
 - `@atlaskit/flag` 19.0.8（npm）：幅、位置、余白、色のトークン、自動で消えるまでの秒数
+- [Atlassian Design System — Auto dismiss flag](https://atlassian.design/components/flag/auto-dismiss-flag/examples)：8秒で消えること、自動で消してよい種類、行動を付けるときの注意
+- [Atlassian Design System — Flag group](https://atlassian.design/components/flag/flag-group/examples)：まとまりの役目、モーダルの中での置き方
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
 - [WCAG 2.2 — 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)：読む時間を奪わない
 
@@ -159,3 +176,4 @@ import Example from '../../../components/Example.astro';
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Flag をトレースした |
+| 2026-12-03 | Atlassian と照合し、自動で消える通知の決まり、通知のまとまり、アイコンを種類に合わせることを足した |

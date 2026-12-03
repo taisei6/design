@@ -4,7 +4,7 @@ nav: Lozenge
 lead: 状態や優先度のような、読む人の判断や行動を左右する属性を、目立つ小さな札で示す。
 order: 303
 group: Labels
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import Label from '../../../components/Label.astro';
 import Example from '../../../components/Example.astro';
@@ -70,7 +70,7 @@ lozenge は押せない。押すと状態を切り替えるメニューが開く
 | アイコン（任意） | 意味のはっきりしたアイコンだけ。たとえば「順調」に右上向きの矢印 |
 | バッジ（任意） | ラベルを支える点数や指標。意味の色の lozenge にだけ付ける |
 
-意味のない色の lozenge にはバッジを付けない。lozenge とバッジで違う意味の色を混ぜない。——Convention
+意味のない色の lozenge にはバッジを付けない。lozenge とバッジで違う意味の色を混ぜない。たとえば、目標の状態に点数を添えるときに、同じ意味の色のバッジを付ける。——Convention
 
 ### 意味の色は6つ
 
@@ -98,6 +98,23 @@ lozenge は押せない。押すと状態を切り替えるメニューが開く
 高さ 20px、角の丸み 4px、左右の余白 4px、文字 12px。——Convention
 
 広い場所向けのゆったりした版（spacious）は、高さ 32px、角の丸み 6px、左右の余白 12px、文字は本文の大きさ（14px、中くらいの太さ）。——Convention
+
+### 押せる版（Lozenge dropdown trigger）
+
+lozenge dropdown trigger は、lozenge を押せるようにし、メニューを開いて属性を切り替えさせる部品。いまの属性を見せ、関係するほかのラベルに替えられる。——Convention
+
+- 部位は、アイコン（任意）、ラベル、バッジ（任意）、下向きの山形（chevron）。山形が、押すとメニューが開くことを示す。——Convention
+- 押して開くのは、ラベルを替えるためのメニューか小窓（[Dropdown menu](/design/components/dropdown-menu/) か [Popup](/design/components/popup/)）。読むだけの情報を出すためには使わない。——Convention
+- メニューが開いている間は、選ばれた姿（selected）にする。メニューから選んだ変更を保存している間は、読み込み中の姿にする。——Convention
+- 大きさは、まわりの要素に合わせる。ほかのボタンと並べるときは、ゆったりした版（高さ 32px）にする。——Convention
+- 言葉の決まりは lozenge と同じ。文頭だけ大文字にし、固有名詞と略語はそのまま。利用者が作った既存のラベルは、元の大文字・小文字を保つ。——Convention
+- 色は lozenge と同じく、意味の色6つと意味のない色10。最大の幅も 200px。切れた言葉は、押して開くメニューの項目で読めるようにする。——Convention
+
+### 関係する部品
+
+- 押せる lozenge は、上の Lozenge dropdown trigger。
+- 件数や点数は [Badge](/design/components/badge/)。
+- 説明のためのメタデータや情報は [Tag](/design/components/tag/)。——Convention
 
 ### 本文の中には置かない
 
@@ -128,12 +145,13 @@ lozenge を文の途中に入れない。ページの題名の下や、表の列
 | 危険 | `--color-background-danger-subtler` `#FFD5D2` | `--color-border-danger-subtle` `#FD9891` | `--color-text-danger-bolder` `#5D1F1A` |
 | 新しいこと | `--color-background-discovery-subtler` `#EED7FC` | `--color-border-discovery-subtle` `#D8A0F7` | `--color-text-discovery-bolder` `#48245D` |
 
-意味のない色の値（`color.background.accent.*.subtler` など）は、灰色と黄色の地（`--color-background-accent-gray-subtler`、`--color-background-accent-yellow-subtler`）と縁（`--color-border-accent-*`）のほかは tokens.css にまだない。使うときに足す。
+意味のない色の値（`color.background.accent.*.subtler` など）は、どれも tokens.css にある（`--color-background-accent-〈色〉-subtler` など）。
 
 ## 根拠と出典
 
 - [Atlassian Design System — Lozenge（Usage）](https://atlassian.design/components/lozenge/usage)：使いどころ、部位、tag との使い分け、色の組、塗りのアイコン、言葉の書き方、アクセシビリティ
 - [Atlassian Design System — Lozenge（Examples）](https://atlassian.design/components/lozenge/examples)：意味の色ごとの場面と言葉、ゆったりした版、最大の幅
+- [Atlassian Design System — Lozenge dropdown trigger（Usage）](https://atlassian.design/components/lozenge/lozenge-dropdown-trigger/usage)、[Examples](https://atlassian.design/components/lozenge/lozenge-dropdown-trigger/examples)：押せる版の部位、使いどころ、選ばれた姿、大きさ、言葉
 - [@atlaskit/lozenge 17.0.12](https://unpkg.com/@atlaskit/lozenge@17.0.12/dist/es2019/new/lozenge-base.js)：地・縁・文字の組み合わせ、形の値
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
 
@@ -143,3 +161,4 @@ lozenge を文の途中に入れない。ページの題名の下や、表の列
 |---|---|
 | 2026-12-02 | 初版。「小さなラベル」のページから lozenge の決まり（見本、言葉で状態を書く、色の強さの順、形、本文に置かない、Wiki とスライドでの使い方、値）を移した |
 | 2026-12-02 | Atlassian の Lozenge をトレースした（使いどころ、部位、色の組、塗りのアイコン、押させたいとき、言葉の長さ、ゆったりした版） |
+| 2026-12-03 | Atlassian と照合し、バッジの使い方の例、Lozenge dropdown trigger の決まり、関係する部品を足した |

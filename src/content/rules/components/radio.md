@@ -4,7 +4,7 @@ nav: Radio
 lead: いくつかの選択肢から、1つだけを選ばせる入力の部品。
 order: 109
 group: Forms and inputs
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -28,6 +28,12 @@ updated: 2026-12-02
 ### 部分と状態
 
 選んだ状態は塗った丸、選んでいない状態は中が空の丸で示す。別の選択肢を押すと、いまの選択が外れる。——Convention
+
+### まとまりは縦に積む
+
+ラジオボタンのまとまり（Radio group）は、一覧から1つを選ばせるときに使う（例：曜日を選ぶ）。いつも縦に積む。——Convention
+
+まとまりにフォーカスがあるときは、矢印キーで選択を変えられる。まとまりを押せない状態にすると、マウスの形で選べないことを示す。まとまりを押せなくすると、中の選択肢の設定より優先され、すべてが押せなくなる。——Convention
 
 ### 並べる順
 
@@ -95,6 +101,8 @@ updated: 2026-12-02
 
 - [Atlassian Design System — Radio（Usage）](https://atlassian.design/components/radio/usage)：使う場面、部分、アクセシビリティ、並べる順、避けること
 - [Atlassian Design System — Radio（Examples）](https://atlassian.design/components/radio/examples)：表の中で使う場合、誤り、必須
+- [Atlassian Design System — Radio group](https://atlassian.design/components/radio/radio-group/usage)（[Examples](https://atlassian.design/components/radio/radio-group/examples)）：縦に積む、矢印キー、まとまりごと押せなくする
+- [Atlassian Design System — Radio（Upgrade guide）](https://atlassian.design/components/radio/upgrade-guide)：古い `@atlaskit/field-radio-group` から移る手引き（開発用。決まりの違いはない）
 - `@atlaskit/radio` 10.2.7 と `@atlaskit/tokens` 20.15.0：値
 
 ## 変更履歴
@@ -102,3 +110,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Radio をトレースした |
+| 2026-12-03 | Atlassian と照合し、下のページ（Radio group）の決まり（縦に積む、矢印キー、まとまりごと押せなくする）を足した |

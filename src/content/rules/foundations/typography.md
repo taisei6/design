@@ -1,10 +1,19 @@
 ---
+group: Typography
 title: Typography
-nav: Typography
-lead: 書体、大きさ、行送り、1行の長さ。
+nav: Overview
+lead: 書体、文字の段、大きさの単位。文字は決まった段だけで組む。
 order: 7
 updated: 2026-12-03
 ---
+
+文字の決まりは、次の3つのページに分けて書く。
+
+| ページ | 決めること |
+|---|---|
+| Overview（このページ） | 原則、書体、文字の段（見出し、本文、数字、コード）、大きさの単位。スライドの文字 |
+| [Applying typography](/design/foundations/typography/applying-typography/) | 段の使い分け、見出しと本文の書き方、太さ、リンク、大文字、文字を切らない、1行の長さ、階層 |
+| [App typefaces and scale](/design/foundations/typography/product-typefaces-and-scale/) | 書体の性質（字形の設定）、大きさの比、行送りの決め方 |
 
 ## よい使い方
 
@@ -12,7 +21,7 @@ updated: 2026-12-03
 
 ### 決まった段だけを使う
 
-文字の大きさ、行送り、太さは、tokens.css の役割（`--font-h2`、`--font-body` など）から選ぶ。大きさの数を直接書かない。役割には、大きさに合った行送りが組み込んである。——Convention
+文字の大きさ、行送り、太さは、tokens.css の役割（`--font-h2`、`--font-body` など）から選ぶ。大きさの数を直接書かない。役割には、大きさに合った行送りが組み込んである。余白の段（[Spacing](/design/foundations/spacing/)）と色の役割（[Color](/design/foundations/color/)）と組みで使う。——Convention
 
 ### 見出しは見出しの段で作る
 
@@ -20,17 +29,23 @@ updated: 2026-12-03
 
 ### 見出しの順番を飛ばさない
 
-h1 は1ページに1つ（ページの題名）。その下は h2、h3 と順に下げ、h2 の次に h4 のように段を飛ばさない。——Convention
+h1 は1ページに1つ（ページの題名）。その下は h2、h3 と順に下げ、h2 の次に h4 のように段を飛ばさない。正しい段の見出しは、読み上げソフトを使う人がページの中を移動する助けになり、中身をまとまりに分けて拾い読みしやすくする。——Convention
 
 ### 長い文章の本文は 16px
 
 長く読む文章の本文は 16px（`--font-body`）にする。16px より小さい文字は、表、ナビ、補足など短い文に限る。いちばん小さい 12px は、小札のような細かい所だけに使う。——Convention
 
-### 文字を途中で切らない
-
-文の末尾を「…」で切って隠さない。長さの分からない文をどうしても切るときは、全部を読む手段を必ず用意する。——Convention
-
 ## 詳細
+
+### 3つの原則
+
+| 原則 | 意味 |
+|---|---|
+| 読みやすくする（Optimize for readability） | 読む人の能力にかかわらず、すぐに理解できるようにする |
+| 調和させる（Create visual harmony） | 文字をそろえ、まとまりを持たせる。階層と余白で込み入った情報を単純にする |
+| 場面に合わせる（Contextualize for different users） | 好み、OS、アプリの違いと、人が情報をどう受け取り処理するかを考えて合わせる |
+
+——Convention
 
 ### 書体は Helvetica Neue と游ゴシック体
 
@@ -40,7 +55,21 @@ h1 は1ページに1つ（ページの題名）。その下は h2、h3 と順に
 
 コードは等幅の書体（`--family-mono`）にする。——Convention
 
-Atlassian は自社の書体（Inter をもとにした Atlassian Sans と、等幅の Atlassian Mono）を使う。このルールブックの書体はユーザーが選んだもので、Atlassian とは違う。
+このルールブックの書体はユーザーが選んだもので、Atlassian とは違う。Atlassian の書体は次のとおり。
+
+### Atlassian では、ブランドの書体とアプリの書体を分ける
+
+Atlassian では、宣伝などブランドを見せる場面に、自社の書体 Charlie Sans を使う。アプリの中では、Atlassian Sans（Inter をもとにした書体）と、等幅の Atlassian Mono を使う。どの OS でも同じに見え、アプリを行き来しても違和感がないようにするためだ。新しい文字の仕組みに移っていないアプリは、OS の書体を使う。書体の性質は [App typefaces and scale](/design/foundations/typography/product-typefaces-and-scale/) に書く。——Convention
+
+### 文字のスタイルとトークン
+
+文字のスタイル（Figma）と文字のトークン（コード）は、書体、大きさ、行送りをまとめて持つ。デザインでは文字のスタイルを、コードではトークンを使う。見出し、本文、コードの段を使う。どの段も、大きさに合った間隔を持ち、余白や色の決まりと一緒に働くように作ってある。コードでは、見出しの部品（[Heading](/design/components/heading/)）と文字の部品（Text）を使うと、トークンを当てやすい。——Convention
+
+### 大きさの単位は rem
+
+Atlassian は文字の大きさと行送りを rem で指定する。1rem は、ブラウザの標準の文字の大きさ 16px に当たる。px は決まった大きさだが、rem はページの根（html）の文字の大きさに合わせて変わる。だから、ブラウザの文字の大きさの設定を変えた人に、文字が合わせて大きくなる。——Convention
+
+tokens.css はいま px で書いている。rem に直すかどうかは、まだ決めていない。——Draft
 
 ### Web の文字の段
 
@@ -55,23 +84,43 @@ Atlassian は自社の書体（Inter をもとにした Atlassian Sans と、等
 | `--font-caption` | 13 / 1.55（約20px） | ふつう | パンくず、補足 | なし |
 | `--font-label` | 12 / 2（24px） | 600 | 小札 | `font.body.small`（12 / 16） |
 
-### 見出しの使い分け
+### 見出しの段
 
-見出しは、本文との大きさの差で階層を見せる。段ごとの大きさをはっきり変え、近い大きさを別の段に使わない。見出しは本文より小さくしない。——Convention
+見出しは、ページの題名や小見出しとして中身を紹介する。本文との大きさの差で階層を作り、中身の組み立てをわかりやすくする。——Convention
 
-Atlassian は、見出しを本文の2倍以内にするとしている。このルールブックの題名（`--font-h1`、40px）は本文の2.5倍で、この決まりから外れている。直すかどうかは、まだ決めていない。——Draft
+Atlassian の見出しの段は7つで、どれも太字だ。——Convention
 
-Atlassian の段の使い分けは、28〜32px が宣伝の題名、24〜28px がアプリのページの題名、20px が大きな部品（ダイアログなど）の見出し、14〜16px が小さな部品の見出し、12px が細かい注記の見出し（控えめに使う）。——Convention
+| Atlassian の名前 | 大きさ | 行送り | 使う所 |
+|---|---|---|---|
+| `font.heading.xxlarge` | 32px（2rem） | 36px | ブランドと宣伝 |
+| `font.heading.xlarge` | 28px（1.75rem） | 32px | ブランドと宣伝、アプリのページの題名 |
+| `font.heading.large` | 24px（1.5rem） | 28px | アプリのページの題名（入力の画面の題名など） |
+| `font.heading.medium` | 20px（1.25rem） | 24px | 場所に余裕のある大きな部品（ダイアログなど）。本文の 14px とよく釣り合う |
+| `font.heading.small` | 16px（1rem） | 20px | 場所の限られた小さな部品（知らせなど） |
+| `font.heading.xsmall` | 14px（0.875rem） | 20px | 場所の限られた小さな部品 |
+| `font.heading.xxsmall` | 12px（0.75rem） | 16px | 細かい注記。本文の 12px と組にし、控えめに使う |
 
-### 本文の使い分け
+このルールブックは、見出しにこの表ではなく、上の「Web の文字の段」（`--font-h1`〜`--font-h3`）を使う。見出しの書き方は [Applying typography](/design/foundations/typography/applying-typography/) に書く。
 
-本文の段は3つの大きさで使い分ける。——Convention
+### 本文の段
+
+本文は、中身そのものに使う。ふつうは見出しの後の説明や知らせに使うが、部品の中の独立した文にも使う。——Convention
+
+Atlassian の本文の段は3つで、どれもふつうの太さだ。段落の間の余白も決めてある。——Convention
+
+| Atlassian の名前 | 大きさ | 行送り | 段落の間 | 使う所 |
+|---|---|---|---|---|
+| `font.body.large` | 16px（1rem） | 24px | 16px | 長い文章のふだんの大きさ（ブログなど）。楽に読める |
+| `font.body` | 14px（0.875rem） | 20px | 12px | 部品の中や場所の限られた所のふだんの大きさ（知らせの説明など） |
+| `font.body.small` | 12px（0.75rem） | 16px | 8px | 細かい注記、補足の知らせ。控えめに使う |
+
+段落の間の余白は、Figma の文字のスタイルにだけ入っている。コードでは段落ごとに文字の部品を分け、段落の間は縦並びの部品（Stack、[Layout primitives](/design/foundations/spacing/primitives/)）で取る。——Convention
+
+このルールブックの本文は、次の3つの大きさで使い分ける。——Convention
 
 - 長い文章：16px（`--font-body`）。読み物のふだんの大きさ。
 - 部品の中と短い文：14px（`--font-ui`）。ボタン、ナビ、表、短い説明。
 - 補足：12〜13px（`--font-label`、`--font-caption`）。控えめに使う。
-
-部品の中の文字に見出しの段を使わない。目立たせたいときは、本文の段のまま太さを上げる。見出しに本文の段を使わない。——Convention
 
 ### 太さは3つ
 
@@ -79,45 +128,23 @@ Atlassian の段の使い分けは、28〜32px が宣伝の題名、24〜28px �
 
 游ゴシック体は 500 以下を Medium、600 以上を Bold で表示する。そのため和文では、600 と 700 はどちらも Bold になる。Atlassian も、600（semibold）は代わりの書体に無いことが多く、太字で表示されると注意している。——Convention
 
-Atlassian はアイコンの横の文字を 500（medium）にする。アイコンの線の太さが 500 に合わせてあるため。tokens.css には 500 の役割がまだない。和文の本文はもともと Medium なので、この差は欧文にだけ出る。——Draft
+Atlassian の本文の太さは、ふつう（regular）、中くらい（medium）、太字（bold）の3つだ。ふつうは段落、中くらいはアイコンと並ぶ文字とほとんどの部品、太字は特に区別したい所だけに使う。Figma では文字のスタイルで、コードでは太さのトークンで選ぶ。太さの使い分けは [Applying typography](/design/foundations/typography/applying-typography/) に書く。——Convention
 
-### 大きさの比と行送り
-
-Atlassian の大きさの段は、16px を基準に 1.2 倍ずつ大きく（小さく）し、4 の倍数に丸めている。行送りは、見出しで大きさの約1.2倍、本文で約1.5倍を 4 の倍数に丸めている。——Convention
-
-このルールブックの本文の行送りは 1.8倍で、Atlassian より広い。和文は行間を文字の50〜100%（行送り1.5〜2.0倍）にし、行が長いときは広めにする。——Standard
-
-### 大きさの単位
-
-Atlassian は文字の大きさを rem で指定する。ブラウザの文字の大きさの設定を変えた人に、文字が合わせて大きくなるため。tokens.css はいま px で書いている。rem に直すかどうかは、まだ決めていない。——Draft
-
-### 1行の長さ
-
-1行が長すぎると読みにくい。Atlassian は英語で1行60〜80字（約10〜12語）を勧める。小さい画面では、もっと短くする。——Convention
-
-和文は目安30字、上限40字にする。本文の列の最大の幅 `--layout-measure`（640px）は、16px の文字で約40字に当たる。——Research
-
-### 階層は大きさ、太さ、色で作る
-
-いちばん大事な所は、文字の段と太さで目を引く。主な内容と補足は、大きさと文字の色（`--color-text` → `--color-text-subtle` → `--color-text-subtlest`）で分ける。見出しに色は付けない（[Color](../color/) を参照）。——Convention
+Atlassian はアイコンの横の文字を 500（medium）にする。アイコンの線の太さが 500 に合わせてあるため。和文の本文はもともと Medium なので、この差は欧文にだけ出る。——Draft
 
 ### 数字を目立たせる段（metric）
 
-数字を大きく見せたいときは、数字用の段（metric）を使う。使うのは、円グラフの中央の数字、1つの値だけを示す枠（「3 件確認中」のような短い語を含む）、グラフの合計。グラフの凡例・軸・目盛は小さい本文の段にし、グラフの題名は見出しの段にする。長い文や請求の画面の合計には使わない。——Convention
+数字を大きく見せたいときは、数字用の段（metric）を使う。どれも太字だ。使う場面と、使わない場面は [Applying typography](/design/foundations/typography/applying-typography/) に書く。——Convention
 
-metric の段は tokens.css の `--font-metric-large`、`--font-metric-medium`、`--font-metric-small` を使う。
+| Atlassian の名前 | 大きさ | 行送り | tokens.css |
+|---|---|---|---|
+| `font.metric.large` | 28px（1.75rem） | 32px | `--font-metric-large` |
+| `font.metric.medium` | 24px（1.5rem） | 28px | `--font-metric-medium` |
+| `font.metric.small` | 16px（1rem） | 20px | `--font-metric-small` |
 
 ### コードの文字
 
-コードの段は、コードを示すときだけに使う。文中のコードは、周りの文字の大きさに合わせて少し小さくする。——Convention
-
-### リンクの文字
-
-文中のリンクは `--color-link` にし、周りの文字と同じ色にしない。下線も付けて、色だけに頼らない。——Convention
-
-### 全部を大文字にしない
-
-欧文の語を全部大文字で書かない。読みにくく、翻訳もしにくい。略語（ID など）は大文字のままでよい。スライドの欧文の小見出しは、下の「スライド」の決まりのとおり大文字にする。——Convention
+コードの段（`font.code`、ふつうの太さ、12px / 20px）は、コードの塊（[Code](/design/components/code/)）でコードを示すときだけに使う。文中のコードは、置かれた文の書式に従い、周りの文字の大きさに対する割合で決まる。Atlassian では周りの 0.875 倍で、14px の文の中なら 12.25px になる。行送りは文字の大きさと同じにする。——Convention
 
 ## 媒体ごとの違い
 
@@ -227,13 +254,11 @@ Figma の文字の書式は、1つのスタイルに1つの書体しか持てな
 
 ## 根拠と出典
 
-- [Atlassian Design System — Typography](https://atlassian.design/foundations/typography)：段の考え方、見出しと本文の段、太さ、metric、コード、rem
-- [Atlassian Design System — Applying typography](https://atlassian.design/foundations/typography/applying-typography)：使い分け、見出しと本文の決まり、太さ、リンク、大文字、文字を切らない、1行の長さ、階層
-- [Atlassian Design System — App typefaces and scale](https://atlassian.design/foundations/typography/product-typefaces-and-scale)：1.2倍の段、行送りの決め方
-- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：metric と太さの値
-- [W3C — 日本語組版処理の要件（JLReq）](https://www.w3.org/TR/jlreq/)：行間、1行の字数
-- [WCAG 2.2 — 1.3.1 Info and Relationships、1.4.8 Visual Presentation](https://www.w3.org/TR/WCAG22/)：見出しの印、行送り、1行の長さ
-- 小林ほか（2016）：日本語を画面で読むときの1行の字数（共通デザインガイドライン「1. 文字」から）
+- [Atlassian Design System — Typography](https://atlassian.design/foundations/typography)：3つの原則、ブランドの書体とアプリの書体、文字のスタイルとトークン、rem、見出しと本文の段（段落の間）、太さ、metric、コード
+- [Atlassian Design System — Applying typography](https://atlassian.design/foundations/typography/applying-typography)：使い分けの詳しい決まり（下のページ）
+- [Atlassian Design System — App typefaces and scale](https://atlassian.design/foundations/typography/product-typefaces-and-scale)：書体と大きさの比（下のページ）
+- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：見出し、本文、metric、コード、太さの値（`dist/esm/artifacts/themes/atlassian-typography.js`）
+- [WCAG 2.2 — 1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/)：見出しの印
 - スライドを作ったときのユーザーの判断（文字は大きく、本文 36〜40px）と、2つの発表資料で使われていた16通りの大きさの整理
 
 ## 変更履歴
@@ -248,3 +273,4 @@ Figma の文字の書式は、1つのスタイルに1つの書体しか持てな
 | 2026-12-02 | スライドの書体の基準を Web と同じ（游ゴシック体 × Helvetica Neue）と明記した。Figma は IBM Plex Sans JP × Inter のまま |
 | 2026-12-02 | Web の書体と文字の段、使い分けを加えた。Atlassian の Typography をトレースした |
 | 2026-12-03 | スライドの文字を格子の行に乗せないことにした（本文の上端と下端にそろえる） |
+| 2026-12-03 | Atlassian と照合し、3つの原則、Atlassian のブランドの書体とアプリの書体、文字のスタイルとトークン、見出しと本文の段（Atlassian の値、段落の間）、コードの文字の大きさを足した。段の使い分け、書き方、1行の長さ、階層を [Applying typography](/design/foundations/typography/applying-typography/) に、大きさの比と行送りの決め方を [App typefaces and scale](/design/foundations/typography/product-typefaces-and-scale/) に移した |

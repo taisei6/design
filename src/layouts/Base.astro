@@ -1,5 +1,5 @@
 ---
-// 枠とヘッダー（Vercel の形）。すべてのページがこれを使う。
+// 枠とヘッダー（atlassian.design の形）。すべてのページがこれを使う。
 import '../styles/base.css';
 import { SITE_TITLE, SITE_DESCRIPTION, url } from '../site';
 
@@ -24,14 +24,12 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
   <body>
     <div class="frame">
       <header class="header">
+        {hasNav && (
+          <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" /><path d="M6 2.75v10.5" /></svg>
+          </button>
+        )}
         <a class="logo" lang="en" href={url()}><span class="mark" aria-hidden="true"></span>{SITE_TITLE}</a>
-        <div class="bar">
-          {hasNav && (
-            <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Menu">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
-            </button>
-          )}
-        </div>
       </header>
       <slot />
     </div>
@@ -46,48 +44,45 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 </html>
 
 <style>
-  .frame {
-    max-width: var(--layout-frame);
-    min-height: 100vh;
-    margin: 0 auto;
-    background: var(--elevation-surface);
-    border-inline: 1px solid var(--color-border);
-  }
+  /* atlassian.design の形：画面いっぱいの幅、白いヘッダー（高さ 70 ＋ 下線 1）、左右の余白 32 */
+  .frame { min-height: 100vh; background: var(--elevation-surface); }
   .header {
     position: sticky;
     top: 0;
     z-index: 20;
     height: var(--layout-header);
-    display: grid;
-    grid-template-columns: var(--layout-nav) 1fr;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-8);
     background: var(--elevation-surface);
     border-bottom: 1px solid var(--color-border);
   }
   .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 var(--space-6);
-    font: 600 15px / 1 var(--family-sans);
+    gap: var(--space-2);
+    height: 32px;
+    font: 600 var(--size-20) / 24px var(--family-sans);
     text-decoration: none;
     white-space: nowrap;
   }
-  .mark { width: 20px; height: 20px; border: 1.5px solid var(--color-text); border-radius: 5px; }
-  .bar { display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--space-6); }
+  .mark { width: 24px; height: 24px; border: 2px solid var(--color-text); border-radius: var(--radius-6); }
+  /* 左ナビを開くボタン（Atlassian の Expand side navigation と同じ 32×32、地なし） */
   .menu {
     display: none;
     width: 32px;
     height: 32px;
     place-items: center;
-    border: 1px solid var(--color-border);
     border-radius: var(--radius-6);
+    color: var(--color-icon-subtle);
   }
-  @media (max-width: 900px) {
-    .header { grid-template-columns: auto 1fr; }
+  .menu:hover { background: var(--color-background-neutral-subtle-hovered); }
+  @media (max-width: 1023px) {
+    .header { padding: 0 var(--space-4); }
     .menu { display: grid; }
   }
-  @media (max-width: 600px) {
-    .logo { padding: 0 var(--space-4); }
-    .bar { padding: 0 var(--space-4); }
+  @media (max-width: 479px) {
+    .logo { font-size: var(--size-18); }
   }
 </style>

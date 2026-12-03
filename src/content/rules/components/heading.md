@@ -4,7 +4,7 @@ nav: Heading
 lead: ページの題名と、中身の区切りを示す。
 order: 1003
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 見出しの大きさの段そのものは、[Typography](../../foundations/typography/) のページで決める。このページは、見出しの使い方と段の付け方を決める。
@@ -43,6 +43,8 @@ updated: 2026-12-02
 
 見出しの色は `--color-text` にする。濃い地の上では `--color-text-inverse` に変える。これ以外の色にしない。コントラストは 4.5:1 以上。——Standard
 
+地の色に合わせて文字の色を反転させる。濃い地の上は `--color-text-inverse`、注意の黄色の濃い地の上は `--color-text-warning-inverse` にする。Atlassian の部品は、濃い地の箱（box）の中に置くと自動で反転する。——Convention
+
 ### 見出しの上下の余白は、見出しに持たせない
 
 Atlassian の見出しの部品は、上下の余白を持たない。まわりとの間は、並べる側（stack）で決める。ルールブックでは、余白の役割（`--gap-heading-to-text`、`--gap-block`、`--gap-section`）で決める。——Convention
@@ -54,6 +56,10 @@ Atlassian の見出しの部品は、上下の余白を持たない。まわり�
 ### 見た目の大きさから決まる既定の段
 
 Atlassian の見出しの部品は、大きさから段の数字を自動で決める。XXL と XL は `h1`、L は `h2`、M は `h3`、S は `h4`、XS は `h5`、XXS は `h6` になる。置く場所の階層と合わないときは、段の数字を指定し直す。——Convention
+
+### 区切りの段は、まわりから受け取れる
+
+ほかの場所に差し込む区切り（どの段の下に入るか、書く側からわからないもの）は、段の数字を決め打ちしない。まわりの区切りから基準の段を受け取り、その下の段を使う。Atlassian では heading provider がこれを受け持つ。——Convention
 
 ## 媒体ごとの違い
 
@@ -92,7 +98,7 @@ Web と同じく、題名を1つにし、段を飛ばさない。——Draft
 ## 根拠と出典
 
 - [Atlassian Design System — Heading（Usage）](https://atlassian.design/components/heading/usage)：使う場面、段の付け方、`h1` は1つ、段を飛ばさない、コントラスト
-- [Atlassian Design System — Heading（Examples）](https://atlassian.design/components/heading/examples)：大きさと段の数字、色、余白を持たない
+- [Atlassian Design System — Heading（Examples）](https://atlassian.design/components/heading/examples)：大きさと段の数字、色の反転、余白を持たない、heading provider
 - [Atlassian Design System — Applying typography](https://atlassian.design/foundations/typography/applying-typography)：見出しを短く書く、部品の中で使わない
 - [WCAG 2.2 — 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)：見出しで構造を示す
 - [WCAG 2.2 — 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)：4.5:1
@@ -102,3 +108,4 @@ Web と同じく、題名を1つにし、段を飛ばさない。——Draft
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Heading をトレースした |
+| 2026-12-03 | Atlassian と照合し、地に合わせた色の反転（注意の地を含む）と、段をまわりから受け取る決まり（heading provider）を足した |

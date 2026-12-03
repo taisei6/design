@@ -278,11 +278,16 @@
   --font-label: 600 var(--size-12) / 2 var(--family-sans);       /* 小札 */
 
   /* 骨格の寸法 */
-  --layout-frame: 1220px;
-  --layout-header: 64px;
-  --layout-nav: 260px;
+  /* ルールブックの骨格（2026-12-03。atlassian.design の部品のページを測った値） */
+  --layout-header: 71px;                          /* ヘッダー：高さ 70 ＋ 下線 1 */
+  --layout-nav: clamp(240px, 350px, 50vw);        /* 左ナビ（1024px 以上で出す） */
+  --layout-content: 1028px;                       /* ページの頭と本文の領域の最大幅（左右の余白を含む） */
+  --layout-content-gutter: var(--space-6);        /* 本文の領域の左右の余白（767px 以下は 12） */
+  --layout-band-min: 380px;                       /* ページの頭の最小の高さ */
   --layout-measure: 640px;   /* 本文の列。16px で約40字 */
   --layout-toc: 184px;
+  /* 前の骨格の値（2026-12-02）。いまのサイトでは使っていない */
+  --layout-frame: 1220px;
   --layout-gutter: var(--space-12);
   --layout-gutter-tablet: var(--space-10);
   --layout-gutter-mobile: var(--space-6);
@@ -414,6 +419,145 @@
   --elevation-rovo-surface-overlay: var(--neutral-100);
   --elevation-rovo-surface-overlay-hovered: var(--neutral-200);
   --elevation-rovo-surface-overlay-pressed: var(--neutral-300);
+
+  /* ===== Atlassian の丸ごとトレースで足した値（2026-12-03。@atlaskit/tokens 20.15.0）=====
+     accent の地・文字・アイコン・線、グラフの hovered と自由に選ぶ色。いまの媒体ではまだ使わない */
+  --color-background-accent-blue-subtlest: #E9F2FE;
+  --color-background-accent-blue-subtler: #CFE1FD;
+  --color-background-accent-blue-subtle: #669DF1;
+  --color-background-accent-blue-bolder: #1868DB;
+  --color-background-accent-teal-subtlest: #E7F9FF;
+  --color-background-accent-teal-subtler: #C6EDFB;
+  --color-background-accent-teal-subtle: #6CC3E0;
+  --color-background-accent-teal-bolder: #227D9B;
+  --color-background-accent-green-subtlest: #DCFFF1;
+  --color-background-accent-green-subtler: #BAF3DB;
+  --color-background-accent-green-subtle: #4BCE97;
+  --color-background-accent-green-bolder: #1F845A;
+  --color-background-accent-lime-subtlest: #EFFFD6;
+  --color-background-accent-lime-subtler: #D3F1A7;
+  --color-background-accent-lime-subtle: #94C748;
+  --color-background-accent-lime-bolder: #5B7F24;
+  --color-background-accent-yellow-subtlest: #FEF7C8;
+  --color-background-accent-yellow-subtle: #EED12B;
+  --color-background-accent-yellow-bolder: #946F00;
+  --color-background-accent-purple-subtlest: #F8EEFE;
+  --color-background-accent-purple-subtler: #EED7FC;
+  --color-background-accent-purple-subtle: #C97CF4;
+  --color-background-accent-purple-bolder: #964AC0;
+  --color-background-accent-magenta-subtlest: #FFECF8;
+  --color-background-accent-magenta-subtler: #FDD0EC;
+  --color-background-accent-magenta-subtle: #E774BB;
+  --color-background-accent-magenta-bolder: #AE4787;
+  --color-background-accent-red-subtlest: #FFECEB;
+  --color-background-accent-red-subtler: #FFD5D2;
+  --color-background-accent-red-subtle: #F87168;
+  --color-background-accent-red-bolder: #C9372C;
+  --color-background-accent-orange-subtlest: #FFF5DB;
+  --color-background-accent-orange-subtler: #FCE4A6;
+  --color-background-accent-orange-subtle: #FCA700;
+  --color-background-accent-orange-bolder: #BD5B00;
+  --color-background-accent-gray-subtlest: #F0F1F2;
+  --color-background-accent-gray-subtle: #8C8F97;
+  --color-background-accent-gray-bolder: #6B6E76;
+  --color-text-accent-blue: #1558BC;
+  --color-text-accent-blue-bolder: #123263;
+  --color-text-accent-teal: #206A83;
+  --color-text-accent-teal-bolder: #164555;
+  --color-text-accent-green: #216E4E;
+  --color-text-accent-green-bolder: #164B35;
+  --color-text-accent-lime: #4C6B1F;
+  --color-text-accent-lime-bolder: #37471F;
+  --color-text-accent-yellow: #7F5F01;
+  --color-text-accent-yellow-bolder: #533F04;
+  --color-text-accent-purple: #803FA5;
+  --color-text-accent-purple-bolder: #48245D;
+  --color-text-accent-magenta: #943D73;
+  --color-text-accent-magenta-bolder: #50253F;
+  --color-text-accent-red: #AE2E24;
+  --color-text-accent-red-bolder: #5D1F1A;
+  --color-text-accent-orange: #9E4C00;
+  --color-text-accent-orange-bolder: #693200;
+  --color-text-accent-gray: #505258;
+  --color-text-accent-gray-bolder: #1E1F21;
+  --color-icon-accent-blue: #357DE8;
+  --color-icon-accent-teal: #2898BD;
+  --color-icon-accent-green: #22A06B;
+  --color-icon-accent-lime: #6A9A23;
+  --color-icon-accent-yellow: #B38600;
+  --color-icon-accent-purple: #AF59E1;
+  --color-icon-accent-magenta: #CD519D;
+  --color-icon-accent-red: #C9372C;
+  --color-icon-accent-orange: #E06C00;
+  --color-icon-accent-gray: #7D818A;
+  --color-border-accent-blue-subtle: #8FB8F6;
+  --color-border-accent-teal-subtle: #9DD9EE;
+  --color-border-accent-green-subtle: #7EE2B8;
+  --color-border-accent-lime-subtle: #B3DF72;
+  --color-border-accent-yellow-subtle: #EED12B;
+  --color-border-accent-purple-subtle: #D8A0F7;
+  --color-border-accent-magenta-subtle: #F797D2;
+  --color-border-accent-red-subtle: #FD9891;
+  --color-border-accent-orange-subtle: #FBC828;
+  --color-chart-brand-hovered: #1868DB;
+  --color-chart-neutral-hovered: #7D818A;
+  --color-chart-categorical-1-hovered: #1868DB;
+  --color-chart-categorical-2-hovered: #6A9A23;
+  --color-chart-categorical-3-hovered: #AF59E1;
+  --color-chart-categorical-4-hovered: #E06C00;
+  --color-chart-categorical-5-hovered: #123263;
+  --color-chart-categorical-6-hovered: #803FA5;
+  --color-chart-categorical-7-hovered: #2898BD;
+  --color-chart-categorical-8-hovered: #7A3B00;
+  --color-chart-success-hovered: #6A9A23;
+  --color-chart-success-bold-hovered: #4C6B1F;
+  --color-chart-warning-hovered: #E06C00;
+  --color-chart-warning-bold-hovered: #9E4C00;
+  --color-chart-danger-hovered: #C9372C;
+  --color-chart-danger-bold-hovered: #5D1F1A;
+  --color-chart-information-hovered: #1868DB;
+  --color-chart-information-bold-hovered: #123263;
+  --color-chart-discovery-hovered: #AF59E1;
+  --color-chart-discovery-bold-hovered: #964AC0;
+  --color-chart-blue-bold: #4688EC;
+  --color-chart-blue-bolder: #357DE8;
+  --color-chart-blue-boldest: #1558BC;
+  --color-chart-teal-bold: #2898BD;
+  --color-chart-teal-bolder: #227D9B;
+  --color-chart-teal-boldest: #206A83;
+  --color-chart-green-bold: #22A06B;
+  --color-chart-green-bolder: #1F845A;
+  --color-chart-green-boldest: #216E4E;
+  --color-chart-lime-bold: #6A9A23;
+  --color-chart-lime-bolder: #5B7F24;
+  --color-chart-lime-boldest: #4C6B1F;
+  --color-chart-yellow-bold: #B38600;
+  --color-chart-yellow-bolder: #946F00;
+  --color-chart-yellow-boldest: #7F5F01;
+  --color-chart-purple-bold: #BF63F3;
+  --color-chart-purple-bolder: #AF59E1;
+  --color-chart-purple-boldest: #803FA5;
+  --color-chart-magenta-bold: #DA62AC;
+  --color-chart-magenta-bolder: #CD519D;
+  --color-chart-magenta-boldest: #943D73;
+  --color-chart-red-bold: #F15B50;
+  --color-chart-red-bolder: #E2483D;
+  --color-chart-red-boldest: #AE2E24;
+  --color-chart-orange-bold: #E06C00;
+  --color-chart-orange-bolder: #BD5B00;
+  --color-chart-orange-boldest: #7A3B00;
+  --color-chart-gray-bold: #8C8F97;
+  --color-chart-gray-bolder: #7D818A;
+  --color-chart-gray-boldest: #505258;
+
+  /* ドラッグ＆ドロップと、押せる部品の動き（2026-12-03。Primitives・Pragmatic drag and drop のページから） */
+  --color-background-droptarget: var(--blue-100);
+  --color-background-droptarget-hovered: var(--blue-200);
+  --motion-button-hovered: background-color var(--motion-duration-short) var(--motion-easing-out-practical), border-color var(--motion-duration-short) var(--motion-easing-out-practical);
+  --motion-button-pressed: background-color var(--motion-duration-short) var(--motion-easing-out-practical), border-color var(--motion-duration-short) var(--motion-easing-out-practical);
+  --motion-listitem-hovered: background-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), color var(--motion-duration-xxshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xxshort) var(--motion-easing-out-practical);
+  --motion-listitem-pressed: background-color var(--motion-duration-xshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xshort) var(--motion-easing-out-practical), color var(--motion-duration-xshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xshort) var(--motion-easing-out-practical);
+  --motion-listitem-selected: background-color var(--motion-duration-xshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xshort) var(--motion-easing-out-practical), color var(--motion-duration-xshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xshort) var(--motion-easing-out-practical);
 }
 
 /*
@@ -611,4 +755,140 @@
   --elevation-rovo-surface-overlay: #242528;
   --elevation-rovo-surface-overlay-hovered: #2B2C2F;
   --elevation-rovo-surface-overlay-pressed: #303134;
+
+  /* Atlassian の丸ごとトレースで足した値（2026-12-03） */
+  --color-background-accent-blue-subtlest: #1C2B42;
+  --color-background-accent-blue-subtler: #123263;
+  --color-background-accent-blue-subtle: #1558BC;
+  --color-background-accent-blue-bolder: #669DF1;
+  --color-background-accent-teal-subtlest: #1E3137;
+  --color-background-accent-teal-subtler: #164555;
+  --color-background-accent-teal-subtle: #206A83;
+  --color-background-accent-teal-bolder: #6CC3E0;
+  --color-background-accent-green-subtlest: #1C3329;
+  --color-background-accent-green-subtler: #164B35;
+  --color-background-accent-green-subtle: #216E4E;
+  --color-background-accent-green-bolder: #4BCE97;
+  --color-background-accent-lime-subtlest: #28311B;
+  --color-background-accent-lime-subtler: #37471F;
+  --color-background-accent-lime-subtle: #4C6B1F;
+  --color-background-accent-lime-bolder: #94C748;
+  --color-background-accent-yellow-subtlest: #332E1B;
+  --color-background-accent-yellow-subtle: #7F5F01;
+  --color-background-accent-yellow-bolder: #DDB30E;
+  --color-background-accent-purple-subtlest: #35243F;
+  --color-background-accent-purple-subtler: #48245D;
+  --color-background-accent-purple-subtle: #803FA5;
+  --color-background-accent-purple-bolder: #C97CF4;
+  --color-background-accent-magenta-subtlest: #3D2232;
+  --color-background-accent-magenta-subtler: #50253F;
+  --color-background-accent-magenta-subtle: #943D73;
+  --color-background-accent-magenta-bolder: #E774BB;
+  --color-background-accent-red-subtlest: #42221F;
+  --color-background-accent-red-subtler: #5D1F1A;
+  --color-background-accent-red-subtle: #AE2E24;
+  --color-background-accent-red-bolder: #F87168;
+  --color-background-accent-orange-subtlest: #3A2C1F;
+  --color-background-accent-orange-subtler: #693200;
+  --color-background-accent-orange-subtle: #9E4C00;
+  --color-background-accent-orange-bolder: #FCA700;
+  --color-background-accent-gray-subtlest: #303134;
+  --color-background-accent-gray-subtle: #63666B;
+  --color-background-accent-gray-bolder: #96999E;
+  --color-text-accent-blue: #8FB8F6;
+  --color-text-accent-blue-bolder: #CFE1FD;
+  --color-text-accent-teal: #9DD9EE;
+  --color-text-accent-teal-bolder: #C6EDFB;
+  --color-text-accent-green: #7EE2B8;
+  --color-text-accent-green-bolder: #BAF3DB;
+  --color-text-accent-lime: #B3DF72;
+  --color-text-accent-lime-bolder: #D3F1A7;
+  --color-text-accent-yellow: #EED12B;
+  --color-text-accent-yellow-bolder: #F5E989;
+  --color-text-accent-purple: #D8A0F7;
+  --color-text-accent-purple-bolder: #EED7FC;
+  --color-text-accent-magenta: #F797D2;
+  --color-text-accent-magenta-bolder: #FDD0EC;
+  --color-text-accent-red: #FD9891;
+  --color-text-accent-red-bolder: #FFD5D2;
+  --color-text-accent-orange: #FBC828;
+  --color-text-accent-orange-bolder: #FCE4A6;
+  --color-text-accent-gray: #A9ABAF;
+  --color-text-accent-gray-bolder: #E2E3E4;
+  --color-icon-accent-blue: #4688EC;
+  --color-icon-accent-teal: #42B2D7;
+  --color-icon-accent-green: #2ABB7F;
+  --color-icon-accent-lime: #82B536;
+  --color-icon-accent-yellow: #EED12B;
+  --color-icon-accent-purple: #BF63F3;
+  --color-icon-accent-magenta: #DA62AC;
+  --color-icon-accent-red: #E2483D;
+  --color-icon-accent-orange: #F68909;
+  --color-icon-accent-gray: #7E8188;
+  --color-border-accent-blue-subtle: #1558BC;
+  --color-border-accent-teal-subtle: #206A83;
+  --color-border-accent-green-subtle: #216E4E;
+  --color-border-accent-lime-subtle: #4C6B1F;
+  --color-border-accent-yellow-subtle: #7F5F01;
+  --color-border-accent-purple-subtle: #803FA5;
+  --color-border-accent-magenta-subtle: #943D73;
+  --color-border-accent-red-subtle: #AE2E24;
+  --color-border-accent-orange-subtle: #9E4C00;
+  --color-chart-brand-hovered: #669DF1;
+  --color-chart-neutral-hovered: #96999E;
+  --color-chart-categorical-1-hovered: #669DF1;
+  --color-chart-categorical-2-hovered: #B3DF72;
+  --color-chart-categorical-3-hovered: #D8A0F7;
+  --color-chart-categorical-4-hovered: #FBC828;
+  --color-chart-categorical-5-hovered: #1868DB;
+  --color-chart-categorical-6-hovered: #AF59E1;
+  --color-chart-categorical-7-hovered: #6CC3E0;
+  --color-chart-categorical-8-hovered: #FBD779;
+  --color-chart-success-hovered: #94C748;
+  --color-chart-success-bold-hovered: #D3F1A7;
+  --color-chart-warning-hovered: #FCA700;
+  --color-chart-warning-bold-hovered: #FCE4A6;
+  --color-chart-danger-hovered: #F15B50;
+  --color-chart-danger-bold-hovered: #FD9891;
+  --color-chart-information-hovered: #669DF1;
+  --color-chart-information-bold-hovered: #CFE1FD;
+  --color-chart-discovery-hovered: #C97CF4;
+  --color-chart-discovery-bold-hovered: #EED7FC;
+  --color-chart-blue-bold: #357DE8;
+  --color-chart-blue-bolder: #4688EC;
+  --color-chart-blue-boldest: #8FB8F6;
+  --color-chart-teal-bold: #42B2D7;
+  --color-chart-teal-bolder: #6CC3E0;
+  --color-chart-teal-boldest: #9DD9EE;
+  --color-chart-green-bold: #2ABB7F;
+  --color-chart-green-bolder: #4BCE97;
+  --color-chart-green-boldest: #7EE2B8;
+  --color-chart-lime-bold: #82B536;
+  --color-chart-lime-bolder: #94C748;
+  --color-chart-lime-boldest: #B3DF72;
+  --color-chart-yellow-bold: #CF9F02;
+  --color-chart-yellow-bolder: #DDB30E;
+  --color-chart-yellow-boldest: #EED12B;
+  --color-chart-purple-bold: #AF59E1;
+  --color-chart-purple-bolder: #BF63F3;
+  --color-chart-purple-boldest: #D8A0F7;
+  --color-chart-magenta-bold: #CD519D;
+  --color-chart-magenta-bolder: #DA62AC;
+  --color-chart-magenta-boldest: #F797D2;
+  --color-chart-red-bold: #E2483D;
+  --color-chart-red-bolder: #F15B50;
+  --color-chart-red-boldest: #FD9891;
+  --color-chart-orange-bold: #F68909;
+  --color-chart-orange-bolder: #FCA700;
+  --color-chart-orange-boldest: #FBD779;
+  --color-chart-gray-bold: #7E8188;
+  --color-chart-gray-bolder: #96999E;
+  --color-chart-gray-boldest: #A9ABAF;
+  --color-background-droptarget: #1C2B42;
+  --color-background-droptarget-hovered: #123263;
+}
+
+/* 767px 以下では本文の領域の左右の余白を狭める（atlassian.design と同じ） */
+@media (max-width: 767px) {
+  :root { --layout-content-gutter: var(--space-3); }
 }

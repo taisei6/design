@@ -4,7 +4,7 @@ nav: Menu
 lead: 選べる項目を並べて、移動したり、動作を選んだりできるようにする。
 order: 703
 group: Navigation
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 Atlassian はこの部品をやめる予定にしている。横のナビにはナビゲーションの骨格（Navigation system）を、その場の動作の一覧にはドロップダウンメニュー（Dropdown menu）を使うよう勧めている。このページは、項目の並べ方と書き方の決まりを残すために書く。——Convention
@@ -41,9 +41,30 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 | 区切りの見出し（section header） | 区切りの名前 |
 | 項目（menu item） | 押せる部分。前と後ろのアイコン（任意）、題名、説明（任意）を持つ |
 
+区切りの見出しは、見出しの文字と、そのまわりの領域でできている。項目の題名は、その項目の行き先か動作を短く言い表す。説明は任意で、これも短くする。——Convention
+
+### 項目はリンクがいちばん多い
+
+メニューの項目の多くは、人をほかの場所へ送るためにある。だからリンクの項目がいちばんよく使われる。移動以外のことをする項目だけをボタンの項目にする。——Convention
+
+### 詰めた並べ方を選べる
+
+項目の多い画面では、詰めた並べ方（compact）にしてよい。項目のまわりの余白と左右の空きを減らす。——Convention
+
+### スクロールさせるとき
+
+決まった高さに収めるため、メニュー全体をスクロールさせてよい。——Convention
+
+区切りごとに一部だけをスクロールさせることもできる。ただし、スクロールできることが見た目で伝わりにくい。だから、項目の数が前もって分からない、人が作った中身（最近見たものなど）の区切りだけに使う。——Convention
+
+### 読み込み中は骨組みを出す
+
+項目をあとから読み込むときは、メニューの中身を骨組み（[Skeleton](/design/components/skeleton/)）で仮に表示しておく。——Convention
+
 ### アクセシビリティ
 
 - 区切り、見出しの項目、ボタンの項目、リンクの項目を、正しい要素で組む。——Convention
+- 区切りには、まとまりの役割（group）と名前を付ける。項目が多いとき、読み上げソフトを使う人が区切りごと飛ばせるようになる。——Convention
 - 区切りの見出しの段（h2 など）は、メニューを置くページの見出しの順に合わせ、段を飛ばさない。既定は h2。——Convention
 - 同じメニューを何か所にも出すときは、項目の順番と使える項目をそろえる。——Convention
 - アイコンはなるべく使わない。使うなら、意味のある絵には代わりの文字を付ける。——Convention
@@ -54,6 +75,11 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 - よく使う項目を先に並べる。——Convention
 - ラベルが仕事に役立つかを、試して確かめる。——Convention
 - 項目を増やしても、そのぶん見られたり使われたりするとは限らない。長さに気を付ける。——Convention
+
+### 関係する部品
+
+- その場の動作や選択肢の一覧 → [Dropdown menu](/design/components/dropdown-menu/)
+- 横のナビ → [Navigation system](/design/components/navigation-system/)（以前の [Side navigation](/design/components/side-navigation/) は非推奨）
 
 ## 媒体ごとの違い
 
@@ -85,7 +111,7 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 ## 根拠と出典
 
 - [Atlassian Design System — Menu（Usage）](https://atlassian.design/components/menu/usage)：部分、項目の2種類、アクセシビリティ、言葉の書き方、やめる予定であること
-- [Atlassian Design System — Menu（Examples）](https://atlassian.design/components/menu/examples)：区切りと見出しの組み方
+- [Atlassian Design System — Menu（Examples）](https://atlassian.design/components/menu/examples)：区切りと見出しの組み方、詰めた並べ方、スクロール、読み込み中の表示
 - Atlassian の `@atlaskit/menu` 11.2.0：各状態の色
 
 ## 変更履歴
@@ -93,3 +119,4 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Menu をトレースした |
+| 2026-12-03 | Atlassian と照合し、区切りの見出しの部分、リンクの項目が多いこと、詰めた並べ方、スクロール、読み込み中の骨組み、区切りの group の役割、関係する部品を足した |

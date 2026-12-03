@@ -4,7 +4,7 @@ nav: Spinner
 lead: 中身を読み込んでいることを、回る印で知らせる。
 order: 503
 group: Loading
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -47,13 +47,15 @@ updated: 2026-12-02
 
 ### 大きさは5段
 
-| 段 | 大きさ |
-|---|---|
-| xsmall | 12px |
-| small | 16px |
-| medium（既定） | 24px |
-| large | 48px |
-| xlarge | 96px |
+ほとんどの場面では medium を使う。——Convention
+
+| 段 | 大きさ | 使う場面 |
+|---|---|---|
+| xsmall | 12px | トグル（toggle）の中 |
+| small | 16px | ボタンや入力欄の中、ほかにも場所の狭いところ |
+| medium（既定） | 24px | ほとんどの場面 |
+| large | 48px | |
+| xlarge | 96px | |
 
 ## 媒体ごとの違い
 
@@ -81,7 +83,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Spinner（Usage）](https://atlassian.design/components/spinner/usage)：出す時、数、置き場所、名前、動きを減らす設定
-- [Atlassian Design System — Spinner（Examples）](https://atlassian.design/components/spinner/examples)：中身に重ねるとき、遅らせ方
+- [Atlassian Design System — Spinner（Examples）](https://atlassian.design/components/spinner/examples)：大きさごとの場面、中身に重ねるとき、遅らせ方
 - Atlassian の `@atlaskit/spinner` 20.4.4（`constants.js`、`spinner.js`、`spinner.compiled.css`）：大きさ、色、回る速さ
 - `@atlaskit/tokens` 20.15.0（`atlassian-light.js`、`atlassian-dark.js`）：色と不透明度の値
 
@@ -90,3 +92,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Spinner をトレースした |
+| 2026-12-03 | Atlassian と照合し、大きさごとの使う場面を足した |

@@ -4,7 +4,7 @@ nav: Inline edit
 lead: 読む表示と編集する表示を、同じページの上で切り替える。
 order: 1004
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -67,6 +67,18 @@ updated: 2026-12-02
 
 既定は読む表示から始まる。必要なら、はじめから編集する表示で出してよい。——Convention
 
+### ただの文字の欄なら、決まった形を使う
+
+その場で編集のほとんどは、ふつうの文字の入力欄で足りる。そのときは、推奨の設定が入った「その場で編集できる文字の欄」（inline editable textfield）を使う。自分で作った入力の部品を入れたいときだけ、その場で編集を組み立てる。——Convention
+
+### 高さを詰めた形がある
+
+その場で編集できる文字の欄は、上下の内側の余白を減らして、高さを詰められる（compact）。——Convention
+
+### 文字を大きくするときは、2つの表示をそろえる
+
+文字の入力欄では、文字を大きくしたり、行の高さを変えたりしてよい。見出しのような場所に置くときは、読む表示と編集する表示で、書体と箱の大きさが合っているか確かめる。——Convention
+
 ## 媒体ごとの違い
 
 ### Web・Wiki
@@ -88,7 +100,8 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Inline edit（Usage）](https://atlassian.design/components/inline-edit/usage)：使う場面、部分、アクセシビリティ、見た目をそろえる、キーボード
-- [Atlassian Design System — Inline edit（Examples）](https://atlassian.design/components/inline-edit/examples)：中に入れる部品、ボタンを外す場面、入力の誤り、必須の欄、はじめから編集
+- [Atlassian Design System — Inline edit（Examples）](https://atlassian.design/components/inline-edit/examples)：中に入れる部品、ボタンを外す場面、入力の誤り、必須の欄、はじめから編集、文字の大きさ
+- [Atlassian Design System — Inline editable text field（Examples）](https://atlassian.design/components/inline-edit/inline-editable-textfield/examples)：推奨の設定の文字の欄、高さを詰めた形
 - [WCAG 2.2 — 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html)：ラベルを付ける
 
 ## 変更履歴
@@ -96,3 +109,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Inline edit をトレースした |
+| 2026-12-03 | Atlassian と照合し、その場で編集できる文字の欄（inline editable textfield）、高さを詰めた形、文字を大きくするときの決まりを足した |

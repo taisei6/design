@@ -4,7 +4,7 @@ nav: Avatar
 lead: 人や、プロジェクトなどの実体を、小さな画像で表す。
 order: 201
 group: Images and icons
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -59,9 +59,23 @@ updated: 2026-12-02
 
 xsmall はいまは 16px の古い名前として残っている。新しく使うときは xxsmall にする。——Convention
 
+xsmall の名前は段階を踏んで変わる。いまの版では 16px は xxsmall、20px は仮の名前 `UNSAFE_xsmall` を使う。次の版で xsmall が 20px の正式な名前になり、その後 `UNSAFE_xsmall` はなくなる。ほかの部品（見出し、アイコン、スピナーなど）の xsmall は別物なので、いっしょに直さない。——Convention
+
 ### 使えない状態は避ける
 
 使えないアバターは不透明度 40% で描く。ただし、使えない UI は何が起きたかを伝えず、キーボードでもたどれない。なるべく作らない。——Convention
+
+### 文字と並べるときは Avatar item で包む
+
+名前や状態などの文字をアバターの横に並べるときは、アバター項目（Avatar item）で包む。文字は主（primary text）と副（secondary text）の2段にでき、両方を組み合わせてよい（名前とメールアドレスなど）。入りきらない文字は、既定で末尾を省く。ただし役に立つ文字は、なるべく省かない。——Convention
+
+### 読み込み中は Avatar skeleton を出す
+
+アバターの読み込み中は、同じ形（円、四角、六角形）と大きさの骨組み（Avatar skeleton）を出す。色は既定で親の文字色を受け継ぐ。指定もでき、濃さは標準（normal）と強め（strong）の2段。くわしくは [Skeleton](/design/components/skeleton/)。——Convention
+
+### 画像の代わりに中身を作れる
+
+画像の代わりに、文字やアイコンを入れた独自のアバターを作れる（Avatar content）。そのときも大きさなどアバターの決まりはそのまま効く。——Convention
 
 ### アクセシビリティ
 
@@ -99,6 +113,8 @@ xsmall はいまは 16px の古い名前として残っている。新しく使�
 
 - [Atlassian Design System — Avatar（Usage）](https://atlassian.design/components/avatar/usage)：形の使い分け、部位、アクセシビリティ
 - [Atlassian Design System — Avatar（Examples）](https://atlassian.design/components/avatar/examples)：状態と在席の種類、大きさと場面、使えない状態、ツールチップ
+- [Atlassian Design System — Avatar（Migration guide）](https://atlassian.design/components/avatar/migration-guide)：xsmall から xxsmall への移り変わり
+- [Atlassian Design System — Avatar item](https://atlassian.design/components/avatar/avatar-item/examples)、[Avatar content](https://atlassian.design/components/avatar/avatar-content/examples)、[Avatar skeleton](https://atlassian.design/components/avatar/avatar-skeleton/examples)：文字との並べ方、独自の中身、読み込み中
 - [@atlaskit/avatar 31.0.5](https://unpkg.com/@atlaskit/avatar@31.0.5/dist/es2019/avatar-sizes.js)：大きさと四角の角丸の値（`avatar-sizes.js`、`avatar-radius.js`）
 
 ## 変更履歴
@@ -106,3 +122,4 @@ xsmall はいまは 16px の古い名前として残っている。新しく使�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Avatar をトレースした |
+| 2026-12-03 | Atlassian と照合し、xsmall の名前の移り変わり、Avatar item・Avatar skeleton・Avatar content の決まりを足した |

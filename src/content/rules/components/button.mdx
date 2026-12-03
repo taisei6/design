@@ -1,10 +1,10 @@
 ---
 title: Button
-nav: Button
+nav: Overview
 lead: 押すと、その場で何かが起きる部品。保存する、送る、開くなどの動作に使う。
 order: 101
-group: Forms and inputs
-updated: 2026-12-02
+group: Forms and inputs/Button
+updated: 2026-12-03
 ---
 import Button from '../../../components/Button.astro';
 import Example from '../../../components/Example.astro';
@@ -130,6 +130,28 @@ Atlassian のボタンは、ふつう（32px）と詰めた形（24px）の2つ�
 
 ラベルが「…」で切れることは、できるだけ避ける。切れるときも、全文を読む手段を必ず用意する。——Convention
 
+狭い箱の中では、ボタンは折り返さずに末尾を「…」で切る。切るのは見た目だけなので、画面読み上げは全文を読む。——Convention
+
+### 形を変えたボタンを自作しない
+
+色や形を独自に変えるためのボタン（CustomThemeButton）は、Atlassian では非推奨である。独自のボタンが要るときは、基本の部品の [Pressable](/design/components/primitives/pressable/) で作る。アクセシビリティと見た目のそろい方を保ちやすい。——Convention
+
+### ボタンの仲間
+
+目的に合わせて、次の部品を使い分ける。——Convention
+
+| 部品 | 使う場面 |
+|---|---|
+| [Icon button](/design/components/button/icon-button/) | 場所が狭く、意味のはっきりしたアイコンで動作を示せるとき |
+| [Link button](/design/components/button/link-button/) | ボタンの形で、別のページや場所へ移るとき |
+| [Link icon button](/design/components/button/link-icon-button/) | アイコンだけのボタンの形で、別のページや場所へ移るとき |
+| [Split button](/design/components/button/split-button/) | はっきりした既定の動作が1つあり、似た動作を少し添えるとき |
+| [Filter button](/design/components/button/filter-button/) | 一覧や検索結果をしぼり込むとき。かかっている条件の数を出せる |
+| [Button group](/design/components/button/button-group/) | 関係の深いボタンを並べるとき |
+| [Button (legacy)](/design/components/button/button-legacy/) | 古いボタン。新しく使わない |
+
+ボタンは、フォーム（[Form](/design/components/form/)）、ダイアログ（[Modal dialog](/design/components/modal-dialog/)）、ドロップダウンメニュー（[Dropdown menu](/design/components/dropdown-menu/)）の中でよく使う。——Convention
+
 ### 寄せ方と並べ方
 
 主ボタンの位置は、ボタンのまとまりの寄せ方に合わせる。右寄せなら主ボタンを右に、左寄せなら主ボタンを左に置く。——Convention
@@ -181,7 +203,7 @@ Atlassian のボタンは、ふつう（32px）と詰めた形（24px）の2つ�
 ## 根拠と出典
 
 - [Atlassian Design System — Button（Usage）](https://atlassian.design/components/button/usage)：主ボタンは1つ、よい例・悪い例の見せ方、押せなくしない、ヒント、寄せ方、ラベルの書き方
-- [Atlassian Design System — Button（Examples）](https://atlassian.design/components/button/examples)：種類、状態、詰めた形、横いっぱい、アイコン、省略
+- [Atlassian Design System — Button（Examples）](https://atlassian.design/components/button/examples)：種類、状態、詰めた形、横いっぱい、アイコン、省略、CustomThemeButton の非推奨
 - `@atlaskit/button` 25.8.6 と `@atlaskit/tokens` 20.15.0：高さ、角の丸み、色の値
 - [Vercel Geist — Button](https://vercel.com/geist/button)：大きさ 32・36・40 と角の丸み
 - [Apple HIG — Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)：押せる範囲 44pt
@@ -194,3 +216,4 @@ Atlassian のボタンは、ふつう（32px）と詰めた形（24px）の2つ�
 | 2026-12-02 | 初版（ルールブックの型の見本として書いた） |
 | 2026-12-02 | 色を Atlassian の値にした（主ボタンは青、副ボタンは縁だけ） |
 | 2026-12-02 | Atlassian の Button をトレースして足した。部分、意味を持つ3種類、状態、押せなくしない、ヒント、詰めた形、横いっぱい、アイコン、省略、寄せ方、ラベルの書き方 |
+| 2026-12-03 | Atlassian と照合し、省略しても全文が読まれること、自作のボタンは Pressable で作ること、ボタンの仲間（下のページ）への案内を足した。Atlassian と同じく下にページを持つ形にした |

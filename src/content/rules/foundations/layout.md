@@ -51,7 +51,7 @@ updated: 2026-12-03
 | 狭い固定（fixed-narrow） | 864px | 記事、説明書など、読むことが主のページ |
 | 伸びる（fluid） | なし | 横に伸び続ける中身（かんばん、ホワイトボード） |
 
-固定の格子は、本文の領域の中央に置く。本文の領域が最大の幅より狭いときは、伸びる格子と同じに振る舞う。伸びる格子は控えめに使う。広い画面では行が長くなり、要素どうしの関係も崩れる。——Convention
+固定の格子は、本文の領域の中央に置く。本文の領域が最大の幅より狭いときは、伸びる格子と同じに振る舞う。狭い固定の格子では、見出しの帯などの一部の要素が格子からはみ出し、ページの幅いっぱいに広がってよい。伸びる格子は控えめに使う。広い画面では行が長くなり、要素どうしの関係も崩れる。——Convention
 
 構造のある中身を狭い格子に詰めない。読み物を広い格子に置かない。——Convention
 
@@ -68,30 +68,41 @@ updated: 2026-12-03
 
 画面を設計するときは、この表の大きさのうち2つ以上で確かめる。スマホ（xxs）は必ず入れる。——Convention
 
+この表は Atlassian の既定の値である。アプリによって違う値を使っていることがあるので、そのアプリの値を確かめる。区切りは、本文の領域の列・溝・余白だけでなく、ナビや横の板の寸法にも効く。それは配置の部品（Layout）の側で決める。——Convention
+
 ### 入れ物の中の格子は余白の段で作る
 
-入れ物の中に列を引きたいときも、考え方（列、溝、余白）は同じ。ただし値は本文の領域の格子を使わず、[Spacing](../spacing/) の段から選ぶ。——Convention
+入れ物の中に列を引きたいときも、考え方（列、溝、余白）は同じ。ただし値は本文の領域の格子を使わず、[Spacing](../spacing/) の段から選ぶ。Figma の格子の部品は本文の領域のためだけのものなので、入れ物の中では自分で配置の目安線（layout guide）を作る。——Convention
 
 ### 浮かぶものは格子の外
 
 ダイアログ、ツールチップ、メニューのように、ページの上に浮かぶものは格子にそろえない。——Convention
 
+### 格子の作り方（Figma とコード）
+
+Figma では、格子を配置の目安線（layout guide）で作る。コードでは、Box、Stack、Inline などの基本の部品（primitives）を組み合わせて同じ配置を作る。ナビや横の板など、本文の領域の外の配置は、配置の部品（Layout）で決める。——Convention
+
+Atlassian の Figma の配置の部品には、既定の格子が入っている。格子の種類は部品の設定で選び、区切りは見た目の設定の中の画面幅のメニューで選ぶ。格子や配置の部品の大きさを変えて区切りを替えない。つながった格子の設定がずれるため。配置の部品の外でも、Atlassian の土台のライブラリから格子を選ぶか、アプリの値で自分で作れば使える。格子の表示は Shift + G（Mac）、Control + G（Windows）で切り替える。——Convention
+
+### 格子に沿わせるのは自動の配置
+
+格子は、列にそろえるための目安線で、見た目の手がかりである。区切りが変わると組み変わる画面を Figma で作るときは、自動の配置（auto layout）で中身を列に沿わせる。位置を数値で固定したり、手で引きずって置いたりしない。手で置いた配置は、区切りが変わっても追いつかない。——Convention
+
 ### このルールブックの骨格
 
-このルールブックは、ヘッダー、左のナビ、本文の領域の3つでできている。本文の領域の中は、本文の列と目次の2列で、12列の格子は使っていない。読み物なので、本文の列の幅を `--layout-measure`（640px、16px の文字で約40字）までに抑えている。——Convention
+このルールブックは、ヘッダー、左のナビ、ページの頭、本文の領域でできている。寸法は atlassian.design の部品のページを測って合わせた（2026-12-03）。本文の領域の中は、本文の列と目次の2列で、12列の格子は使っていない。読み物なので、本文の列の幅は `--layout-measure`（640px、16px の文字で約40字）までに抑えている。Atlassian の本文の列（最大 756px）より狭い。——Convention
 
-<svg viewBox="0 0 1220 520" width="100%" role="img" aria-label="パソコンの幅でのルールブックの骨格。上にヘッダー、左にナビ、右の本文の領域に本文の列と目次" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1220" height="520" style="fill:var(--elevation-surface)"/><g style="fill:var(--elevation-surface-sunken)"><rect x="0" y="0" width="1220" height="64"/><rect x="0" y="64" width="260" height="456"/></g><g style="fill:var(--color-background-information)"><rect x="308" y="112" width="630" height="360"/><rect x="986" y="112" width="184" height="200"/></g><g style="stroke:var(--color-border-bold);stroke-width:1;fill:none"><line x1="0" y1="64" x2="1220" y2="64"/><line x1="260" y1="64" x2="260" y2="520"/></g><g style="fill:var(--color-text-subtle);font:400 18px var(--family-sans)"><text x="24" y="40">ヘッダー 高さ 64</text><text x="24" y="104">ナビ 260</text><text x="324" y="148">本文の列 最大 640</text><text x="1002" y="148">目次 184</text><text x="276" y="100">余白 48</text><text x="938" y="300">間 48</text><text x="1196" y="40" text-anchor="end">枠 最大 1220</text></g></svg>
+<svg viewBox="0 0 1440 560" width="100%" role="img" aria-label="1440px の幅でのルールブックの骨格。上にヘッダー、左にナビ、右にページの頭と、本文の列と目次" style="margin-top:var(--gap-text-to-figure);border:1px solid var(--color-border)"><rect x="0" y="0" width="1440" height="560" style="fill:var(--elevation-surface)"/><rect x="350" y="71" width="1090" height="200" style="fill:var(--elevation-surface-sunken)"/><g style="fill:var(--color-background-information)"><rect x="405" y="303" width="640" height="240"/><rect x="1201" y="303" width="184" height="160"/></g><g style="stroke:var(--color-border);stroke-width:1;fill:none"><line x1="0" y1="71" x2="1440" y2="71"/><line x1="350" y1="71" x2="350" y2="560"/></g><g style="fill:var(--color-text-subtle);font:400 18px var(--family-sans)"><text x="32" y="42">ヘッダー 高さ 71（70 ＋ 線 1）</text><text x="24" y="110">左ナビ 350</text><text x="421" y="140">ページの頭 最小の高さ 380</text><text x="421" y="339">本文の列 最大 640</text><text x="1217" y="339">目次 184</text><text x="421" y="300" dy="-8">本文の領域 最大 1028</text></g></svg>
 
 ### 画面幅ごとの変わり方（このルールブック）
 
 | 画面の幅 | 変わること |
 |---|---|
-| 1101px〜 | ナビ・本文の列・目次の3列。本文の領域の外側の余白は `--layout-gutter`（48px） |
-| 901〜1100px | 目次を隠す。ナビと本文の列の2列 |
-| 601〜900px | ナビを隠し、ヘッダーのボタンで開く。余白は `--layout-gutter-tablet`（40px） |
-| 〜600px | 左右の余白を `--layout-gutter-mobile`（24px）、上下を 32px にする |
+| 1024px〜 | 左ナビ・本文の列・目次の3列。本文の領域の左右の余白は `--layout-content-gutter`（24px） |
+| 768〜1023px | 左ナビを隠し、ヘッダーの左のボタンで開く。本文の列と目次の2列 |
+| 〜767px | 目次も隠す。左右の余白を 12px にし、題名を 36px（479px 以下は 32px）にする |
 
-区切りの値（600、900、1100px）は `src/layouts/Doc.astro` と `src/layouts/Base.astro` に直接書いてあり、tokens.css にはない。Atlassian の区切り（480、768、1024、1440、1768px）とも違う。合わせるかどうかは、まだ決めていない。——Draft
+区切りの値（768、1024px）は Atlassian と同じ。`src/layouts/Doc.astro` と `src/layouts/Base.astro` に直接書いてあり、tokens.css にはない。——Convention
 
 ## 媒体ごとの違い
 
@@ -101,7 +112,7 @@ updated: 2026-12-03
 
 ### スライド
 
-スライドの決まりは3層に分ける。このページに書くのは、どのスライドでも変えない数字（基礎）。組み方の判断（原則）と目指す水準（見本）は [Slides](../../patterns/slides/) に書く。——Convention
+スライドの決まりは3層に分ける。このページに書くのは、どのスライドでも変えない数字（基礎）。組み方の判断（原則）と目指す水準（見本）は [Slides](/design/tk/patterns/slides/) に書く。——Convention
 
 #### 12列×12行の格子
 
@@ -151,14 +162,13 @@ updated: 2026-12-03
 
 | 名前 | 値 | 使う所 |
 |---|---|---|
-| `--layout-frame` | 1220px | 枠の最大の幅 |
-| `--layout-header` | 64px | ヘッダーの高さ |
-| `--layout-nav` | 260px | 左のナビの幅 |
+| `--layout-header` | 71px | ヘッダーの高さ（下線を含む） |
+| `--layout-nav` | `clamp(240px, 350px, 50vw)` | 左のナビの幅 |
+| `--layout-content` | 1028px | ページの頭と本文の領域の最大の幅 |
+| `--layout-content-gutter` | 24px（`--space-6`）、767px 以下は 12px | 本文の領域の左右の余白 |
+| `--layout-band-min` | 380px | ページの頭の最小の高さ |
 | `--layout-measure` | 640px | 本文の列の最大の幅 |
 | `--layout-toc` | 184px | 目次の幅 |
-| `--layout-gutter` | 48px（`--space-12`） | 本文の領域の余白、本文の列と目次の間 |
-| `--layout-gutter-tablet` | 40px（`--space-10`） | 900px 以下の余白 |
-| `--layout-gutter-mobile` | 24px（`--space-6`） | 600px 以下の左右の余白 |
 
 Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」の表）と、格子の最大の幅（1296px、864px）は tokens.css にまだない。いまの媒体では12列の Web の格子を使っていない。
 
@@ -183,7 +193,9 @@ Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」�
 
 ## 根拠と出典
 
-- [Atlassian Design System — Grid](https://atlassian.design/foundations/grid)：本文の領域だけに引く12列、そろえるもの・そろえないもの、画面幅ごとの区切り、格子の3つの種類
+- [Atlassian Design System — Grid](https://atlassian.design/foundations/grid)：本文の領域だけに引く12列、そろえるもの・そろえないもの、画面幅ごとの区切り、格子の3つの種類、Figma とコードでの作り方、自動の配置
+- [Atlassian Design System — Layout](https://atlassian.design/components/navigation-system/layout)、[Primitives](https://atlassian.design/components/primitives/overview)：本文の領域の外の配置、コードで配置を作る部品
+- Figma のヘルプ：[Create layout guides](https://help.figma.com/hc/en-us/articles/360040450513-Create-layout-guides)、[Guide to auto layout](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout)：目安線と自動の配置
 - [Atlassian Design System — Spacing](https://atlassian.design/foundations/spacing)：8px を基本の段にした余白の尺度
 - このルールブックの実装：`public/tokens.css` の `--layout-*`、`src/layouts/Doc.astro`、`src/layouts/Base.astro`
 - スライドを作ったときのユーザーの判断（格子に全要素をそろえる、本文の上端と下端にそろえる、写真は格子を優先する、細長さの限度）
@@ -196,3 +208,5 @@ Atlassian の12列の格子の値（上の「画面幅ごとの切り替え」�
 | 2026-12-02 | スライドの縦の格子を決めた。見出し帯 y104〜208、本文 y240〜976 を6行 |
 | 2026-12-02 | Web の格子を加えた。Atlassian の Grid をトレースし、このルールブックの骨格の寸法を書いた |
 | 2026-12-03 | スライドの格子を組み直した。余白 124、12列（列 99、間 44）×12行（行 17、間 44）、本文 y268〜956。文字は行に乗せず、写真と図だけを行に合わせる。写真は区画に合わせて切り、細長さに限度を置く（「縦横比を保ち 5% 以内」は取り消し）。ページ番号は x1796・y988 |
+| 2026-12-03 | Atlassian と照合し、格子の作り方（Figma の目安線、コードの基本の部品）、Figma での格子の使い方、自動の配置、区切りの値がアプリで違いうること、狭い固定の格子からはみ出してよい要素、入れ物の中の目安線を足した |
+| 2026-12-03 | このルールブックの骨格を atlassian.design に合わせた寸法に書き直した（ヘッダー 71、ナビ 350、本文の領域 1028、区切り 768・1024） |

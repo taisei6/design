@@ -1,5 +1,5 @@
 ---
-// 前後のページ
+// 前後のページ（atlassian.design にはない、ルールブックだけの部品）。面の色・角・押したときの地は Atlassian の値にそろえる。
 interface Link { title: string; href: string }
 interface Props { prev?: Link; next?: Link }
 const { prev, next } = Astro.props;
@@ -20,10 +20,10 @@ const { prev, next } = Astro.props;
     padding: var(--space-4) var(--space-5);
     text-decoration: none;
   }
-  a:hover { background: var(--elevation-surface-sunken); }
-  small { display: block; font: var(--font-caption); color: var(--color-text-subtlest); }
+  a:hover { background: var(--elevation-surface-hovered); }
+  small { display: block; font: var(--font-body-small); color: var(--color-text-subtlest); margin-bottom: var(--space-1); }
   /* 前後のページは移動の部品なので、文中のリンクの色（青）にしない */
-  b { font-weight: 600; color: var(--color-text); }
+  b { font-weight: var(--font-weight-medium); color: var(--color-text); }
   .next { text-align: right; }
-  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
+  @media (max-width: 767px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }
 </style>

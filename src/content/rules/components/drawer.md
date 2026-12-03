@@ -4,7 +4,7 @@ nav: Drawer
 lead: 画面の横からすべり出る板。いまのページにいたまま、わきの作業をする。
 order: 801
 group: Overlays and layering
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 Atlassian はこの部品をやめる予定にしている。代わりにモーダルダイアログ（Modal dialog）を使うよう勧めている。新しいナビゲーションの骨格（Navigation system）とは組み合わせない。——Convention
@@ -39,13 +39,17 @@ Atlassian はこの部品をやめる予定にしている。代わりにモー�
 
 extended と full は、新しいページとの見分けがつきにくい。読む人が作業の中のどこにいるかを見失いやすい。大きな利点がないなら、新しいページか、モーダルでない板にする。——Convention
 
+### 部分を組み合わせて作れる
+
+ドロワーは、中身（DrawerContent）、横の帯（DrawerSidebar）、閉じるボタン（DrawerCloseButton）の部分に分かれている。要るものを組み合わせて、形を変えてよい。——Convention
+
 ### 閉じ方
 
 次の3つのどれでも閉じる。——Convention
 
 - ドロワーの「閉じる」か「戻る」を押す
 - キーボードの Esc を押す
-- 後ろの暗い幕（blanket）のどこかを押す
+- 後ろの暗い幕（[Blanket](/design/components/blanket/)）のどこかを押す
 
 ### アクセシビリティ
 
@@ -82,3 +86,4 @@ extended と full は、新しいページとの見分けがつきにくい。�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Drawer をトレースした |
+| 2026-12-03 | Atlassian と照合し、部分の組み合わせ（中身・横の帯・閉じるボタン）を足した。暗い幕を Blanket のページにつないだ |

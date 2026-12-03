@@ -4,7 +4,7 @@ title: Radius
 nav: Radius
 lead: 角の丸みの段と、使い分け。部品の役割ごとに段を決め、全体の丸みをそろえる。
 order: 14
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -21,6 +21,10 @@ updated: 2026-12-02
 
 完全な円（`--radius-full`）は、アバター、名前、人に関わる UI、絵文字のリアクションに使う。両端が丸い区切り線や、錠剤の形の部品にも使ってよい。——Convention
 
+### 角丸の段とフォーカスの角丸を組にする
+
+部品の角丸には、フォーカスの角丸を組にする。フォーカスの輪の角が部品の角とそろうと、いまどの部品が選ばれているかが見分けやすい。——Convention
+
 ### フォーカスの輪は、部品の角丸に 2 を足す
 
 フォーカスの輪は、部品の外枠から 2px 離して描く。輪の角丸は、部品の角丸より 2px 大きくする。こうすると、輪と部品の角が平行にそろう。——Convention
@@ -31,14 +35,14 @@ updated: 2026-12-02
 
 | Atlassian の名前 | 値 | 使う部品 | tokens.css |
 |---|---|---|---|
-| `radius.xsmall` | 2px | 小さな細部。バッジ（badge）、チェックボックス（checkbox）、アバターのラベル、キーボードショートカット | まだない |
+| `radius.xsmall` | 2px | 小さな細部。バッジ（badge）、チェックボックス（checkbox）、アバターのラベル、キーボードショートカット | `--radius-2` |
 | `radius.small` | 4px | 補助の部品。ラベル、ロゼンジ（lozenge）、時刻、タグ（tag）、日付、ツールチップ（tooltip）の箱、表の中の画像、小さいボタン | `--radius-4` |
 | `radius.medium` | 6px | 押せる部品。ボタン（button）、入力欄、複数行の入力欄、選択欄（select）、ナビの項目、スマートリンク（smart link） | `--radius-6` |
 | `radius.large` | 8px | 入れ物。カード、ページの中の入れ物、浮く UI、ドロップダウンメニュー（dropdown menu） | `--radius-8` |
 | `radius.xlarge` | 12px | 大きな入れ物。ページ全体の入れ物、大きな入れ物、モーダル（modal）、かんばんの列、表 | `--radius-12` |
-| `radius.xxlarge` | 16px | 動画プレーヤーの入れ物 | まだない |
+| `radius.xxlarge` | 16px | 動画プレーヤーの入れ物 | `--radius-16` |
 | `radius.full` | 999px | 円。アバター（avatar）、名前、人に関わる UI、絵文字のリアクション | `--radius-full` |
-| `radius.tile` | 25%（計算） | タイル（tile）の部品だけ | まだない |
+| `radius.tile` | 25%（計算） | タイル（tile）の部品だけ | `--radius-tile` |
 
 Atlassian は、値は変わることがあり、目安として見るようにと書いている。値ではなく名前で選ぶ。——Convention
 
@@ -106,3 +110,4 @@ Web と同じ段を使う。——Draft
 |---|---|
 | 2026-12-02 | スライドの角丸を 8 にした |
 | 2026-12-02 | Web の部分を書いた。Atlassian の Radius をトレースした |
+| 2026-12-03 | Atlassian と照合し、角丸とフォーカスの角丸を組にする理由を足した。段の一覧の tokens.css の欄を、いまある名前（`--radius-2`、`--radius-16`、`--radius-tile`）に直した |

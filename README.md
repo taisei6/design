@@ -14,14 +14,17 @@ https://taisei6.github.io/design/
 
 ## 章
 
+章立ては Atlassian Design System（atlassian.design）の左ナビと同じにしている。Atlassian にない私たちの決まりは、最後の章「TK additions」にまとめた。
+
 | 章 | 中身 |
 |---|---|
-| はじめに | 考え方、根拠の印、使い方 |
-| 構造 | 分類、ページの種類、導線 |
-| 基礎 | レイアウト、文字、余白、線と面、色、図、書き方 |
-| 部品 | 移動・内容を見せる・操作のための部品 |
-| 型 | 探す、読み進める、現在地を知る、書く |
-| 図鑑 | 好きなデザインを観点ごとに集め、測った値と学んだことを残す |
+| Get started | デザインシステムの始め方（Atlassian のトレース） |
+| Foundations | 色、文字、余白、格子などの土台（Atlassian のトレース。各ページに私たちの媒体の値） |
+| Components | 部品。Primitives、Libraries、Tooling、Deprecated も含む（Atlassian のトレース） |
+| Rovo UI | AI の画面の決まり（Atlassian のトレース） |
+| Tools | AMP Patterns（人とエージェントが一緒に働く型） |
+| Release phases | 部品の成熟の段階 |
+| TK additions | 読み方（How to use）、根拠の印、考え方、構造、型（スライドの組み方など）、図、チャットの返信、図鑑 |
 
 ## ページの読み方
 

@@ -1,8 +1,10 @@
 /* 全体の土台。値は public/tokens.css の「役割」の段だけを使う。 */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 骨格の寸法（--layout-*）は tokens.css にある（2026-12-03 に移した） */
 html { -webkit-text-size-adjust: 100%; color-scheme: light; scroll-padding-top: calc(var(--layout-header) + var(--space-6)); }
-body { background: var(--elevation-surface-sunken); color: var(--color-text); font: var(--font-body); }
+body { background: var(--elevation-surface); color: var(--color-text); font: var(--font-body); }
 a { color: inherit; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -38,6 +40,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose table { width: 100%; border-collapse: collapse; font: var(--font-ui); margin-top: var(--gap-text-to-figure); }
 .prose th { text-align: left; font-weight: 600; color: var(--color-text-subtle); padding: 10px var(--space-2); border-bottom: 2px solid var(--color-border); }
 .prose td { padding: 14px var(--space-2); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+/* 767px 以下で表が画面より広いときは、ページではなく表の中を横に動かす（Atlassian の Dynamic table と同じ考え方） */
+@media (max-width: 767px) { .prose table { display: block; overflow-x: auto; } }
 
 /* 見本・図はまわりより少し離す */
 .prose .figure-gap { margin-top: var(--gap-text-to-figure); }

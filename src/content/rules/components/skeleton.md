@@ -4,7 +4,7 @@ nav: Skeleton
 lead: 中身を読み込んでいる間、中身の代わりに置いて場所を取っておく。
 order: 502
 group: Loading
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -30,6 +30,12 @@ updated: 2026-12-02
 中身の準備ができたら、すぐに仮の形を外す。進み具合や終わったことを伝える必要があるときは、[Progress bar](../progress-bar/) や [Spinner](../spinner/) を使う。——Convention
 
 ## 詳細
+
+### 形は幅、高さ、角の丸みで作る
+
+仮の形は、幅、高さ、角の丸みを指定して、来る中身の形に合わせる。光の流れは付けるか外すかを選べる。——Convention
+
+部品によっては、決まった大きさの仮の形が用意されている。アバターには Avatar skeleton（[Avatar](/design/components/avatar/)）、タイルには TileSkeleton（[Tile](/design/components/tile/)）、横の面には見出しや本体ごとの仮の形（[Panel](/design/components/panel/)）。あるものはそれを使う。——Convention
 
 ### 光の流れは2色の間を行き来する
 
@@ -60,7 +66,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Skeleton（Usage）](https://atlassian.design/components/skeleton/usage)：大きさと形、光の流れを使う場面、色、外す時
-- [Atlassian Design System — Skeleton（Examples）](https://atlassian.design/components/skeleton/examples)：光の流れの色の変え方
+- [Atlassian Design System — Skeleton（Examples）](https://atlassian.design/components/skeleton/examples)：形の作り方、光の流れの有無、光の流れの色の変え方
 - Atlassian の `@atlaskit/skeleton` 4.4.4（`ui/index.compiled.css`）：色と動き
 - `@atlaskit/tokens` 20.15.0（`atlassian-light.js`、`atlassian-dark.js`）：色の値
 
@@ -69,3 +75,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Skeleton をトレースした |
+| 2026-12-03 | Atlassian と照合し、形の作り方と、部品ごとの仮の形を足した |

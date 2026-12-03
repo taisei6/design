@@ -1,9 +1,10 @@
 ---
+group: Color
 title: Color
-nav: Color
+nav: Overview
 lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System をそのまま使う。
 order: 6
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -48,13 +49,17 @@ updated: 2026-12-02
 
 意味のある場面で accent を使わない。accent はほかの accent と入れ替えても意味が変わらない色。——Convention
 
+accent の色は、灰、赤、緑、青、黄、橙、ティール（teal）、紫、マゼンタ（magenta）、ライム（lime）の10色ある。使い方は [Accents](/design/foundations/color/accents/) に書く。——Convention
+
+状況に合った役割を選ぶ。ボタンなら、主の操作、副の操作、注意の操作、危険な操作を、役割で見分けられるようにする。——Convention
+
 ### 表にない2つの役割
 
 Atlassian には、上の表のほかに2つの役割がある。反転（inverse）は、濃い地（`bold` の地）の上に置く文字・線・アイコンに使う。入力（input）は、入力欄に使う。——Convention
 
 ### 色は3つの種類でできている
 
-色の段階（パレット）は3つの種類に分かれる。彩度のある色（青、緑、赤など）は、意味を持たせたり、目立たせたりするのに使う。無彩色（neutral）は、地、文字、形のほとんどに使い、ふつうは意味を持たない（使えないことを示す程度）。透明の色（alpha、tokens.css の `--neutral-*a`）は、下の地の色が透けるので、どの地や面の上でもなじむ。無彩色には、明るいとき用とダーク用の別々の段階がある。——Convention
+色の段階（パレット）は3つの種類に分かれる。彩度のある色（青、緑、赤など）は、意味を持たせたり、目立たせたりするのに使う。無彩色（neutral）は、地、文字、形のほとんどに使い、ふつうは意味を持たない（使えないことを示す程度）。透明の色（alpha、tokens.css の `--neutral-*a`）は、下の地の色が透けるので、どの地や面の上でもなじむ。無彩色には、明るいとき用とダーク用の別々の段階がある。役割の名前を使わずに色の値が要るときは、[Color palette](/design/foundations/color/color-palette/) の値を見る。——Convention
 
 ### 名前は「色・どこに・役割・強さ・状態」の順
 
@@ -76,35 +81,9 @@ Atlassian には、上の表のほかに2つの役割がある。反転（invers
 
 アイコンには hovered・pressed の色がない。アイコンの状態は、後ろに薄い無彩色の地（`--color-background-neutral-subtle-hovered`、`--color-background-neutral-subtle-pressed`）を敷いて示す。——Convention
 
-### accent の強さと組み合わせ
+### accent の使い方は下のページに
 
-accent の地は4段（`subtlest`、`subtler`、`subtle`、`bolder`）、文字とアイコンは2段（ふつう、`bolder`）ある。地と文字は、次の組み合わせなら明るさの差が足りる。——Convention
-
-| 地 | 上に置ける文字・アイコン |
-|---|---|
-| `subtlest`、`subtler` | ふつう、`bolder` |
-| `subtle` | `bolder` |
-| `bolder` | 反転（`inverse`） |
-
-この組み合わせから外れるときは、明るさの差を自分で確かめる。——Standard
-
-### accent は同じ色どうしで組む
-
-accent の地に置く文字、アイコン、線は、地と同じ色の仲間から選ぶ。たとえば紫の地に緑の文字を置かない。色が混ざると、まとまりが崩れる。——Convention
-
-### 薄い accent の地には縁を付ける
-
-薄い accent の地（`subtler` など）で 3:1 の差が要るときは、同じ色の accent の線（`color.border.accent.*`）で縁を付ける。濃い地（`bolder`）は、それだけで差が足りる。グラフには accent ではなく、グラフ用の色（[Figures](../figures/)）を使う。——Convention
-
-### 黄色の accent は避ける
-
-黄色の accent は、文字やアイコンにすると差を出すために茶色に近くなる。黄色の代わりに橙などを使う。——Convention
-
-文中のハイライトの黄色（上の「文中のハイライト」）は地にだけ使い、文字はふつうの色のままなので、この決まりの対象にしない。——Draft
-
-### 色を言葉で呼ぶときは強さで呼ぶ
-
-色を選ぶ部品などで色に名前を付けるときは、「明るい青」「暗い青」ではなく、「薄い青」「濃い青」のように強さで呼ぶ（Atlassian の subtlest、subtler、subtle、bold）。明るいとダークで見え方が逆になり、「明るい・暗い」はどちらかで間違いになるため。名前は、色の見本だけでなく文字でも示す。——Convention
+accent の強さの段と組み合わせ、同じ色どうしで組むこと、薄い地に縁を付けること、黄色を避けることは [Accents](/design/foundations/color/accents/) に書く。色を選ぶ部品で色をどう呼ぶかは [Color picker swatches](/design/foundations/color/color-picker-swatches/) に書く。——Convention
 
 ### 強調する語
 
@@ -124,7 +103,16 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 
 ### ダークモード
 
-ダークの値は tokens.css の `:root[data-color-mode="dark"]` にある。使う側が `<html data-color-mode="dark">` を付けたときだけ切り替わる。役割の名前で色を選んでいれば、部品は書き直さなくてよい。ただし、明るいときに読めた組み合わせがダークでも読めるとは限らないので、両方で確かめる。——Convention
+ダークの値は tokens.css の `:root[data-color-mode="dark"]` にある。使う側が `<html data-color-mode="dark">` を付けたときだけ切り替わる。役割の名前で色を選んでいれば、部品は書き直さなくてよい。明るい値とダークの値の対応は [Color palette](/design/foundations/color/color-palette/) の「ダークの色の選び方」にある。ただし、明るいときに読めた組み合わせがダークでも読めるとは限らないので、両方で確かめる。——Convention
+
+### 下のページ
+
+| ページ | 書くこと |
+|---|---|
+| [Accents](/design/foundations/color/accents/) | 意味のない色（accent）の使い方 |
+| [Color palette](/design/foundations/color/color-palette/) | 素の色の値と、ダークの色の選び方 |
+| [Color picker swatches](/design/foundations/color/color-picker-swatches/) | 色を選ぶ部品に並べる色と、その呼び方 |
+| [Data visualization](/design/foundations/color/data-visualization-color/) | グラフの色 |
 
 ## 媒体ごとの違い
 
@@ -134,7 +122,7 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 
 ### スライド
 
-青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](../figures/) に従う。——Draft
+青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
 
 流れ図の要の箱と予定表の到達点は、薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
 
@@ -176,8 +164,8 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 ## 根拠と出典
 
 - [Atlassian Design System — Color](https://atlassian.design/foundations/color)：役割、無彩色を先に、選択中とフォーカスを分ける、コントラスト、色の3つの種類、名前の付け方、強さ、反転、操作の状態
-- [Atlassian Design System — Accents](https://atlassian.design/foundations/color/accents)：意味のない色の使い方、強さと組み合わせ、黄色を避ける、縁、同じ色どうし
-- [Atlassian Design System — Color picker swatches](https://atlassian.design/foundations/color/color-picker-swatches)：色を強さの言葉で呼ぶ
+- [Atlassian Design System — Accents](https://atlassian.design/foundations/color/accents)：accent の10色（詳しくは [Accents](/design/foundations/color/accents/)）
+- [Atlassian Design System — Color picker swatches](https://atlassian.design/foundations/color/color-picker-swatches)：色を強さの言葉で呼ぶ（詳しくは [Color picker swatches](/design/foundations/color/color-picker-swatches/)）
 - [Atlassian Design System — Design tokens](https://atlassian.design/foundations/tokens/design-tokens)：値ではなく意味で選ぶ
 - [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値
 - [WCAG 2.2 — 1.4.1 Use of Color、1.4.3 Contrast、1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/)：色だけに頼らない、明るさの差
@@ -189,3 +177,4 @@ accent の地に置く文字、アイコン、線は、地と同じ色の仲間�
 | 2026-12-02 | 初版。Atlassian Design System の色をそのまま使うことにした |
 | 2026-12-02 | 強調の語、まとまりの地、ハイライト、ダークモードを加えた |
 | 2026-12-02 | Atlassian の Color とその下のページから、まだ書いていなかった決まりを加えた（色の種類、名前の読み方、強さ、反転、操作の状態、accent の組み合わせ、色の呼び方） |
+| 2026-12-03 | Atlassian と照合し、accent の10色、役割を状況で選ぶこと、下のページへの案内を足した。accent の細かい決まりは [Accents](/design/foundations/color/accents/)、色の呼び方は [Color picker swatches](/design/foundations/color/color-picker-swatches/) へ移した（中身は変えていない） |

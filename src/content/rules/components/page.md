@@ -4,10 +4,10 @@ nav: Page
 lead: 1つの画面全体を包み、格子と列で区画に分ける。
 order: 401
 group: Layout and structure
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
-Atlassian はこの部品を廃止する予定で、使い方（Usage）のページを置いていない。代わりに Page layout を勧めているが、その Page layout もすでに非推奨で、いまの後継は[ナビゲーションの骨格（Navigation system）](../navigation-system/)。このページには、見本（Examples）と部品の値から読み取れることだけを書く。
+Atlassian はこの部品を廃止する予定で、使い方（Usage）のページを置いていない。代わりに [Page layout](/design/components/page-layout/) を勧めているが、その Page layout もすでに非推奨で、いまの後継は[ナビゲーションの骨格（Navigation system）](../navigation-system/)。このページには、見本（Examples）と部品の値から読み取れることだけを書く。
 
 ## よい使い方
 
@@ -68,3 +68,4 @@ Atlassian はこの部品を廃止する予定で、使い方（Usage）のペ�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Page をトレースした |
 | 2026-12-03 | 後継の案内を Navigation system に直した（Page layout も非推奨になっていた） |
+| 2026-12-03 | 非推奨の Page layout のページへのリンクを足した |

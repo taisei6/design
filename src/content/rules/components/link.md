@@ -66,13 +66,15 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 - 同じページの中で、同じリンクの文字をくり返さない。——Convention
 - ダウンロードになるリンクは、そう書く。何が落ちてくるかと、ファイルの形式と大きさも書く。——Convention
 - 要らないリンクを置かない。リンクが多いと、大事なことが埋もれる。——Convention
-- 文の中では、行き先をはっきりさせるのに要る言葉だけにリンクを張る。文全体には張らない。動詞は、行き先をより正しく表すときだけ含める（例：「Jira に登録する」の「Jira」だけに張ると、登録のページだとわからない）。——Convention
+- 文の中では、行き先をはっきりさせるのに要る言葉だけにリンクを張る。文全体には張らない。短い句に張るほうが、語順の違うほかの言葉に訳すときにも扱いやすい。動詞は、行き先をより正しく表すときだけ含める（例：「Jira に登録する」の「Jira」だけに張ると、登録のページだとわからない）。——Convention
 - 単独で置くリンク（ナビの項目など）は、句全体に張り、句読点を付けない。ボタンのラベルと同じ書き方にする。——Convention
 
 ### ほかの部品との使い分け
 
 - ボタンの形をしたリンクが要るときは、リンクボタン（link button）を使う。——Convention
-- カードのように、文字でないものをリンクにするときは、リンクの部品ではなく土台の要素（anchor）を使う。——Convention
+- カードのように、文字でないものをリンクにするときは、リンクの部品ではなく土台の要素（anchor）を使う。決まった種類のほかに見た目を変えたいときも、土台の要素で組み、アクセシビリティの決まりを守る。——Convention
+- ナビの項目には、リンクではなく、ナビの骨格（[Navigation system](/design/components/navigation-system/)）のボタンや、メニューのリンクの項目（[Menu](/design/components/menu/)）を使う。——Convention
+- 人が編集できる中身（文書の本文など）に置くリンクには、スマートリンク（smart link）を使う。——Convention
 
 ## 媒体ごとの違い
 
@@ -116,7 +118,8 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 
 ## 根拠と出典
 
-- [Atlassian Design System — Link（Usage）](https://atlassian.design/components/link/usage)：使い方、アクセシビリティ、言葉の書き方
+- [Atlassian Design System — Link（Usage）](https://atlassian.design/components/link/usage)：使い方、アクセシビリティ、言葉の書き方、関係する部品
+- [Atlassian Design System — Link（Migration guide）](https://atlassian.design/components/link/migration-guide)：決まった見た目のほかは anchor で組む
 - [Atlassian Design System — Link（Examples）](https://atlassian.design/components/link/examples)：種類（ふつう・控えめ・反転・訪問済み）、新しい窓の印
 - Atlassian の `@atlaskit/link` 5.1.8：各状態の色
 - [WCAG 2.2 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)：色だけで伝えない
@@ -128,3 +131,4 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Link をトレースした。ルールブックと Wiki の今の形との違いを書いた |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
+| 2026-12-03 | Atlassian と照合し、ナビの項目と編集できる中身でのリンクの使い分け、見た目を変えるときは anchor で組むこと、短い句に張る理由を足した |

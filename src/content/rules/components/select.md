@@ -4,7 +4,7 @@ nav: Select
 lead: 一覧から1つ、または複数を選ばせる入力の部品。
 order: 111
 group: Forms and inputs
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -45,7 +45,28 @@ updated: 2026-12-02
 
 ### 消すボタンはタブで止めない
 
-中身を消すボタンは、タブキーの移動順に入れない。キーボードの人は Delete キーで消す。欄ごとにタブで止まる場所が増えず、打つ回数も減る。消すボタンはマウスや指で押すためのものである。——Convention
+中身を消すボタンは、タブキーの移動順に入れない。キーボードの人は Delete キーで消し、Ctrl+A で全部選ぶ。欄ごとにタブで止まる場所が増えず、打つ回数も減る。タブで止まると、障害のあるさまざまな人を混乱させ、キーボードを使う見える人にも面倒になる。消すボタンはマウスや指で押すためのものである。——Convention
+
+1つだけを選ぶ形でも、消せるようにできる。そのときは Backspace キーか Delete キーで選択を外す。消すボタンは、選んだものがないとき、押せないとき、読み込み中には出ない。——Convention
+
+### 読み込み中
+
+選択肢を外から読み込んでいる間は、欄の右の印の並びに、読み込み中の印を出す。——Convention
+
+### 選択欄の種類
+
+Atlassian は、目的ごとに次の形を用意している。——Convention
+
+| 種類 | 使う場面 |
+|---|---|
+| ふつう（single select、multi select） | 決まった一覧から、1つ、または複数を選ぶ |
+| 外から読み込む（async select） | 選択肢を、打った言葉に合わせて外から読み込む |
+| 新しく作れる（creatable select） | 一覧にない選択肢を、その場で作れる |
+| 外から読み込み、新しく作れる（async creatable select） | 上の2つを合わせたもの |
+| チェックボックスの形（checkbox select） | 選択肢をチェックボックスで見せ、一度に複数を選ぶ |
+| ラジオボタンの形（radio select） | 選択肢をラジオボタンで見せ、1つだけ選ぶ。複数を選ぶなら複数の形かチェックボックスの形にする |
+| 国（country select） | 国の一覧から1つ選ぶ |
+| ポップアップ（popup select） | 開くボタンを置く場所が狭いときに、ボタンから一覧を開き、しぼり込みながら選ぶ。検索欄を隠したり、チェックボックスで複数を選ばせたりできる |
 
 ### 見た目は2つ
 
@@ -87,7 +108,9 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Select（Usage）](https://atlassian.design/components/select/usage)：使う場面、部分、ラベル、消すボタン、まとまり、並べ方、言葉
-- [Atlassian Design System — Select（Examples）](https://atlassian.design/components/select/examples)：1つ・複数、まとまり、見た目、消すボタン
+- [Atlassian Design System — Select（Examples）](https://atlassian.design/components/select/examples)：1つ・複数、まとまり、見た目、消すボタン、読み込み中
+- Atlassian Design System — Select の下のページ：[Async creatable select](https://atlassian.design/components/select/async-creatable-select/examples)、[Async select](https://atlassian.design/components/select/async-select/examples)、[Checkbox select](https://atlassian.design/components/select/checkbox-select/examples)、[Country select](https://atlassian.design/components/select/country-select/examples)、[Creatable select](https://atlassian.design/components/select/creatable-select/examples)、[Popup select](https://atlassian.design/components/select/popup-select/examples)、[Radio select](https://atlassian.design/components/select/radio-select/examples)：選択欄の種類
+- [Atlassian Design System — Select（Migration guide）](https://atlassian.design/components/select/migration-guide)と[Testing](https://atlassian.design/components/select/testing)：開発用（見た目の変え方の移行、テストでの要素の見つけ方）。決まりの違いはない
 - [Atlassian Design System — Elevation](https://atlassian.design/foundations/elevation)：重なる面と影は組で使う
 - `@atlaskit/select` と `@atlaskit/tokens` 20.15.0：値
 
@@ -96,3 +119,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Select をトレースした |
+| 2026-12-03 | Atlassian と照合し、Ctrl+A と消すボタンが出ないとき、1つの形でも消せること、読み込み中、選択欄の種類（下のページ）を足した |

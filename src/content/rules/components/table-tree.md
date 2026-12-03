@@ -4,7 +4,7 @@ nav: Table tree
 lead: 開いたり閉じたりできる行で、入れ子になった情報を見せる。
 order: 1006
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -31,7 +31,7 @@ updated: 2026-12-02
 
 ### 開く・閉じるボタンに、どの行かがわかる名前を付ける
 
-行ごとの開く・閉じるボタン（chevron）には、その行がどれかがわかる名前を付ける。できるだけ、最初の列を、行を見分けられる目に見える列にする。最初の列が空だったり操作だけだったりするときは、どの列で行を見分けるかを指定する。——Standard
+行ごとの開く・閉じるボタン（chevron）には、その行がどれかがわかる名前を付ける。できるだけ、最初の列を、行を見分けられる目に見える列にする。最初の列が空だったり操作だけだったりするときは、どの列で行を見分けるかを指定する。指定しないと、名前は「開く〈行の ID〉」の形になる。そのときは、開ける行すべての ID を、空でない、人が読める言葉にする。——Standard
 
 ### 表にも名前を付ける
 
@@ -39,7 +39,11 @@ updated: 2026-12-02
 
 ### 行のどこを押しても開けるのは、行に操作がないときだけ
 
-既定では、開く・閉じるボタンでだけ行が開く。行のどこを押しても開くようにしてよいのは、行の中にボタンやメニューなどの操作がないときだけ。——Convention
+既定では、開く・閉じるボタンでだけ行が開く。行のどこを押しても開くようにしてよいのは、行の中にボタンやメニューなどの操作がないときだけ。操作があると、それを押したときに、操作の働きと一緒に行も思いがけず開いたり閉じたりする。——Convention
+
+### はじめから開いておく行を決めてよい
+
+既定では行は閉じている。はじめから開いておく行を決めてよい。——Convention
 
 ### 読み込み中と空のとき
 
@@ -80,7 +84,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Table tree（Usage）](https://atlassian.design/components/table-tree/usage)：使う場面、アクセシビリティ、開き方、使い分け
-- [Atlassian Design System — Table tree（Examples）](https://atlassian.design/components/table-tree/examples)：読み込み中、空のとき
+- [Atlassian Design System — Table tree（Examples）](https://atlassian.design/components/table-tree/examples)：読み込み中、空のとき、はじめから開く行、行を押して開くときの注意、開く・閉じるボタンの名前
 - Atlassian の `@atlaskit/table-tree` 13.3.8（`components/*.compiled.css`）：文字、余白、線
 - [WCAG 2.2 — 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)：表の構造
 
@@ -89,3 +93,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Table tree をトレースした |
+| 2026-12-03 | Atlassian と照合し、開く・閉じるボタンの名前の既定の形、はじめから開く行、行を押して開くと困る理由を足した |

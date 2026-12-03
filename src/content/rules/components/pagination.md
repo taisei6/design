@@ -4,7 +4,7 @@ nav: Pagination
 lead: 多すぎる結果を、いくつかのページに分けて、ページの間を行き来できるようにする。
 order: 705
 group: Navigation
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -46,6 +46,14 @@ updated: 2026-12-02
 
 各ページ番号は、結果をすばやく行き来するためのボタン（控えめな形）である。いまのページの番号は、選んでいる状態の見た目にする。——Convention
 
+### はじめに選ぶページを決めてよい
+
+開いたときに選んでおくページは、1ページ目でなくてもよい。決めた番号のページを選んだ状態で出せる。——Convention
+
+### 関係する部品
+
+ページ送りは、たいてい表と一緒に使う。表の中での使い方は [Dynamic table](/design/components/dynamic-table/) の例を見る。——Convention
+
 ### アクセシビリティ
 
 - ページ送り全体と、前へ・次へ・各番号に、支援技術向けの名前（`aria-label`）を付ける。日本語のサイトなら名前も日本語にする。——Convention
@@ -80,7 +88,7 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Pagination（Usage）](https://atlassian.design/components/pagination/usage)：使う場面、部品、見せる数、省略の動き
-- [Atlassian Design System — Pagination（Examples）](https://atlassian.design/components/pagination/examples)：省略と二重の省略
+- [Atlassian Design System — Pagination（Examples）](https://atlassian.design/components/pagination/examples)：省略と二重の省略、はじめに選ぶページ
 - Atlassian の `@atlaskit/pagination` 17.3.6：番号は控えめな形のボタン、見せる数の既定
 - Atlassian の `@atlaskit/button`（standard-button）：選んでいる状態の地・文字・縁
 
@@ -89,3 +97,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Pagination をトレースした |
+| 2026-12-03 | Atlassian と照合し、はじめに選ぶページと、表（Dynamic table）との関係を足した |

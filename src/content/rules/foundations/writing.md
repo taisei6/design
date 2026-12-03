@@ -5,20 +5,20 @@ title: Content
 nav: Overview
 lead: 原稿の書き方と、情報の階層。言葉の細かい決まりは、下の5つのページで決める。
 order: 3.0
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
-言葉は、ページやスライドの中身そのものだ。見た目をいくら整えても、言葉がわかりにくければ伝わらない。だから、言葉にも決まりを置き、どのページでも同じ書き方にそろえる。
+言葉は、ページやスライドの中身そのものだ。見た目をいくら整えても、言葉がわかりにくければ伝わらない。だから、言葉にも決まりを置き、どのページでも明快に、簡潔に、同じ書き方にそろえる。
 
 このページには、すべての媒体で効く2つの土台を置く。情報の階層（何をどの順で並べるか）と、原稿の書き方（1文1文をどう書くか）だ。細かい決まりは、次のページで決める。
 
 | ページ | 決めること |
 |---|---|
-| [包摂的な書き方（Inclusive writing）](inclusive-writing/) | だれも置いていかない言葉、人の表し方 |
-| [言葉と文法（Language and grammar）](language-and-grammar/) | 書式、文法、約物（句読点や記号） |
-| [声と調子（Voice and tone）](voice-and-tone/) | どんな人柄で話すか、場面でどう変えるか |
-| [日付と時刻（Date and time）](date-and-time/) | 日付と時刻の書き方 |
-| [知らせの設計（Designing messages）](designing-messages/) | 知らせの種類と、使う部品の選び方 |
+| [Inclusive language](inclusive-writing/) | だれも置いていかない言葉、人の表し方。包摂的な設計の原則と手法 |
+| [Style, grammar, and punctuation](language-and-grammar/) | 書式、文法、約物（句読点や記号）。明快で、そろっていて、翻訳しやすい文にする |
+| [Voice and tone](voice-and-tone/) | どんな人柄で話すか、場面でどう変えるか |
+| [Date and time](date-and-time/) | 日付と時刻の書き方。読む人の地域に合わせ、いつも同じ形にする |
+| [Designing messages](designing-messages/) | 成功、エラーなどの知らせの種類と、使う部品、色、アイコンの選び方 |
 
 ## よい使い方
 
@@ -98,7 +98,7 @@ JTF日本語標準スタイルガイドの慣習に従う。——Convention
 
 ## 根拠と出典
 
-- [Atlassian Design System — Content](https://atlassian.design/foundations/content)：言葉のまとまりの章立て（5つの下のページ）
+- [Atlassian Design System — Content](https://atlassian.design/foundations/content)：明快で簡潔な、そろった言葉にする。言葉のまとまりの章立て（5つの下のページとそれぞれの役割）
 - 共通デザインガイドライン（`~/Projects/_ai-principles/design-guidelines.md`）「1. 文字」の「原稿の書き方」と「4. 情報の階層」。ユーザーが決めた内容
 - 行動原則 第二項（伝え方と理解への配慮）
 - [W3C「日本語組版処理の要件」（JLReq）](https://www.w3.org/TR/jlreq/?lang=ja)
@@ -111,3 +111,4 @@ JTF日本語標準スタイルガイドの慣習に従う。——Convention
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。共通デザインガイドラインの「原稿の書き方」と「情報の階層」を移し、Atlassian の Content の章立てをトレースした |
+| 2026-12-03 | Atlassian と照合し、下のページの名前を Atlassian の名前にそろえ、それぞれの役割の説明を足した |

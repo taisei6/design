@@ -4,7 +4,7 @@ nav: Modal dialog
 lead: ページの上に層を重ねて、いますぐ応じてほしい作業を出す。
 order: 605
 group: Messaging
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import Pair from '../../../components/Pair.astro';
 import DoDont from '../../../components/DoDont.astro';
@@ -76,6 +76,8 @@ import DoDont from '../../../components/DoDont.astro';
 
 幅は4つの名前から選ぶ。既定は中。画面いっぱいに広げる形（full screen）もある。その形でも、閉じるボタン付きの見出しを必ず置く。——Convention
 
+画面いっぱいの形は、外部のアプリを組み込むためのもの。ほかの用途には使わない。——Convention
+
 | 名前 | 幅 |
 |---|---|
 | 小（small） | 400px |
@@ -88,6 +90,13 @@ import DoDont from '../../../components/DoDont.astro';
 ### 高さは中身で決まる
 
 高さは中身で決まる。一定の高さを超えたら、本文だけがスクロールし、見出しと足元は動かない。ダイアログが開いている間、下のページはスクロールさせない。——Convention
+
+スクロールする場所は2つから選べる。ダイアログの本文の中か、画面全体（ダイアログごと動く）か。どちらでも、下のページは動かない。——Convention
+
+### 中に入れる部品の注意
+
+- 足元のボタンで送信するときは、本文と足元をまとめて1つのフォーム（form）にする。——Convention
+- 選択（select）の一覧は、ダイアログの枠の外まで重ねて出す。枠の中に閉じ込めると、一覧が開かないように見える。——Convention
 
 ### 閉じ方
 
@@ -130,7 +139,7 @@ import DoDont from '../../../components/DoDont.astro';
 
 ### ほかの部品との使い分け
 
-- 少しの情報と操作 → 吹き出し（popup）
+- 少しの情報と操作 → [Popup](/design/components/popup/)（popup）
 - 新しい機能の案内や更新の知らせ → 独自のダイアログか [Spotlight](/design/components/spotlight/)（spotlight）
 - 大事な情報があること、作業を終えるのに行動が要ること → [Inline message](/design/components/inline-message/)（inline message）
 
@@ -178,3 +187,4 @@ import DoDont from '../../../components/DoDont.astro';
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Modal dialog をトレースした |
+| 2026-12-03 | Atlassian と照合し、画面いっぱいの形の用途、スクロールの場所、フォームと選択を入れるときの注意、Popup へのリンクを足した |

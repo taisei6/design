@@ -1,12 +1,15 @@
 ---
-// 左ナビ（Vercel の形）。章 → まとまり → ページ。現在地は灰色の面。
+// 左ナビ（atlassian.design のサイドナビの形）。章（開け閉めできる行）→ まとまりの見出し（2段まで）→ ページ。
+// 行の高さ 32、文字 14/20 の 500、入れ子の字下げ 12、現在地は選択の面＋選択の文字＋左端の印。
+// 章は、いまのページを含むものだけを開いておく（Atlassian と同じ）。
 import { CHAPTERS, url } from '../site';
 import { orderedRules, chapterOf } from '../nav';
 
 const rules = await orderedRules();
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 
-type Row = { kind: 'group'; label: string; depth: number } | { kind: 'page'; title: string; href: string; depth: number; current: boolean };
+// indent：章の中での字下げの段（0 から）。まとまりの見出しとその直下のページは同じ段、2段目のまとまりは1段下げる。
+type Row = { kind: 'group'; label: string; indent: number } | { kind: 'page'; title: string; href: string; indent: number; current: boolean };
 
 const chapters = CHAPTERS.map((ch) => {
   const rows: Row[] = [];
@@ -15,38 +18,55 @@ const chapters = CHAPTERS.map((ch) => {
     const path = r.data.group ? r.data.group.split('/') : [];
     // まとまりが変わったところで見出しを出す
     path.forEach((label, i) => {
-      if (prev[i] !== label) rows.push({ kind: 'group', label, depth: i });
+      if (prev[i] !== label || prev.slice(0, i).join('/') !== path.slice(0, i).join('/')) rows.push({ kind: 'group', label, indent: i });
     });
     prev = path;
     const href = url(`${r.id}/`);
-    rows.push({ kind: 'page', title: r.data.nav ?? r.data.title, href, depth: path.length, current: here === href });
+    rows.push({ kind: 'page', title: r.data.nav ?? r.data.title, href, indent: Math.max(0, path.length - 1), current: here === href });
   }
-  return { ...ch, rows };
+  const open = rows.some((row) => row.kind === 'page' && row.current);
+  return { ...ch, rows, open };
 }).filter((ch) => ch.rows.length > 0);
 ---
 <nav class="sidenav" id="sidenav" aria-label="Rulebook navigation">
   <div lang="en">
-  <ul class="top">
-    <li style="--depth:0"><a href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>
-  </ul>
-  {chapters.map((ch) => (
-    <section>
-      <h2>{ch.nav}</h2>
-      <ul>
-        {ch.rows.map((row) =>
-          row.kind === 'group' ? (
-            <li class="group" style={`--depth:${row.depth}`}>{row.label}</li>
-          ) : (
-            <li style={`--depth:${row.depth}`}>
-              <a href={row.href} aria-current={row.current ? 'page' : undefined}>{row.title}</a>
-            </li>
-          )
-        )}
-      </ul>
-    </section>
-  ))}
+    <ul>
+      <li><a class="row" href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>
+    </ul>
+    {chapters.map((ch) => (
+      <details open={ch.open}>
+        <summary class="row">
+          <span class="chevron" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+          </span>
+          {ch.nav}
+        </summary>
+        <ul class="children">
+          {ch.rows.map((row) =>
+            row.kind === 'group' ? (
+              <li class="group" style={`--indent:${row.indent}`}>{row.label}</li>
+            ) : (
+              <li style={`--indent:${row.indent}`}>
+                <a class="row" href={row.href} aria-current={row.current ? 'page' : undefined}>{row.title}</a>
+              </li>
+            )
+          )}
+        </ul>
+      </details>
+    ))}
   </div>
 </nav>
+
+<script>
+  // 開いたページの行が左ナビの見える範囲の外にあれば、ナビだけを動かして真ん中に出す（atlassian.design と同じ）。本文は動かさない
+  const nav = document.getElementById('sidenav');
+  const cur = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (nav && cur) {
+    const n = nav.getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+  }
+</script>
 
 <style>
   .sidenav {
@@ -54,27 +74,50 @@ const chapters = CHAPTERS.map((ch) => {
     top: var(--layout-header);
     height: calc(100vh - var(--layout-header));
     overflow-y: auto;
-    padding: var(--space-4) var(--space-4) var(--space-8);
+    padding: var(--space-3) var(--space-3) var(--space-8);
+    background: var(--elevation-surface);
     border-right: 1px solid var(--color-border);
   }
-  section + section, .top + section { margin-top: var(--space-2); }
-  h2 { font: 600 var(--size-14) / 20px var(--family-sans); padding: 10px var(--space-3) 6px; }
-  ul { list-style: none; display: grid; gap: 2px; }
-  li { --indent: calc(var(--space-3) + var(--depth) * var(--space-4)); }
-  a {
+  ul { list-style: none; }
+  /* 入れ子の字下げは 12 ずつ。章の中身は章の行より 12 下げる */
+  .children { margin-left: var(--space-3); }
+  li { margin-left: calc(var(--indent, 0) * var(--space-3)); }
+
+  /* 行：高さ 32、上下左右 4、左に 24 のアイコンの場所と 4 の間（文字は行の左端から 32） */
+  .row {
     position: relative;
-    display: block;
-    font: var(--font-ui);
-    padding: var(--space-2) var(--space-3) var(--space-2) var(--indent);
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-8);
     border-radius: var(--radius-6);
+    font: var(--font-weight-medium) var(--size-14) / 20px var(--family-sans);
     color: var(--color-text-subtle);
     text-decoration: none;
+    cursor: pointer;
   }
-  a:hover { background: var(--color-background-neutral-subtle-hovered); }
-  /* 現在地：選択の面＋選択の文字＋左端の印（Atlassian の Navigation system の side-nav-item） */
-  a[aria-current='page'] { background: var(--color-background-selected); color: var(--color-text-selected); font-weight: 600; }
-  a[aria-current='page']:hover { background: var(--color-background-selected-hovered); }
-  a[aria-current='page']::before {
+  .row:hover { background: var(--elevation-surface-hovered); }
+
+  /* 章の行：左のアイコンの場所に、閉じているとき右向き、開いているとき下向きの矢印 */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .chevron {
+    position: absolute;
+    left: var(--space-1);
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    display: grid;
+    place-items: center;
+    color: var(--color-icon-subtle);
+  }
+  details[open] > summary .chevron svg { transform: rotate(90deg); }
+
+  /* 現在地：選択の面＋選択の文字＋左端の印（2×12、角なし）。文字の太さは 500 のまま */
+  .row[aria-current='page'] { background: var(--color-background-selected); color: var(--color-text-selected); }
+  .row[aria-current='page']:hover { background: var(--color-background-selected-hovered); }
+  .row[aria-current='page']::before {
     content: "";
     position: absolute;
     left: 0;
@@ -82,23 +125,23 @@ const chapters = CHAPTERS.map((ch) => {
     width: 2px;
     height: 12px;
     margin-top: -6px;
-    border-radius: 0 2px 2px 0;
     background: var(--color-background-selected-bold);
   }
+
+  /* まとまりの見出し：12/16 の太字、text-subtlest、上下 8・左 6（高さ 32） */
   .group {
-    font: 600 var(--size-12) / 20px var(--family-sans);
+    font: 700 var(--size-12) / 16px var(--family-sans);
     color: var(--color-text-subtlest);
-    padding: var(--space-2) var(--space-3) 2px var(--indent);
+    padding: var(--space-2) 0 var(--space-2) var(--space-1-5);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .sidenav {
       display: none;
       position: fixed;
       inset: var(--layout-header) 0 0 0;
       height: auto;
       z-index: 15;
-      background: var(--elevation-surface);
       border-right: 0;
     }
     :global(body.nav-open) .sidenav { display: block; }

@@ -1,5 +1,5 @@
 ---
-// ルールのページ：左ナビ ＋（題名の帯 ／ 本文の列 ＋ 目次）
+// ルールのページ：左ナビ ＋（ページの頭 ／ 本文の列 ＋ 目次）。atlassian.design の部品のページの形。
 import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
 import SideNav from '../components/SideNav.astro';
@@ -33,24 +33,25 @@ const { title, lead, crumbs, updated, headings = [], prev, next } = Astro.props;
 </Base>
 
 <style>
+  /* atlassian.design の形：左ナビ 350 ／ 本文の領域（最大 1028、左右の余白 24 を含む、中央寄せ）。
+     本文の領域の中は本文の列と目次（184）の2列、間 40。目次は 768px 未満で隠す。
+     本文の列は Atlassian では 756px まで広がるが、ここでは --layout-measure（和文 40 字）で止める。 */
   .body { display: grid; grid-template-columns: var(--layout-nav) minmax(0, 1fr); }
   main { min-width: 0; }
   .content {
     display: grid;
     grid-template-columns: minmax(0, var(--layout-measure)) var(--layout-toc);
     justify-content: space-between;
-    gap: var(--layout-gutter);
-    padding: var(--layout-gutter);
+    gap: var(--space-10);
+    max-width: var(--layout-content);
+    margin: 0 auto;
+    padding: var(--space-8) var(--layout-content-gutter) var(--space-10);
   }
-  @media (max-width: 1100px) {
-    .content { grid-template-columns: minmax(0, var(--layout-measure)); }
+  @media (max-width: 1023px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .content { grid-template-columns: minmax(0, 1fr); }
     .content :global(.toc) { display: none; }
-  }
-  @media (max-width: 900px) {
-    .body { grid-template-columns: 1fr; }
-    .content { padding: var(--layout-gutter-tablet); }
-  }
-  @media (max-width: 600px) {
-    .content { padding: var(--space-8) var(--layout-gutter-mobile); }
   }
 </style>

@@ -4,7 +4,7 @@ nav: Form
 lead: 人に情報を入れてもらい、送ってもらうためのまとまり。
 order: 108
 group: Forms and inputs
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -79,6 +79,14 @@ Atlassian の凡例の言葉は「Required fields are marked with an asterisk *�
 - 動作のボタンを何個も並べない。リセットのボタンも置かない。送り方に迷わせないため。——Convention
 - 送っている間は、主ボタンにくるくる回る印（Spinner）などを出し、送っていることを知らせる。——Convention
 
+### ダイアログの中のフォーム
+
+ページの上に重ねてフォームを出すときは、ダイアログ（[Modal dialog](/design/components/modal-dialog/)）の中に置く。入力している間は外のものに触れないので、入力に要る情報はダイアログの中に収める。ボタンは右寄せにし、主ボタンを副ボタンの右に置く。——Convention
+
+### 1ページのフォーム
+
+集める情報が少ないときに使う。ボタンは左寄せにし、主ボタンを副ボタンの左に置く。左寄せは目で追いやすく、画面を拡大して使う人や、見える範囲が狭い人の助けになる。——Convention
+
 ### ボタンの寄せ方はフォームの種類で決める
 
 | 左寄せ | 右寄せ | 中央寄せ |
@@ -92,6 +100,10 @@ Atlassian の凡例の言葉は「Required fields are marked with an asterisk *�
 送れないとき、または情報が足りないときは、確かめの文と誤りの文で知らせる。打ち始めると欄の縁は青になる。その場で確かめるときは、条件に合わないと注意か誤りのアイコンが出て、補足の文が注意か誤りの文に置き換わる。条件を満たすと消える。——Convention
 
 確かめは欄のすぐそばで行う。キーボードの人が、遠くまで移らずに結果を知れるようにする。——Convention
+
+誤りの文は短くする。支援技術に確実に読ませるため、誤りの文を入れる場所は、フォームを描いた時点から画面の中に置いておく。——Convention
+
+確かめに時間がかかるとき（サーバーに問い合わせるときなど）は、確かめている間、くるくる回る印（Spinner）などで、確かめていることを知らせる。——Convention
 
 ### 取り消せない動作は、はっきり確かめる
 
@@ -107,6 +119,10 @@ Atlassian の凡例の言葉は「Required fields are marked with an asterisk *�
 ### 文字数の表示
 
 文字数に上限・下限があるときは、文字数の表示を付ける。上限だけ、下限だけ、両方のどれでも使える。両方あるときは、まず下限を示し、下限を満たしたら上限を示す。文字数の表示があるときは、補足の文をラベルの下に置く。——Convention
+
+データの保存の制限、技術の条件、デザインの条件など、文の長さに制約があるときに使う。表示は打つたびに変わり、下限に足りない数、残りの数、上限を超えたことの誤りを順に示す（例：「あと 10 文字必要」「残り 50 文字」）。——Convention
+
+HTML の `maxlength` と `minlength` だけに頼るより、文字数の表示のほうがよい。目に見える知らせと、文字数の変化の読み上げで、送る前に制限の中に収められるため。——Convention
 
 ### 長いフォーム
 
@@ -142,7 +158,7 @@ Atlassian の凡例の言葉は「Required fields are marked with an asterisk *�
 ## 根拠と出典
 
 - [Atlassian Design System — Form（Usage）](https://atlassian.design/components/form/usage)：部分、アクセシビリティ、1列、まとまり、必須の凡例、ラベル、ボタン、文字数の表示、長いフォーム
-- [Atlassian Design System — Form（Examples）](https://atlassian.design/components/form/examples)：頭・まとまり・足もと、fieldset、確かめ、ダイアログの中のフォーム、取り消せない動作
+- [Atlassian Design System — Form（Examples）](https://atlassian.design/components/form/examples)：頭・まとまり・足もと、fieldset、確かめ、時間のかかる確かめ、文字数の表示、ダイアログの中のフォーム、1ページのフォーム、取り消せない動作
 - [Atlassian Design System — Button（Usage）](https://atlassian.design/components/button/usage)：ボタンの寄せ方
 
 ## 変更履歴
@@ -150,3 +166,4 @@ Atlassian の凡例の言葉は「Required fields are marked with an asterisk *�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Form をトレースした |
+| 2026-12-03 | Atlassian と照合し、誤りの文を最初から置くこと、時間のかかる確かめ、文字数の表示の使いどころと利点、ダイアログの中のフォーム、1ページのフォームの理由を足した |

@@ -4,7 +4,7 @@ nav: Section message
 lead: 本文の流れの中で、読む人に知らせておきたいことを囲んで示す。
 order: 607
 group: Messaging
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import SectionMessage from '../../../components/SectionMessage.astro';
 import Example from '../../../components/Example.astro';
@@ -26,6 +26,10 @@ import DoDont from '../../../components/DoDont.astro';
 | 注意（warning） | 間違いを防ぐための注意 |
 | 危険（danger） | 取り返しのつかないこと、重大なエラー |
 | 新しいこと（discovery） | 新しく加わったこと、初めて使う人への案内 |
+
+既定は情報。状態が変わったこと、大事な情報を示す。——Convention
+
+注意は、次のことを助けるときに使う。間違いを避ける。認証の問題に対処する。危ない操作を避けるための行動をとる。決める前に、それでよいと確信を持つ（確認のダイアログの中など）。——Convention
 
 <Example>
   <div style="display:grid;gap:12px;width:100%">
@@ -81,6 +85,8 @@ import DoDont from '../../../components/DoDont.astro';
 - 説明：問題と、解決するために読む人がすべきことを書く。説明が長いと箱も伸びるが、できるだけ短くする。
 - 行動（任意）：知らせの内容について行動するためのリンク。1つ以上置ける。
 
+行動は、その場で何かをするものならボタン、別の場所へ移るものならリンクにする。——Convention
+
 ### 閉じられるようにしてもよい
 
 閉じるボタンを付けてもよい。押すとページから消える。ただし、読み込み直しても消えたままにするには、別の仕組みが要る。——Convention
@@ -91,9 +97,9 @@ import DoDont from '../../../components/DoDont.astro';
 
 | 部品 | 範囲 | 色の強さ |
 |---|---|---|
-| 文中の小さな知らせ（inline message） | 1つの項目 | アイコンだけに色 |
+| [文中の小さな知らせ（inline message）](/design/components/inline-message/) | 1つの項目 | アイコンだけに色 |
 | 注記の箱（section message） | 1つの区画 | 薄い地 |
-| 画面上部の帯（banner） | サイト全体 | 濃い地。危険と注意だけ |
+| [画面上部の帯（banner）](/design/components/banner/) | サイト全体 | 濃い地。危険と注意だけ |
 
 出来事が起きたあとに出す知らせは、注記の箱ではなく [Flag](/design/components/flag/)（flag）にする。——Convention
 
@@ -156,3 +162,4 @@ Quartz の注記（callout）は12種類以上ある。次のように5つにま
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Section message をそのまま使う。Quartz の注記を5種類にまとめた |
 | 2026-12-02 | Atlassian の Section message から、使う場面、残し方、部品の構成、閉じるボタン、行き止まりにしないこと、リンクの言葉、言葉の書き方を足した |
+| 2026-12-03 | Atlassian と照合し、既定の種類、注意を使う場面、行動のボタンとリンクの使い分け、ほかの部品へのリンクを足した |

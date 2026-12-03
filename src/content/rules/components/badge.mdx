@@ -4,7 +4,7 @@ nav: Badge
 lead: 件数や指標などの数を、小さな札で示す。
 order: 301
 group: Labels
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import Example from '../../../components/Example.astro';
 
@@ -32,7 +32,7 @@ import Example from '../../../components/Example.astro';
 
 ### 濃いバッジは、とても大事なものだけ
 
-濃い色（bold）のバッジは目立つ。上部のナビゲーションの未読の通知数のように、本当に目立たせたいものだけに使う。lozenge の横に並ぶような、ほかのラベルより二次的な数には使わない。——Convention
+濃い色（bold）のバッジは目立つ。上部のナビゲーションの未読の通知数（濃い危険、dangerBold）のように、本当に目立たせたいものだけに、控えめに使う。lozenge の横に並ぶような、ほかのラベルより二次的な数には使わない。——Convention
 
 ### 何の数かがわかるようにする
 
@@ -69,6 +69,11 @@ import Example from '../../../components/Example.astro';
 ### アクセシビリティ
 
 数の区切り方は国や地域で違う。アプリの国際化の仕組みかブラウザの機能を使い、読む人の地域の書き方で出す。——Convention
+
+### 関係する部品
+
+- 数でない状態や大事な属性は [Lozenge](/design/components/lozenge/)。それを押してメニューを開くなら Lozenge dropdown trigger。
+- 説明のためのメタデータや情報は [Tag](/design/components/tag/)。——Convention
 
 ### 形
 
@@ -108,7 +113,7 @@ import Example from '../../../components/Example.astro';
 
 ## 根拠と出典
 
-- [Atlassian Design System — Badge（Usage）](https://atlassian.design/components/badge/usage)：中身、色、濃い色の使いどころ、何の数かを示すこと、数の書き方
+- [Atlassian Design System — Badge（Usage）](https://atlassian.design/components/badge/usage)：中身、色、濃い色の使いどころ、何の数かを示すこと、数の書き方、関係する部品
 - [Atlassian Design System — Badge（Examples）](https://atlassian.design/components/badge/examples)：色ごとの場面、上限
 - [@atlaskit/badge 22.0.1](https://unpkg.com/@atlaskit/badge@22.0.1/dist/es2019/badge-new.js)：色の組み合わせと形の値
 
@@ -117,3 +122,4 @@ import Example from '../../../components/Example.astro';
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Badge をトレースした |
+| 2026-12-03 | Atlassian と照合し、通知数は濃い危険にすること、関係する部品を足した |

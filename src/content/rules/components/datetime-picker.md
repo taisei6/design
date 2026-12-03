@@ -4,7 +4,7 @@ nav: Date time picker
 lead: 日付と時刻を組にして入力させる部品。フォームの中でよく使う。
 order: 105
 group: Forms and inputs
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -17,7 +17,7 @@ updated: 2026-12-02
 
 ### 日付だけ、時刻だけなら別の部品にする
 
-日付だけなら日付の入力欄（Date picker）、時刻だけなら時刻の入力欄（Time picker）を使う。——Convention
+日付だけなら日付の入力欄（Date picker）、時刻だけなら時刻の入力欄（Time picker）を使う。どちらも、このページの決まりのうち、日付の欄・時刻の欄にかかわるものに従う。——Convention
 
 ## 詳細
 
@@ -31,9 +31,23 @@ updated: 2026-12-02
 | カレンダー | その月の日付の一覧。前後の矢印で月を移る。選んだ日は地の色で示す |
 | 時刻の一覧 | 選べる時刻の一覧。間隔（たとえば30分）は変えられる |
 
+### 今日と今の時刻の印
+
+開いたカレンダーでは、今日の日付を太字・下線・青の文字で示す。時刻の一覧でも、今の時刻を同じように示す。——Convention
+
 ### 開くためのボタンを付ける
 
 日付の欄にはカレンダーを開くボタンを、時刻の欄には時刻の一覧を開くボタンを付ける。ボタンには、何を開くのかがわかる読み上げ用の名前を付ける。打って開く方法も残す。——Convention
+
+時刻の欄に時計のボタンを付けると、キーボードで欄に来ただけでは一覧が開かない。人は時計のボタンを押すか、打ち始めて、合う時刻の候補を出す。——Convention
+
+時刻の欄は、キーボードで直接書き換えられるようにもできる。——Convention
+
+### フォームでは、ラベルと補足の文を付ける
+
+フォーム（[Form](/design/components/form/)）の中で使うときは、欄のラベルと補足の文を付ける。必須の欄では、ほかの欄と同じく必須の印を付ける。——Convention
+
+欄の縦の間隔は、ふつうと詰めた形（compact）がある。——Convention
 
 ### ラベルが「日付」「時刻」でないときは、それぞれに名前を付ける
 
@@ -53,7 +67,7 @@ updated: 2026-12-02
 
 ### 書き方は地域に合わせる
 
-日付と時刻の書き方は、地域の設定（locale）に合わせる。独自の書き方を決めるより、地域の設定を優先する。週の始まりの曜日も変えられる。ラベルは短くし、何についての日時かを書く。——Convention
+日付と時刻の書き方は、地域の設定（locale）に合わせる。言葉、書き方、打った文字の読み取り方がそれで変わる（例：米国は「2/18/1993」「1:00 PM」、日本は「1993/2/18」「13:00」）。独自の書き方（日付と時刻の形の指定）もできるが、地域の設定を優先し、使う人の地域と用途から決める。週の始まりの曜日も変えられる。既定は日曜である。ラベルは短くし、何についての日時かを書く。——Convention
 
 ## 媒体ごとの違い
 
@@ -81,12 +95,15 @@ updated: 2026-12-02
 | `--color-border-danger` | `#E2483D` | 誤りのときの枠 |
 | `--elevation-surface-overlay` | `#FFFFFF` | 開いた一覧の面 |
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | 開いた一覧の影 |
+| 縦の間隔（spacing） | 40px（詰めた形 32px） | Atlassian の見本の `gridSize() * 5` と `gridSize() * 4`（gridSize は 8px）。値は tokens.css の `--space-10`、`--space-8` と同じ |
 | 角の丸み | 6px（欄）、8px（一覧） | Atlassian の `radius.medium`、`radius.large`。tokens.css の `--radius-6`、`--radius-8` |
 
 ## 根拠と出典
 
 - [Atlassian Design System — Date time picker（Usage）](https://atlassian.design/components/datetime-picker/usage)：部分、アクセシビリティ、ラベル、地域の設定
-- [Atlassian Design System — Date time picker（Examples）](https://atlassian.design/components/datetime-picker/examples)：確かめの文、選べない日、消すボタン、書き方
+- [Atlassian Design System — Date time picker（Examples）](https://atlassian.design/components/datetime-picker/examples)：確かめの文、選べない日、消すボタン、書き方、今日の印、フォーム、間隔
+- [Atlassian Design System — Date picker](https://atlassian.design/components/datetime-picker/date-picker/usage)（[Examples](https://atlassian.design/components/datetime-picker/date-picker/examples)）：日付だけの欄
+- [Atlassian Design System — Time picker](https://atlassian.design/components/datetime-picker/time-picker/usage)（[Examples](https://atlassian.design/components/datetime-picker/time-picker/examples)）：時刻だけの欄、時計のボタン、書き換えられる時刻
 - [Atlassian Design System — Elevation](https://atlassian.design/foundations/elevation)：重なる面と影は組で使う
 - `@atlaskit/datetime-picker` と `@atlaskit/tokens` 20.15.0：値
 
@@ -95,3 +112,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Date time picker をトレースした |
+| 2026-12-03 | Atlassian と照合し、今日の印、時計のボタンの動き、書き換えられる時刻、フォームでのラベルと間隔、地域ごとの書き方の例を足した。下のページ（Date picker、Time picker）の決まりもこのページにまとめた |

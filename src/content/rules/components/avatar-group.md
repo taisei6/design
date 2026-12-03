@@ -4,7 +4,7 @@ nav: Avatar group
 lead: いくつものアバターを、重ねるか格子に並べて、ひとまとまりで見せる。
 order: 202
 group: Images and icons
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -36,13 +36,24 @@ updated: 2026-12-02
 
 ### 使える大きさ
 
-大きさは [Avatar](/design/components/avatar/) と同じ。ただし xsmall は小さすぎて要素を正しく描けないので、群では使えない。——Convention
+大きさは [Avatar](/design/components/avatar/) と同じ。ただし xsmall は小さすぎて要素を正しく描けないので、群では使えない。16px と 20px はどちらも使えず、small、medium、large、xlarge、xxlarge のどれかにする。——Convention
+
+### 縁の色は変えられる
+
+アバターの縁の色は変えられる。CSS の `border-color` に使える色なら何でもよい。——Convention
 
 ### アクセシビリティ
 
 - 一つひとつのアバターに代替テキストを付ける。人、プロジェクト、スペース、グループ、リポジトリのどれでも同じ。——Convention
 - 群全体に、何の一覧かを表す名前を付ける。たとえば名前が「チームのメンバー」で5人なら、「チームのメンバーの一覧、5項目」と読み上げられる。——Convention
 - 1つのページに群が2つ以上あるときは、それぞれに別の名前を付ける。——Convention
+
+### 関係する部品
+
+- [Avatar](/design/components/avatar/)：群の一つひとつ。
+- Avatar item：一つひとつのアバターを包む部品。
+- 在席（presence）：アバターの状態を示す印。
+- Avatar skeleton：読み込み中の姿。——Convention
 
 ## 媒体ごとの違い
 
@@ -65,10 +76,12 @@ updated: 2026-12-02
 ## 根拠と出典
 
 - [Atlassian Design System — Avatar group（Usage）](https://atlassian.design/components/avatar-group/usage)：重ねると格子、上限の数、アクセシビリティ
-- [Atlassian Design System — Avatar group（Examples）](https://atlassian.design/components/avatar-group/examples)：上限の変え方、xsmall が使えないこと
+- [Atlassian Design System — Avatar group（Examples）](https://atlassian.design/components/avatar-group/examples)：上限の変え方、縁の色、xsmall が使えないこと
+- [Atlassian Design System — Avatar（Migration guide）](https://atlassian.design/components/avatar/migration-guide)：群で使えない大きさ
 
 ## 変更履歴
 
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Avatar group をトレースした |
+| 2026-12-03 | Atlassian と照合し、使えない大きさ（16px と 20px）、縁の色、関係する部品を足した |
