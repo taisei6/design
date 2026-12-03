@@ -558,6 +558,27 @@
   --motion-listitem-hovered: background-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xxshort) var(--motion-easing-out-practical), color var(--motion-duration-xxshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xxshort) var(--motion-easing-out-practical);
   --motion-listitem-pressed: background-color var(--motion-duration-xshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xshort) var(--motion-easing-out-practical), color var(--motion-duration-xshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xshort) var(--motion-easing-out-practical);
   --motion-listitem-selected: background-color var(--motion-duration-xshort) var(--motion-easing-out-practical), border-color var(--motion-duration-xshort) var(--motion-easing-out-practical), color var(--motion-duration-xshort) var(--motion-easing-out-practical), text-decoration-color var(--motion-duration-xshort) var(--motion-easing-out-practical);
+
+  /* 動きの変わり方の型（2026-12-03。@atlaskit/tokens 20.15.0 の motion.keyframe.*）。値は下の @keyframes の名前。
+     使い方：animation: var(--motion-keyframe-fade-in) var(--motion-duration-short) var(--motion-easing-out-practical); */
+  --motion-keyframe-fade-in: FadeIn0to100;
+  --motion-keyframe-fade-out: FadeOut100to0;
+  --motion-keyframe-grid-column-in: GridColumnIn80to100;
+  --motion-keyframe-grid-column-out: GridColumnOut100to0;
+  --motion-keyframe-scale-in-medium: ScaleIn80to100;
+  --motion-keyframe-scale-in-small: ScaleIn95to100;
+  --motion-keyframe-scale-out-medium: ScaleOut100to80;
+  --motion-keyframe-scale-out-small: ScaleOut100to95;
+  --motion-keyframe-slide-in-bottom-short: SlideInBottom8px;
+  --motion-keyframe-slide-in-left-half: SlideIn50PercentLeft;
+  --motion-keyframe-slide-in-left-short: SlideInLeft8px;
+  --motion-keyframe-slide-in-right-short: SlideInRight8px;
+  --motion-keyframe-slide-in-top-short: SlideInTop8px;
+  --motion-keyframe-slide-out-bottom-short: SlideOutBottom4px;
+  --motion-keyframe-slide-out-left-half: SlideOut15PercentLeft;
+  --motion-keyframe-slide-out-left-short: SlideOutLeft4px;
+  --motion-keyframe-slide-out-right-short: SlideOutRight4px;
+  --motion-keyframe-slide-out-top-short: SlideOutTop4px;
 }
 
 /*
@@ -892,3 +913,41 @@
 @media (max-width: 767px) {
   :root { --layout-content-gutter: var(--space-3); }
 }
+
+/*
+  ===== 動きの変わり方の型（@keyframes）=====
+  @atlaskit/tokens 20.15.0 の atlassian-motion.js と同じ名前と中身（Apache-2.0）。
+  上の --motion-keyframe-* はこの名前を指す。14個（SlideInBottom2px など）は、Atlassian のトークンにも名前がなく、どの --motion-keyframe-* からも指されていない。Atlassian と同じにするため、そのまま置いている。
+*/
+@keyframes SlideInTop8px { 0% { transform: translateY(8px); } 100% { transform: translateY(0px); } }
+@keyframes SlideInBottom8px { 0% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+@keyframes SlideInBottom2px { 0% { transform: translateY(-2px); } 100% { transform: translateY(0px); } }
+@keyframes SlideInLeft8px { 0% { transform: translateX(8px); } 100% { transform: translateX(0px); } }
+@keyframes SlideInRight8px { 0% { transform: translateX(-8px); } 100% { transform: translateX(0px); } }
+@keyframes SlideOutTop4px { 0% { transform: translateY(0px); } 100% { transform: translateY(4px); } }
+@keyframes SlideOutBottom4px { 0% { transform: translateY(0px); } 100% { transform: translateY(-4px); } }
+@keyframes SlideOutBottom2px { 0% { transform: translateY(0px); } 100% { transform: translateY(-2px); } }
+@keyframes SlideOutLeft4px { 0% { transform: translateX(0px); } 100% { transform: translateX(4px); } }
+@keyframes SlideOutRight4px { 0% { transform: translateX(0px); } 100% { transform: translateX(-4px); } }
+@keyframes SlideOutLeft8px { 0% { transform: translateX(0px); } 100% { transform: translateX(-8px); } }
+@keyframes SlideOutRight8px { 0% { transform: translateX(0px); } 100% { transform: translateX(8px); } }
+@keyframes ScaleIn80to100 { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+@keyframes ScaleIn95to100 { 0% { transform: scale(0.95); } 100% { transform: scale(1); } }
+@keyframes ScaleOut100to80 { 0% { transform: scale(1); } 100% { transform: scale(0.8); } }
+@keyframes ScaleOut100to95 { 0% { transform: scale(1); } 100% { transform: scale(0.95); } }
+@keyframes FadeIn0to100 { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes FadeOut100to0 { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes SlideOut15PercentLeft { 0% { transform: translateX(0px); transform-origin: left; } 100% { transform: translateX(-15%); transform-origin: left; } }
+@keyframes SlideIn50PercentLeft { 0% { transform: translateX(-50%); transform-origin: left; } 100% { transform: translateX(0px); transform-origin: left; } }
+@keyframes SlideOut100PercentLeft { 0% { transform: translateX(0px); transform-origin: left; } 100% { transform: translateX(-100%); transform-origin: left; } }
+@keyframes SlideIn100PercentLeft { 0% { transform: translateX(-100%); transform-origin: left; } 100% { transform: translateX(0px); transform-origin: left; } }
+@keyframes SlideOut100PercentRight { 0% { transform: translateX(0px); transform-origin: right; } 100% { transform: translateX(100%); transform-origin: right; } }
+@keyframes SlideIn100PercentRight { 0% { transform: translateX(100%); transform-origin: right; } 100% { transform: translateX(0px); transform-origin: right; } }
+@keyframes SlideIn100PercentTop { 0% { transform: translateY(calc(-100% - var(--ds-motion-slide-overshoot, 0px))); transform-origin: top; } 100% { transform: translateY(0px); transform-origin: top; } }
+@keyframes SlideOut100PercentTop { 0% { transform: translateY(0px); transform-origin: top; } 100% { transform: translateY(calc(-100% - var(--ds-motion-slide-overshoot, 0px))); transform-origin: top; } }
+@keyframes SlideIn100PercentBottom { 0% { transform: translateY(calc(100% + var(--ds-motion-slide-overshoot, 0px))); transform-origin: bottom; } 100% { transform: translateY(0px); transform-origin: bottom; } }
+@keyframes SlideOut100PercentBottom { 0% { transform: translateY(0px); transform-origin: bottom; } 100% { transform: translateY(calc(100% + var(--ds-motion-slide-overshoot, 0px))); transform-origin: bottom; } }
+@keyframes ScaleXIn80to100 { 0% { transform: scaleX(0.8); } 100% { transform: scaleX(1); } }
+@keyframes ScaleXOut100to0 { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes GridColumnIn80to100 { 0% { grid-template-columns: minmax(0, 0.8fr); } 100% { grid-template-columns: minmax(0, 1fr); } }
+@keyframes GridColumnOut100to0 { 0% { grid-template-columns: minmax(0, 1fr); } 100% { grid-template-columns: minmax(0, 0fr); } }

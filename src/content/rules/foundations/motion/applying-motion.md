@@ -159,22 +159,43 @@ Figma の試作の移り変わりを使うときも、「出る場所と消え�
 
 ## 値
 
-時間と加速の曲線の値は [Motion](/design/foundations/motion/) の「値」にある。変わり方の型（keyframe）は tokens.css にまだないので、Atlassian の名前と値を書く。
+時間と加速の曲線の値は [Motion](/design/foundations/motion/) の「値」にある。変わり方の型（keyframe）は tokens.css にある。変数の値は `@keyframes` の名前で、`animation` に時間と曲線と組にして書く。明るいときとダークで同じ値。Atlassian の名前は、`--motion-keyframe-fade-in` → `motion.keyframe.fade.in` のように読み替える。
 
-| Atlassian の名前 | 値 | 使う場面 |
+```css
+animation: var(--motion-keyframe-fade-in) var(--motion-duration-short) var(--motion-easing-out-practical);
+```
+
+| 名前 | 変わり方（`@keyframes` の名前：中身） | 使う場面 |
 |---|---|---|
-| `motion.keyframe.fade.in` | 不透明度 0 → 100% | 要素が出る（吹き出し）。マウスを重ねたときに出す |
-| `motion.keyframe.fade.out` | 不透明度 100 → 0% | 要素が消える（閉じた知らせ）。マウスを離したときに消す |
-| `motion.keyframe.scale.in.small` | 大きさ 95 → 100% | ダイアログ、案内の吹き出しが出る |
-| `motion.keyframe.scale.out.small` | 大きさ 100 → 95% | 同じものが消える |
+| `--motion-keyframe-fade-in` | `FadeIn0to100`：`opacity` `0` → `1` | 要素が出る（吹き出し）。マウスを重ねたときに出す |
+| `--motion-keyframe-fade-out` | `FadeOut100to0`：`opacity` `1` → `0` | 要素が消える（閉じた知らせ）。マウスを離したときに消す |
+| `--motion-keyframe-grid-column-in` | `GridColumnIn80to100`：`grid-template-columns` `minmax(0, 0.8fr)` → `minmax(0, 1fr)` | — |
+| `--motion-keyframe-grid-column-out` | `GridColumnOut100to0`：`grid-template-columns` `minmax(0, 1fr)` → `minmax(0, 0fr)` | — |
+| `--motion-keyframe-scale-in-medium` | `ScaleIn80to100`：`transform` `scale(0.8)` → `scale(1)` | AI の要素が出る（[Rovo UI の Motion](/design/rovo-ui/motion/)） |
+| `--motion-keyframe-scale-in-small` | `ScaleIn95to100`：`transform` `scale(0.95)` → `scale(1)` | ダイアログ、案内の吹き出しが出る |
+| `--motion-keyframe-scale-out-medium` | `ScaleOut100to80`：`transform` `scale(1)` → `scale(0.8)` | 同じものが消える |
+| `--motion-keyframe-scale-out-small` | `ScaleOut100to95`：`transform` `scale(1)` → `scale(0.95)` | 同じものが消える |
+| `--motion-keyframe-slide-in-bottom-short` | `SlideInBottom8px`：`transform` `translateY(-8px)` → `translateY(0px)` | — |
+| `--motion-keyframe-slide-in-left-half` | `SlideIn50PercentLeft`：`transform` `translateX(-50%)` → `translateX(0px)` | — |
+| `--motion-keyframe-slide-in-left-short` | `SlideInLeft8px`：`transform` `translateX(8px)` → `translateX(0px)` | — |
+| `--motion-keyframe-slide-in-right-short` | `SlideInRight8px`：`transform` `translateX(-8px)` → `translateX(0px)` | — |
+| `--motion-keyframe-slide-in-top-short` | `SlideInTop8px`：`transform` `translateY(8px)` → `translateY(0px)` | — |
+| `--motion-keyframe-slide-out-bottom-short` | `SlideOutBottom4px`：`transform` `translateY(0px)` → `translateY(-4px)` | — |
+| `--motion-keyframe-slide-out-left-half` | `SlideOut15PercentLeft`：`transform` `translateX(0px)` → `translateX(-15%)` | — |
+| `--motion-keyframe-slide-out-left-short` | `SlideOutLeft4px`：`transform` `translateX(0px)` → `translateX(4px)` | — |
+| `--motion-keyframe-slide-out-right-short` | `SlideOutRight4px`：`transform` `translateX(0px)` → `translateX(-4px)` | — |
+| `--motion-keyframe-slide-out-top-short` | `SlideOutTop4px`：`transform` `translateY(0px)` → `translateY(4px)` | — |
+
+tokens.css には、どの名前からも指されていない `@keyframes` も 14 個ある（`SlideInBottom2px`、`SlideOutBottom2px`、`SlideOutLeft8px`、`SlideOutRight8px`、`SlideOut100PercentLeft`、`SlideIn100PercentLeft`、`SlideOut100PercentRight`、`SlideIn100PercentRight`、`SlideIn100PercentTop`、`SlideOut100PercentTop`、`SlideIn100PercentBottom`、`SlideOut100PercentBottom`、`ScaleXIn80to100`、`ScaleXOut100to0`）。Atlassian の `atlassian-motion.js` に定義だけがあるもので、同じにするため置いている。
 
 ## 根拠と出典
 
 - [Atlassian Design System — Applying motion](https://atlassian.design/foundations/motion/applying-motion)：意味のトークンの一覧、組み立て方（操作の反応、移り変わり）、時間と曲線の選び方、出ると消えるの組み合わせ、性質の組み合わせ、`transform` と `opacity`、道具
-- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：変わり方の型の名前（`dist/esm/artifacts/themes/atlassian-motion.js` の `--ds-keyframe-*`）
+- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：変わり方の型の名前（`dist/esm/artifacts/themes/atlassian-motion.js` の `--ds-keyframe-*` と `@keyframes`）
 
 ## 変更履歴
 
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の Applying motion をトレースした。[Motion](/design/foundations/motion/) にあった当て方と組み立て方をここへ移し、操作の反応の組み立て、移り変わりの時間と曲線の選び方、道具を足した |
+| 2026-12-03 | 変わり方の型（keyframe）18個と `@keyframes` 32個を tokens.css に足し、「値」の表を tokens.css の名前に合わせて広げた |

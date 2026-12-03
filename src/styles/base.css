@@ -40,8 +40,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose table { width: 100%; border-collapse: collapse; font: var(--font-ui); margin-top: var(--gap-text-to-figure); }
 .prose th { text-align: left; font-weight: 600; color: var(--color-text-subtle); padding: 10px var(--space-2); border-bottom: 2px solid var(--color-border); }
 .prose td { padding: 14px var(--space-2); border-bottom: 1px solid var(--color-border); vertical-align: top; }
-/* 767px 以下で表が画面より広いときは、ページではなく表の中を横に動かす（Atlassian の Dynamic table と同じ考え方） */
-@media (max-width: 767px) { .prose table { display: block; overflow-x: auto; } }
+/* 表は div.table-scroll に包まれる（src/rehype-table-scroll.mjs）。本文の列より広い表は、ページではなく表の中を横に動かす */
+.prose .table-scroll { overflow-x: auto; margin-top: var(--gap-text-to-figure); }
+.prose .table-scroll > table { margin-top: 0; }
 
 /* 見本・図はまわりより少し離す */
 .prose .figure-gap { margin-top: var(--gap-text-to-figure); }

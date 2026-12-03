@@ -85,10 +85,10 @@ AI だけの値はない。土台の [Motion](/design/foundations/motion/) の�
 
 | | 時間 | 曲線 | 変わり方 |
 |---|---|---|---|
-| 出る | `--motion-duration-xlong`（400ms） | `--motion-easing-out-practical` | `motion.keyframe.scale.in.medium` と `motion.keyframe.fade.in` |
-| 消える | `--motion-duration-long`（250ms） | `--motion-easing-in-practical` | `motion.keyframe.scale.out.medium` と `motion.keyframe.fade.out` |
+| 出る | `--motion-duration-xlong`（400ms） | `--motion-easing-out-practical` | `--motion-keyframe-scale-in-medium` と `--motion-keyframe-fade-in` |
+| 消える | `--motion-duration-long`（250ms） | `--motion-easing-in-practical` | `--motion-keyframe-scale-out-medium` と `--motion-keyframe-fade-out` |
 
-`motion.keyframe.scale.in.medium` は大きさ 80 → 100%、`motion.keyframe.scale.out.medium` は 100 → 80%（`@atlaskit/tokens` 20.15.0 の `atlassian-motion.js` で `ScaleIn80to100`、`ScaleOut100to80`）。変わり方の型は tokens.css にまだない。
+`motion.keyframe.scale.in.medium` は大きさ 80 → 100%、`motion.keyframe.scale.out.medium` は 100 → 80%（`@atlaskit/tokens` 20.15.0 の `atlassian-motion.js` で `ScaleIn80to100`、`ScaleOut100to80`）。変わり方の型は tokens.css にある（[Applying motion](/design/foundations/motion/applying-motion/) の「値」）。
 
 ## 根拠と出典
 
@@ -103,3 +103,4 @@ AI だけの値はない。土台の [Motion](/design/foundations/motion/) の�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の Rovo UI の Motion をトレースした |
+| 2026-12-03 | 変わり方の型を tokens.css の名前（`--motion-keyframe-*`）で書くようにした |
