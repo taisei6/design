@@ -5,7 +5,7 @@ nav: Navigation system
 lead: ページを区画に分け、サイトの中の現在地と、ほかのページへの道を示す。
 order: 704
 group: Navigation
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -84,6 +84,10 @@ updated: 2026-12-02
 
 左のファイル一覧で、いまのページを上と同じ形で示す。——Draft
 
+左ナビの値は、atlassian.design のサイドナビを測って合わせた。行の高さ 32px、文字の太さ 500（いまのページも 500）、入れ子の字下げ 12px。章の見出しは 12/16 の太字で `--color-text-subtlest`。——Convention
+
+検索のボタンは、枠のない控えめなボタンにしている（atlassian.design のヘッダーの Search と同じ形）。——Convention
+
 ### 目次（ルールブックと Wiki）
 
 右の目次は、Atlassian の「Contents」の形にする。左のナビより控えめにし、地も太さも変えない。——Convention
@@ -121,6 +125,10 @@ tokens.css には置かない。このサイトの骨格の寸法は `--layout-*
 | 本文 | 残り全部 | 320px | |
 | 横の区画 | 320px（〜1,023px）／400px（1,024〜1,767px）／500px（1,768px〜） | 320px | 並ばないときは本文に重なる |
 
+## 非推奨の部品との関係
+
+Atlassian の Page layout、Side navigation、Atlassian navigation は非推奨になり、この骨格（Navigation system）にまとめられた。この3つの決まりは、ページを分けずにこのページで扱う。——Convention
+
 ## 根拠と出典
 
 - [Atlassian Design System — Navigation system](https://atlassian.design/components/navigation-system/examples)：骨格と部品のまとまり
@@ -138,4 +146,6 @@ tokens.css には置かない。このサイトの骨格の寸法は `--layout-*
 |---|---|
 | 2026-12-02 | 現在地の示し方を書いた（Atlassian の値） |
 | 2026-12-02 | 目次を Atlassian の「Contents」の形にした（Wiki と同じ） |
+| 2026-12-03 | 非推奨の3部品（Page layout、Side navigation、Atlassian navigation）との関係を書いた |
 | 2026-12-02 | Atlassian の Navigation system（Layout、Top nav items）をトレースし、区画・幅・アクセシビリティの決まりを足した。題名を「ナビゲーションの骨格」に変えた。現在地の見出しを本文に合わせて「4つ」に直した |
+| 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |

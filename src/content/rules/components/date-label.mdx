@@ -4,7 +4,7 @@ nav: Date label
 lead: 日付を示し、必要なら期限の状態も色とアイコンで伝える。
 order: 302
 group: Labels
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 import Example from '../../../components/Example.astro';
 
@@ -73,6 +73,8 @@ import Example from '../../../components/Example.astro';
 
 ページの更新日のような日付は、本文の外の決まった場所に置く。期限の意味がない日付は中立だけを使う。——Draft
 
+Wiki のページの更新日は、題名の下に中立の日付ラベルとして置いている。縁は `--color-border-accent-gray-subtle`、角の丸み 4px、内側は上下 2px・左右 4px。左にカレンダーのアイコン（12px、`--color-icon-subtlest`）を置き、文字との間は 4px。文字は 12/16。——Convention
+
 ### スライド
 
 締め切りや予定を示すときに使える。注意と危険の種類では、色だけでなくアイコンか言葉で状態を示す。——Draft
@@ -103,3 +105,4 @@ import Example from '../../../components/Example.astro';
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Date label をトレースした |
+| 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |

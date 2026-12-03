@@ -7,7 +7,7 @@ group: Layout and structure
 updated: 2026-12-02
 ---
 
-Atlassian はこの部品を廃止する予定で、使い方（Usage）のページを置いていない。代わりに Page layout を勧めている。このページには、見本（Examples）と部品の値から読み取れることだけを書く。
+Atlassian はこの部品を廃止する予定で、使い方（Usage）のページを置いていない。代わりに Page layout を勧めているが、その Page layout もすでに非推奨で、いまの後継は[ナビゲーションの骨格（Navigation system）](../navigation-system/)。このページには、見本（Examples）と部品の値から読み取れることだけを書く。
 
 ## よい使い方
 
@@ -67,3 +67,4 @@ Atlassian はこの部品を廃止する予定で、使い方（Usage）のペ�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Page をトレースした |
+| 2026-12-03 | 後継の案内を Navigation system に直した（Page layout も非推奨になっていた） |

@@ -54,6 +54,8 @@
   --neutral-800: #505258;
   --neutral-900: #3B3D42;
   --neutral-1000: #292A2E;
+  --neutral-1100: #1E1F21;
+  --neutral-1200: #000000;
   --neutral-100a: #17171708;
   --neutral-200a: #0515240F;
   --neutral-300a: #0B120E24;
@@ -99,6 +101,7 @@
   --orange-100: #FFF5DB;
   --orange-200: #FCE4A6;
   --orange-300: #FBC828;
+  --orange-400: #FCA700;
   --orange-500: #F68909;
   --orange-600: #E06C00;
   --orange-700: #BD5B00;
@@ -394,6 +397,23 @@
   --color-background-neutral-bold-pressed: var(--neutral-800);
   --color-background-success-bold-hovered: var(--lime-800);
   --color-background-success-bold-pressed: #3F5224;
+
+  /* ===== Rovo UI（Atlassian の AI のブランド）の値（2026-12-03。@atlaskit/tokens 20.15.0） =====
+     いまの媒体では使わない。patterns/ai の各ページが参照する。 */
+  --color-rovo-background-brand-bold: var(--neutral-1200);
+  --color-rovo-background-brand-bold-hovered: var(--neutral-1100);
+  --color-rovo-background-brand-bold-pressed: var(--neutral-1000);
+  --color-rovo-border-blue: var(--blue-700);
+  --color-rovo-border-purple: var(--purple-600);
+  --color-rovo-border-saffron: var(--orange-400);
+  --color-rovo-border-lime: var(--lime-600);
+  --color-rovo-icon-blue: var(--blue-700);
+  --color-rovo-icon-purple: var(--purple-600);
+  --color-rovo-icon-saffron: var(--orange-400);
+  --color-rovo-icon-lime: var(--lime-600);
+  --elevation-rovo-surface-overlay: var(--neutral-100);
+  --elevation-rovo-surface-overlay-hovered: var(--neutral-200);
+  --elevation-rovo-surface-overlay-pressed: var(--neutral-300);
 }
 
 /*
@@ -575,4 +595,20 @@
   --color-background-neutral-bold-pressed: #A9ABAF;
   --color-background-success-bold-hovered: #B3DF72;
   --color-background-success-bold-pressed: #BDE97C;
+
+  /* Rovo UI の値（2026-12-03） */
+  --color-rovo-background-brand-bold: #FFFFFF;
+  --color-rovo-background-brand-bold-hovered: #E2E3E4;
+  --color-rovo-background-brand-bold-pressed: #CECFD2;
+  --color-rovo-border-blue: #357DE8;
+  --color-rovo-border-purple: #BF63F3;
+  --color-rovo-border-saffron: #FCA700;
+  --color-rovo-border-lime: #82B536;
+  --color-rovo-icon-blue: #357DE8;
+  --color-rovo-icon-purple: #BF63F3;
+  --color-rovo-icon-saffron: #FCA700;
+  --color-rovo-icon-lime: #82B536;
+  --elevation-rovo-surface-overlay: #242528;
+  --elevation-rovo-surface-overlay-hovered: #2B2C2F;
+  --elevation-rovo-surface-overlay-pressed: #303134;
 }

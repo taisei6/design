@@ -4,7 +4,7 @@ nav: Code
 lead: 文中の短いコードと、何行もあるコードを、本文と見分けて示す。
 order: 1001
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 Atlassian の Code には、文中に置く短いコード（code）と、何行もあるコードのかたまり（code block）の2つがある。このページでは両方を扱う。
@@ -58,6 +58,8 @@ Atlassian の Code には、文中に置く短いコード（code）と、何行
 
 Markdown では、バッククォート1つで囲んだものが文中のコード、3つ並べた行で囲んだものがコードのかたまりになる。ルールブックは、文中のコードを本文の 0.8125 倍、地を `--color-background-neutral`、角の丸み 4px にしている。コードのかたまりは、地を `--elevation-surface-sunken`、角の丸み 8px、文字を 13px にしている。かたまりの地は Atlassian（`--color-background-neutral`）と違う。——Draft
 
+Wiki のコードは、文中もかたまりも本文の 0.875 倍の文字にしている。かたまりの地は Atlassian と同じ `--color-background-neutral`、内側 8px、行送り 20px。——Convention
+
 ### スライド
 
 コードの文字も、[文字](../../foundations/typography/)の「スライド」の節の段（本文 32px、補足 24px）に合わせる。20px より小さくしない。スライドに置くコードの書体は、まだ決めていない。——Draft
@@ -95,3 +97,4 @@ Web と同じく、文中のコードとかたまりを分ける。——Draft
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Code と Code block をトレースした |
+| 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |

@@ -4,7 +4,7 @@ nav: Table
 lead: 値や比較を、行と列で見せる。
 order: 1005
 group: Text and data display
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 Atlassian の Table は試作の部品で、いまは製品での利用を勧めていない（代わりに[操作できる表](../dynamic-table/)を勧めている）。使い方のページもない。このページでは、Atlassian が「簡単な表はふつうの HTML の表で作る」としていることに従い、Table の見本と、Dynamic table・Table tree の表の決まりから、ふつうの表の決まりをまとめる。
@@ -67,6 +67,8 @@ Atlassian の Table は試作の部品で、いまは製品での利用を勧め
 
 ルールブックと Wiki の表は、Markdown の表で書く。ルールブックの表は横線だけにし、文字は `--font-ui`（14px）、見出しのマスは太さ 600 の `--color-text-subtle`、見出しの下に 2px、行の間に 1px の線（どちらも `--color-border`）を引く。——Convention
 
+Wiki の表は、Atlassian の本文の表と同じにしている。行の高さ 48px、マスの内側 8px、文字は上下の中央。見出しのマスは太さ 700 の `--color-text`。そのため、見出しの太さと色、行の高さがルールブックの表（太さ 600 の `--color-text-subtle`）と違う。どちらかにそろえるかは、まだ決めていない。——Draft
+
 ### スライド
 
 表を置くときも、線は横だけにする。文字は[文字](../../foundations/typography/)の「スライド」の節の段から選び、20px より小さくしない。——Draft
@@ -114,3 +116,4 @@ Atlassian の Table の値（参考）。
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Table をトレースし、Dynamic table と Table tree の表の決まりを足した |
+| 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |

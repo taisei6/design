@@ -4,7 +4,7 @@ nav: Breadcrumbs
 lead: サイトの階層の中で、いまのページがどこにあるかを、上の段から順に示す。
 order: 701
 group: Navigation
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## よい使い方
@@ -76,10 +76,11 @@ Atlassian と違う点：項目がリンクでない、いまのページが入�
 Quartz のパンくずを使い、見た目を `quartz/styles/custom.scss` でルールブックにそろえている。——Draft
 
 - 中身は「Home / フォルダ / … / いまのページ」。すべての項目がリンクで、全体がナビの区画（`<nav>`）になっている。Atlassian の形に近い。
-- 区切りは Quartz の「❯」を隠し、CSS で「/」を出している。左右の間は 6px。
-- 文字は `--font-caption`（13px）、色は `--color-text-subtlest`。マウスを重ねると `--color-text` に変わる（下線は出ない）。
+- 区切りは Quartz の「❯」を隠し、CSS で「/」を出している。左右の間は 8px。
+- 文字は 14/20、色は `--color-text-subtlest`。マウスを重ねると下線が出る（色は変えない）。Atlassian と同じ合図。
+- いまのページの項目は押せない（`pointer-events: none`）。
 
-Atlassian と違う点：いまのページの項目が自分自身へのリンクで、「現在のページ」の印がない。マウスを重ねたときの合図が下線でなく色。——Draft
+Atlassian とほぼ同じ形になった。——Draft
 
 ### スライド
 
@@ -110,3 +111,4 @@ Atlassian と違う点：いまのページの項目が自分自身へのリン�
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Breadcrumbs をトレースした。ルールブックと Wiki の今の形との違いを書いた |
+| 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
