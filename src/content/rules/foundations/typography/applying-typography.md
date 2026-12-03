@@ -142,7 +142,7 @@ Atlassian の太さは、ふつう（regular）、中くらい（medium）、や
 
 ### 階層は大きさ、太さ、色で作る
 
-階層とは、太さと大きさの差で、どの中身がいちばん大事かをすぐ見えるようにすることだ。いちばん大事な所（題名など）は、文字の段と太さで目を引く。主な内容と補足は、大きさと文字の色（`--color-text` → `--color-text-subtle` → `--color-text-subtlest`）で分ける。見出しに色は付けない（[Color](/design/foundations/color/) を参照）。——Convention
+階層とは、太さと大きさの差で、どの中身がいちばん大事かをすぐ見えるようにすることだ。いちばん大事な所（題名など）は、文字の段と太さで目を引く。主な内容と補足は、大きさと文字の色（`--color-text` → `--color-text-subtle`・`--color-text-subtlest`）で分ける。明るいときの Web では文字の色は 2 段で、subtle と subtlest は同じ値なので、その間は大きさと太さで分ける（[Color](/design/foundations/color/) の「文字の濃さは 2 段」）。見出しに色は付けない（[Color](/design/foundations/color/) を参照）。——Convention
 
 ### 書き方
 
@@ -189,3 +189,4 @@ Atlassian の古い製品（Data Center）では、新しい機能に Atlassian 
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の Applying typography をトレースした。[Typography](/design/foundations/typography/) にあった使い分け、見出しと本文の決まり、metric の使い方、リンク、大文字、文字を切らない、1行の長さ、階層をここへ移し、文字のスタイルとトークンの対応、アクセシビリティ、4つの太さ、案内と教育のサイトを足した |
+| 2026-12-03 | 文字の色が 2 段になったことを、階層の決まりに書き足した |

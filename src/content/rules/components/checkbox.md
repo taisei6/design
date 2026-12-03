@@ -66,11 +66,11 @@ updated: 2026-12-02
 |---|---|---|
 | `--color-border-input` | `#7D818A` | 選んでいない枠 |
 | `--color-background-input` | `#FFFFFF` | 選んでいない面 |
-| `--color-background-selected-bold` | `#1868DB` | 選んだときの面 |
+| `--color-background-selected-bold` | `#EF5600` | 選んだときの面 |
 | `--color-icon-inverse` | `#FFFFFF` | 選んだときの印 |
 | `--color-border-danger` | `#E2483D` | 誤りのときの枠 |
 | `--color-text-danger` | `#AE2E24` | 必須の印（`*`） |
-| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#292A2E`・2px | キーボードで選んだときの枠 |
 
 ## 根拠と出典
 

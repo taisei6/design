@@ -123,7 +123,7 @@ updated: 2026-12-03
 | マスの内側の余白 | `--space-1`、`--space-2` | 上下 4px、左右 8px | |
 | 表の名前の文字 | `font.heading.medium` | 653 20px / 24px | 上 24px、下 8px |
 | マウスを重ねた行 | `--color-background-neutral-subtle-hovered` | `#0515240F` | |
-| 選んだ行 | `--color-background-selected` | `#E9F2FE` | マウスを重ねると `--color-background-selected-hovered` |
+| 選んだ行 | `--color-background-selected` | `#0515240F` | マウスを重ねると `--color-background-selected-hovered` |
 | フォーカス | `--color-border-focused`、`--border-width-focused` | 2px の枠 | |
 | 読み込み中の中身 | `--opacity-loading` | 0.2 | Atlassian の `opacity.loading` |
 
@@ -141,3 +141,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Dynamic table をトレースした |
 | 2026-12-03 | Atlassian と照合し、並べ替えの鍵、行の入れ替え、ページ送りの出方、操作できる行、関係する部品、削除後のフォーカスの理由を足した |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、値の表の選んだ行の地（青から中立の灰）を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

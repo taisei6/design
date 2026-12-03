@@ -53,7 +53,9 @@ import Example from '../../../components/Example.astro';
 | エラー（error） | 何かをしたあとに問題が起きたとき。接続の問題にも使う | エラーの形、赤 |
 | 確認（confirmation） | 行動を終えたことを知らせるとき | 成功の形、緑 |
 | 情報（info） | 行動を求めない補足の情報 | 情報の形、紫 |
-| 接続（connectivity） | 詳しい情報を見るにはログインが要ることを知らせるとき。注意とエラーが合わないときだけ使う | 注意の形、青 |
+| 接続（connectivity） | 詳しい情報を見るにはログインが要ることを知らせるとき。注意とエラーが合わないときだけ使う | 注意の形、黒（`--color-icon`。Atlassian は青） |
+
+Atlassian は接続のアイコンをブランドの青（`color.icon.brand`）にする。ルールブックでは `--color-icon-brand` が橙で、注意（`--color-icon-warning` `#E06C00`）と形も色も近くなるので、接続のアイコンは黒（`--color-icon`）にする。注意の橙と、色で見分けられる。——Draft
 
 ### 色はアイコンだけに付ける
 
@@ -117,7 +119,7 @@ import Example from '../../../components/Example.astro';
 | エラーのアイコン | `--color-icon-danger` `#C9372C` | |
 | 確認のアイコン | `--color-icon-success` `#6A9A23` | |
 | 情報のアイコン | `--color-icon-discovery` `#AF59E1` | |
-| 接続のアイコン | `--color-icon-brand` `#1558BC` | Atlassian の `color.icon.brand` |
+| 接続のアイコン | `--color-icon` `#292A2E` | Atlassian は `color.icon.brand`（青）。橙だと注意と見分けにくいので黒にした |
 
 ## 根拠と出典
 
@@ -132,3 +134,4 @@ import Example from '../../../components/Example.astro';
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Inline message をトレースした |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、接続の種類のアイコンの色（青から黒）を書き直した。橙だと注意と見分けにくい（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

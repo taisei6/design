@@ -178,8 +178,8 @@ Atlassian の ESLint には、ブラウザーのドラッグ＆ドロップを�
 | 姿の最大 | 280×280px | — |
 | 二番目の操作のときのカーソルの遅れ | 800ms | — |
 | 閉じた項目を開くまで | 500ms | — |
-| 区画の地（落とせる） | `color.background.droptarget`：明るい `#E9F2FE` / ダーク `#1C2B42` | `--color-background-droptarget` |
-| 区画の地（受け取る） | `color.background.droptarget.hovered`：明るい `#CFE1FD` / ダーク `#123263` | `--color-background-droptarget-hovered` |
+| 区画の地（落とせる） | `color.background.droptarget`：明るい `#0515240F` / ダーク `#1C2B42` | `--color-background-droptarget` |
+| 区画の地（受け取る） | `color.background.droptarget.hovered`：明るい `#0B120E24` / ダーク `#123263` | `--color-background-droptarget-hovered` |
 | 区画の地の変化 | 350ms、`cubic-bezier(0.15, 1.0, 0.3, 1.0)` | まだない |
 | 動かした要素の光り | `color.background.selected`、700ms、`cubic-bezier(0.25, 0.1, 0.25, 1.0)` | 色は `--color-background-selected`。時間と曲線はまだない |
 | 取っ手の押せる範囲 | 24×24px（取っ手だけがドラッグできるとき）、16×16px（重ねたときだけ出すとき） | — |

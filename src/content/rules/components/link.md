@@ -17,7 +17,7 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 
 ### 文中のリンクは、色と下線の両方で示す
 
-ふつうのリンク（default）は青い文字に下線が付く。まわりの文と見分けられることは、アクセシビリティの要件である。文の中では、下線のない控えめなリンク（subtle）を使わない。——Standard
+ふつうのリンク（default）は、文字の色と下線で示す。Atlassian は青い文字に下線を付ける。ルールブックでは、文字は灰（`--color-link`）にして、下線で見分ける。マウスを重ねると、下線が橙の 2px になる。まわりの文と見分けられることは、アクセシビリティの要件である。文の中では、下線のない控えめなリンク（subtle）を使わない。——Standard
 
 ### 控えめなリンクは、まわりでリンクとわかるときだけ
 
@@ -53,7 +53,7 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 | 控えめ（subtle） | `--color-text-subtle`、ふだんは下線なし。マウスを重ねると下線 | ナビ、パンくずなど、置き場所でリンクとわかるところ |
 | 反転（inverse） | `--color-text-inverse` | 濃い地の上 |
 
-訪れたことのあるリンクは `--color-link-visited`（紫）にする。反転のリンクは、コントラストが足りなくなるので訪問済みの色を付けない。——Convention
+Atlassian は、訪れたことのあるリンクを `--color-link-visited`（紫）にする。ルールブックでは、訪問済みもふつうのリンクと同じ灰にする（文字に色を付けない）。反転のリンクは、コントラストが足りなくなるので訪問済みの色を付けない。——Convention
 
 リンクは、まわりの文字の書体と大きさを受け継ぐ。文の中では、必要なら次の行に折り返す。——Convention
 
@@ -82,11 +82,11 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 
 `src/styles/base.css` の `.prose a` で、本文のリンクを Atlassian のふつうのリンクと同じにしている。——Draft
 
-- 色は `--color-link`、下線は 1px、文字からの距離 3px。
+- 色は `--color-link`、下線は 1px、文字からの距離 3px。マウスを重ねると、下線が橙（`--brand-orange`）の 2px になる。
 - 訪問済みは `--color-link-visited`、押している間は `--color-link-pressed`、訪問済みで押している間は `--color-link-visited-pressed`。
 - 外へ出るリンクにアイコンは付けず、同じ窓で開く。Atlassian の「新しい窓は必要なときだけ」に合っている。
 
-本文の外にある移動の部品は、控えめなリンクにしている。左ナビ（`SideNav.astro`）は `--color-text-subtle`、目次（`Toc.astro`）は `--color-text-subtlest`（重ねると下線）、前後のページ（`Pager.astro`）は `--color-text` で、どれも青にせず下線も付けない。——Draft
+本文の外にある移動の部品は、控えめなリンクにしている。左ナビ（`SideNav.astro`）は `--color-text-subtle`、目次（`Toc.astro`）は `--color-text-subtlest`（重ねると下線）、前後のページ（`Pager.astro`）は `--color-text` で、どれも下線を付けない。——Draft
 
 ### Wiki（Quartz）
 
@@ -108,11 +108,11 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-link` | `#1558BC` | ふつうのリンク |
-| `--color-link-pressed` | `#144794` | 押している間 |
-| `--color-link-visited` | `#803FA5` | 訪問済み |
-| `--color-link-visited-pressed` | `#48245D` | 訪問済みで押している間 |
-| `--color-text-subtle` | `#3B3D42` | 控えめなリンク |
+| `--color-link` | `#505258` | ふつうのリンク |
+| `--color-link-pressed` | `#292A2E` | 押している間 |
+| `--color-link-visited` | `#505258` | 訪問済み。ふつうのリンクと同じ灰 |
+| `--color-link-visited-pressed` | `#292A2E` | 訪問済みで押している間 |
+| `--color-text-subtle` | `#505258` | 控えめなリンク |
 | `--color-text-inverse` | `#FFFFFF` | 反転のリンク |
 | 下線 | 1px、文字から 3px | このルールブックと Wiki の値。Atlassian は太さと距離を決めていない（ブラウザの既定） |
 
@@ -133,3 +133,5 @@ URL が変わるならリンク、その場で何かが起きる（送る、開�
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
 | 2026-12-03 | Atlassian と照合し、ナビの項目と編集できる中身でのリンクの使い分け、見た目を変えるときは anchor で組むこと、短い句に張る理由を足した |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、ふつうのリンクと訪問済みの色の説明を、灰の文字＋下線（重ねると橙の 2px）に書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

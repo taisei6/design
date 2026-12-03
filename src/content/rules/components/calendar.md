@@ -55,19 +55,21 @@ updated: 2026-12-02
 
 ## 値
 
-`@atlaskit/calendar` が使っている色の役割。今日の日付は、太字・下線・青の文字で示す。そのほかの部分への当て方は、アプリを作るときに確かめる。——Convention
+`@atlaskit/calendar` が使っている色の役割。今日の日付は、太字・下線で示す（Atlassian は青の文字も足す。ルールブックでは文字に色を付けず、黒の太字にする）。そのほかの部分への当て方は、アプリを作るときに確かめる。——Convention
+
+選んだ日は、Atlassian では濃い青の地（`selected.bold`）に白の文字にする。ルールブックでは、橙の地に白の文字だと 3.5:1 で文字に要る 4.5:1 に届かないので、主ボタンと同じ黒の地（`--color-background-brand-bold`）に白の文字（`--color-text-inverse`、14:1）にする。橙は使わない。——Draft
 
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
-| `--color-background-selected-bold` | `#1868DB` | `-hovered` `#1558BC`、`-pressed` `#123263` も使う |
-| `--color-background-selected-hovered` | `#CFE1FD` | |
+| `--color-background-brand-bold` | `#292A2E` | 選んだ日の地。`-hovered` `#1E1F21`、`-pressed` `#000000` も使う。Atlassian は `selected.bold`（青） |
+| `--color-background-selected-hovered` | `#0B120E24` | |
 | `--color-text` | `#292A2E` | |
-| `--color-text-subtle` | `#3B3D42` | |
+| `--color-text-subtle` | `#505258` | |
 | `--color-text-subtlest` | `#505258` | |
 | `--color-text-inverse` | `#FFFFFF` | |
-| `--color-text-selected` | `#1558BC` | |
+| `--color-text-selected` | `#292A2E` | |
 | `--color-text-disabled` | `#080F214A` | |
-| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだ日の枠 |
+| `--color-border-focused` | `#292A2E`・2px | キーボードで選んだ日の枠 |
 
 ## 根拠と出典
 
@@ -81,3 +83,6 @@ updated: 2026-12-02
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Calendar をトレースした |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、今日の日付の印（青の文字から黒の太字）と、選んだ日の hovered・pressed の値を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |
+| 2026-12-03 | 選んだ日の地を、橙では白の文字が 4.5:1 に届かないので、黒（`--color-background-brand-bold`）にした |

@@ -121,11 +121,11 @@ Atlassian は、新しい版のドロップダウンメニューを beta とし�
 |---|---|---|
 | `--elevation-surface-overlay` | `#FFFFFF` | メニューの面（マウスを重ねると `#F0F1F2`、押すと `#DDDEE1`） |
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | メニューの影 |
-| `--color-background-selected` | `#E9F2FE` | 選んでいる項目の面 |
+| `--color-background-selected` | `#0515240F` | 選んでいる項目の面 |
 | `--color-text` | `#292A2E` | 項目の文字 |
-| `--color-text-subtle` | `#3B3D42` | |
+| `--color-text-subtle` | `#505258` | |
 | `--color-text-danger` | `#AE2E24` | |
-| `--color-border-focused` | `#1868DB`・2px | キーボードで選んだ項目の枠 |
+| `--color-border-focused` | `#292A2E`・2px | キーボードで選んだ項目の枠 |
 
 ## 根拠と出典
 
@@ -143,3 +143,4 @@ Atlassian は、新しい版のドロップダウンメニューを beta とし�
 | 2026-12-03 | Atlassian と照合し、項目の折り返し・補足の文・前後の要素・押せない項目、読み込み中、横いっぱい、重なりの順、新しい版（beta）との違いを足した |
 | 2026-12-03 | 下のページ（Dropdown item、Dropdown item checkbox、Dropdown item radio、Dropdown menu (Beta)）を別のページに分け、ここには要約とリンクを残した |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |

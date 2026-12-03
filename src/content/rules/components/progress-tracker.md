@@ -73,11 +73,11 @@ updated: 2026-12-03
 
 | 部分 | トークン | 値（明るい / ダーク） | 補足 |
 |---|---|---|---|
-| 進みの棒、いまと済んだ点 | `--color-background-brand-bold` | `#1868DB` / `#669DF1` | 棒の高さ 8px、端は丸める |
+| 進みの棒、いまと済んだ点 | `--color-background-brand-bold` | `#292A2E` / `#669DF1` | 棒の高さ 8px、端は丸める |
 | まだの点 | `--color-background-neutral-bold` | `#292A2E` / `#CECFD2` | Atlassian の `color.background.neutral.bold` |
 | 戻れない点 | `--color-background-disabled` | `#0515240F` / `#E3E4F21F` | Atlassian の `color.background.disabled` |
 | 点の大きさ | — | 8px の丸 | |
-| いまの名前 | `--color-text-brand` | `#1558BC` / `#669DF1` | 太字 |
+| いまの名前 | `--color-text-brand` | `#292A2E` / `#669DF1` | 太字 |
 | 済んだ名前 | `--color-text` | `#292A2E` / `#CECFD2` | 太字。マウスを重ねるとリンクの色と下線 |
 | まだの名前 | `--color-text-subtlest` | `#505258` / `#96999E` | |
 | 戻れない名前 | `--color-text-disabled` | `#080F214A` / `#E5E9F640` | 太字。Atlassian の `color.text.disabled` |

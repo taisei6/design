@@ -77,7 +77,7 @@ updated: 2026-12-02
 | 部分 | トークン | 値（明るい / ダーク） | 補足 |
 |---|---|---|---|
 | いまの点（ふつう） | `--color-icon` | `#292A2E` / `#CECFD2` | Atlassian の `color.icon` |
-| いまの点（主） | `--color-icon-brand` | `#1558BC` / `#669DF1` | Atlassian の `color.icon.brand` |
+| いまの点（主） | `--color-icon-brand` | `#EF5600` / `#669DF1` | Atlassian の `color.icon.brand` |
 | いまの点（助け） | `--color-icon-discovery` | `#AF59E1` / `#BF63F3` | |
 | いまの点（反転） | `--color-icon-inverse` | `#FFFFFF` / `#1F1F21` | Atlassian の `color.icon.inverse` |
 | ほかの点の地 | `--elevation-surface` | `#EEEEEE` / `#1F1F21` | 反転のときは透明 |

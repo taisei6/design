@@ -66,7 +66,7 @@ updated: 2026-12-02
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
 | `--color-text` | `#292A2E` | |
-| `--color-text-subtle` | `#3B3D42` | |
+| `--color-text-subtle` | `#505258` | |
 | `--color-text-subtlest` | `#505258` | |
 | `--color-text-disabled` | `#080F214A` | |
 
@@ -82,3 +82,4 @@ updated: 2026-12-02
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Comment をトレースした |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |

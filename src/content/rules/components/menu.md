@@ -104,9 +104,9 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | 項目にマウスを重ねたとき |
-| `--color-background-selected` | `#E9F2FE` | 選んでいる項目の地 |
-| `--color-text-selected` | `#1558BC` | 選んでいる項目の文字 |
-| `--color-border-focused` | `#1868DB` | キーボードで選んだときの枠 |
+| `--color-background-selected` | `#0515240F` | 選んでいる項目の地 |
+| `--color-text-selected` | `#292A2E` | 選んでいる項目の文字 |
+| `--color-border-focused` | `#292A2E` | キーボードで選んだときの枠 |
 
 ## 根拠と出典
 

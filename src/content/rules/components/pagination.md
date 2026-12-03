@@ -80,9 +80,9 @@ updated: 2026-12-03
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | 番号にマウスを重ねたとき |
-| `--color-background-selected` | `#E9F2FE` | いまのページの番号の地 |
-| `--color-text-selected` | `#1558BC` | いまのページの番号の文字 |
-| `--color-border-selected` | `#1868DB` | いまのページの番号の縁。太さ 1px（`--border-width`） |
+| `--color-background-selected` | `#0515240F` | いまのページの番号の地 |
+| `--color-text-selected` | `#292A2E` | いまのページの番号の文字 |
+| `--color-border-selected` | `#EF5600` | いまのページの番号の縁。太さ 1px（`--border-width`） |
 | 見せる数の既定 | 7 | `@atlaskit/pagination` の `max` の既定値 |
 
 ## 根拠と出典

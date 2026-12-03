@@ -69,7 +69,7 @@ updated: 2026-12-02
 | `--color-background-success-bold` | `#5B7F24` | `#94C748` | 入っているときの地 |
 | `--color-icon-inverse` | `#FFFFFF` | `#1F1F21` | つまみとアイコン |
 | `--color-background-disabled` | `#0515240F` | `#E3E4F21F` | 押せないときの地 |
-| `--color-border-focused` | `#1868DB`・2px | `#8FB8F6`・2px | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#292A2E`・2px | `#8FB8F6`・2px | キーボードで選んだときの枠 |
 | 大きさ | 32×16px（ふつう）、40×20px（大） | | Atlassian の `space.400`×`space.200`、`space.500`×`space.250` |
 
 マウスを重ねたときと押したときの地は、切れているとき `#3B3D42`・`#505258`、入っているとき `#4C6B1F`・`#3F5224` になる（明るいとき）。——Convention

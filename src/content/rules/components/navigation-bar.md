@@ -12,13 +12,13 @@ updated: 2026-12-03
 
 ナビゲーションの骨格（navigation system）は、ページの区画（上のナビ、左ナビ、本文など）と、その中に置くナビの部品をまとめたもの。どのページでも同じ骨格にすると、読む人は迷わない。
 
-### 現在地は、地・文字・太さ・印の4つで示す
+### 現在地は、黒の太字と橙の印で示す
 
-いま開いているページの項目は、薄い青の地（`--color-background-selected`）、青い文字（`--color-text-selected`）、太字、左端の縦の印の4つで示す。色だけに頼らないよう、太字と印を必ず付ける。——Convention
+Atlassian は、いま開いているページの項目を、薄い青の地、青い文字、太字、左端の縦の印の4つで示す。ルールブックでは、面を塗らず、黒の太字（`--color-text-selected`、太さ 600）と、左端の橙の線（`--color-background-selected-bold`、幅 2px、高さ 12px）で示す。色だけに頼らないよう、太字と印を必ず付ける。——Convention
 
 ### フォーカスとは分ける
 
-キーボードで選んだ項目には、現在地とは別に、2px の青い枠（`--color-border-focused`）を付ける。現在地の項目にフォーカスが来たら、両方を見せる。——Convention
+キーボードで選んだ項目には、現在地とは別に、2px の黒い枠（`--color-border-focused`）を付ける。現在地の項目にフォーカスが来たら、両方を見せる。——Convention
 
 ### 区画の幅と格子は、Layout に従う
 
@@ -93,9 +93,9 @@ updated: 2026-12-03
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-background-selected` | `#E9F2FE`（マウスを重ねると `#CFE1FD`） | 現在地の地 |
-| `--color-text-selected` | `#1558BC` | 現在地の文字。太さは 600 |
-| `--color-background-selected-bold` | `#1868DB` | 左端の印。幅 2px、高さ 12px、上下の真ん中 |
+| `--color-background-selected` | `#0515240F`（マウスを重ねると `#0B120E24`） | 選んだ項目の地。ルールブックの左ナビの現在地には塗らない |
+| `--color-text-selected` | `#292A2E` | 現在地の文字。太さは 600 |
+| `--color-background-selected-bold` | `#EF5600` | 左端の印。幅 2px、高さ 12px、上下の真ん中 |
 
 区画の寸法（Atlassian の既定・最小・最大の幅）は [Layout](/design/components/navigation-system/layout/) に、上のナビの項目の寸法は [Top nav items](/design/components/navigation-system/top-nav-items/) に書く。
 
@@ -127,3 +127,4 @@ Atlassian の Page layout、Side navigation、Atlassian navigation は非推奨�
 | 2026-12-03 | このルールブックの節を、TK Wiki と同じ骨格に戻した今の寸法に書き直した |
 | 2026-12-03 | 下のページ（Layout、Top nav items）を別のページに分け、ここには要約とリンクを残した |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、現在地とフォーカスの示し方（青の地と文字から、黒の太字と橙の印へ）を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |

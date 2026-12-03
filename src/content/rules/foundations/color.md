@@ -13,15 +13,23 @@ updated: 2026-12-03
 
 ### まず無彩色で組む
 
-文字、線、面は無彩色にする。見出しにも色を付けない。文字の階層は、濃さの3段（`text` → `text-subtle` → `text-subtlest`）と、大きさ・太さで作る。——Convention
+文字、線、面は無彩色にする。見出しにも色を付けない。文字の階層は、濃さの 2 段（`text` → `text-subtle`・`text-subtlest`）と、大きさ・太さで作る（下の「文字の濃さは 2 段」）。——Convention
 
-### 青は5つの役割だけに使う
+### アクセントは橙の印だけ
 
-青（Atlassian の brand）を使うのは、主ボタン、リンク、キーボードのフォーカス、選択中・現在地、情報の5つだけ。飾りや見出しには使わない。——Convention
+有彩色のアクセントは、橙 `#EF5600`（`--brand-orange`。[taito-hasegawa.com](https://taito-hasegawa.com/) の橙）の 1 色だけにする。使うのは、地の上に置く印だけ：現在地の線、選んだタブの下線、チェックした欄の地、いまの点（`--color-border-selected`、`--color-background-selected-bold`、`--color-icon-brand`）。飾りや見出しには使わない。——Draft
+
+橙は地 `#EEEEEE` に 3.0:1 で、図や線に要る 3:1 は満たすが、文字に要る 4.5:1 には届かない。だから文字には使わない。少し暗い地（sunken、2.8:1）や灰の塗り（2.6:1）の上にも置かない。——Standard
+
+ほかの役割は、色ではなく黒と灰で示す。主ボタンは黒地に白い文字（`--color-background-brand-bold` `#292A2E`）、キーボードのフォーカスは黒の 2px の枠（`--color-border-focused`）、リンクは灰の文字と下線（`--color-link` `#505258`、ポインタを重ねると下線が橙）、選択中・現在地と強調の語は黒の太字（`--color-text-selected`、`--color-text-brand`）、情報（注記）は中立の灰の地。——Draft
+
+Atlassian は、この 5 つの役割（主ボタン、リンク、フォーカス、選択中・現在地、情報）に青を使う。白の地ではよく働くが、色みのない灰の地では、青が灰になじまなかった（2026-12-03 にユーザーが判断）。灰の地に合う色を、明るさをそろえて色相と彩度を変えた候補から選び、橙にした。——Draft
+
+成功・注意・危険・新しいことの意味の色は、Atlassian のまま残す。ダークの値も、まだ Atlassian の青のまま。——Draft
 
 ### 値ではなく役割で選ぶ
 
-「この青がちょうどいい」で選ばない。「これはリンクだから `--color-link`」と、役割の名前で選ぶ。値で選ぶと、ダークモードや値の変更で崩れる。——Convention
+「この色がちょうどいい」で選ばない。「これはリンクだから `--color-link`」と、役割の名前で選ぶ。値で選ぶと、ダークモードや値の変更で崩れる。——Convention
 
 ### 色だけで意味を伝えない
 
@@ -93,9 +101,21 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 Web のページの地（`--elevation-surface`）は、白ではなく明るい灰の `#EEEEEE` にする。色みのない灰で、[taito-hasegawa.com](https://taito-hasegawa.com/) の地と同じ値。粒などの質感は付けず、平らに塗る。カード、ポップアップ、入力欄（`--elevation-surface-raised`、`--elevation-surface-overlay`、`--color-background-input`）は白のままにして、地から浮いて見せる。スライドと印刷する文書の地は白にする。——Draft
 
-灰の地の上でも明るさの差を保つため、次の役割は Atlassian の値より 1 段濃くした。`--color-text-subtle`（neutral-900、地の上で 9.4:1）、`--color-text-subtlest`（neutral-800、6.7:1）、`--color-link`・`--color-text-brand`・`--color-text-selected`（blue-800、5.7:1）、`--color-border-input`（neutral-600、3.4:1）、`--color-border-focused`（blue-700、4.5:1）。Atlassian の値のままだと、補足の文字とリンクが 4.4:1 で 4.5:1 に届かない。——Standard
+灰の地の上でも明るさの差を保つため、次の役割は Atlassian の値より濃くした。`--color-text-subtle` と `--color-text-subtlest`（どちらも neutral-800、地の上で 6.7:1。下の「文字の濃さは 2 段」）、`--color-link`・`--color-text-brand`・`--color-text-selected`（blue-800、5.7:1）、`--color-border-input`（neutral-600、3.4:1）、`--color-border-focused`（blue-700、4.5:1）。Atlassian の値のままだと、補足の文字とリンクが 4.4:1 で 4.5:1 に届かない。——Standard
 
 意味を表すアイコンの色（`--color-icon-success`、`--color-icon-warning`、`--color-icon-accent-*` の一部）は、灰の地の上で 2.9:1 前後になり、図に要る 3:1 に届かない。灰の地の上にじかに置くときは、文字と組にして、色だけで意味を伝えない。——Draft
+
+### 文字の濃さは 2 段
+
+明るいときの Web では、文字の濃さを 2 段にする。本文・題名・見出しは `--color-text`（`#292A2E`）、導入文・ナビの項目・補足・パンくず・目次・日付は `--color-text-subtle` と `--color-text-subtlest`（どちらも `#505258`）。2 つの名前は残し、値を同じにする。——Draft
+
+2 段目の中の違い（ナビの項目と、その上のまとまりの名前など）は、色ではなく大きさと太さで付ける。たとえばナビの項目は 14px・500、まとまりの名前は 12px・700、目次は 12px・500 にする。——Draft
+
+灰の地では、文字に使える明るさの幅が白の地より狭い。APCA（WCAG 3 の候補の明るさの差の計算）で、同じ文字の色の値は白から `#EEEEEE` に移ると約 Lc 10 下がる。その幅を 3 段に分けると、段の差が Lc 6〜8 しかなく、見分けにくい。濃さは 2 段（Lc 91 と 77）にして、残りの階層を大きさ・太さ・余白に任せる。Material 3（on-surface と on-surface-variant）、Radix（step 12 と 11）、Vercel Geist（gray-1000 と 900）も、読ませる文字の色は 2 段にしている。——Convention
+
+2 段目の `#505258` は、14px の細い文字でも APCA の本文の目安 Lc 75 を満たす。これより薄い灰は、読ませる文字に使わない。——Standard
+
+ダークの値は Atlassian のまま（subtle `#A9ABAF`、subtlest `#96999E`）にしている。——Draft
 
 ### まとまりを囲む地
 
@@ -107,7 +127,7 @@ Web のページの地（`--elevation-surface`）は、白ではなく明るい�
 
 ### 選択中と現在地
 
-選択中は、薄い青の地と青い文字に、もう1つ形の手がかり（左端の印、下線、チェックなど）を加える。キーボードのフォーカス（2px の青い枠）とは別のものとして扱い、両方が重なったら両方を見せる。——Convention
+選択中・現在地は、黒の太字（`--color-text-selected`）に、形の手がかり（左端の橙の印、橙の下線、チェックなど）を加える。面を塗るときは中立の灰（`--color-background-selected`）にし、そのときは橙の印をその面の上に置かない。キーボードのフォーカス（2px の黒い枠）とは別のものとして扱い、両方が重なったら両方を見せる。——Convention
 
 ### ダークモード
 
@@ -132,7 +152,9 @@ Web のページの地（`--elevation-surface`）は、白ではなく明るい�
 
 青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
 
-流れ図の要の箱と予定表の到達点は、薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
+Web では 2026-12-03 に青のアクセントをやめたが（上の「アクセントは橙の印だけ」）、白い地のスライドの青はまだ変えていない。スライドで青を続けるかは、スライドの決まりとして別に決める。なお、強調の語の役割 `--color-text-brand` は Web と共通なので、いまは黒になっている。——Draft
+
+流れ図の要の箱と予定表の到達点は、薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値はもとの注記（information）の青（`#E9F2FE` の地、`#357DE8` の縁）で、Web の注記が灰になった後も、スライドではこの青を `slides.css` に固定して使う。——Draft
 
 ### 印刷する文書
 
@@ -145,16 +167,20 @@ Web のページの地（`--elevation-surface`）は、白ではなく明るい�
 | `--elevation-surface` | `#EEEEEE` | `#1F1F21` |
 | `--elevation-surface-sunken` | `#E7E7E7` | `#18191A` |
 | `--color-text` | `#292A2E` | `#CECFD2` |
-| `--color-text-subtle` | `#3B3D42` | `#A9ABAF` |
+| `--color-text-subtle` | `#505258` | `#A9ABAF` |
 | `--color-text-subtlest` | `#505258` | `#96999E` |
-| `--color-text-brand` | `#1558BC` | `#669DF1` |
-| `--color-link` | `#1558BC` | `#669DF1` |
+| `--color-text-brand` | `#292A2E` | `#669DF1` |
+| `--color-text-selected` | `#292A2E` | `#669DF1` |
+| `--color-link` | `#505258` | `#669DF1` |
 | `--color-border` | `#0B120E24` | `#E3E4F21F` |
 | `--color-border-bold` | `#7D818A` | `#7E8188` |
-| `--color-border-focused` | `#1868DB` | `#8FB8F6` |
+| `--color-border-focused` | `#292A2E` | `#8FB8F6` |
+| `--color-border-selected` | `#EF5600` | `#669DF1` |
 | `--color-border-input` | `#7D818A` | `#7E8188` |
-| `--color-background-brand-bold` | `#1868DB` | `#669DF1` |
-| `--color-background-selected` | `#E9F2FE` | `#1C2B42` |
+| `--color-background-brand-bold` | `#292A2E` | `#669DF1` |
+| `--color-background-selected` | `#0515240F` | `#1C2B42` |
+| `--color-background-selected-bold` | `#EF5600` | `#669DF1` |
+| `--color-background-information` | `#0515240F` | `#1C2B42` |
 | `--color-background-accent-yellow-subtler` | `#F5E989` | `#533F04` |
 | `--color-text-inverse` | `#FFFFFF` | `#1F1F21` |
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | `#CECED912` |
@@ -178,6 +204,8 @@ Web のページの地（`--elevation-surface`）は、白ではなく明るい�
 - [Atlassian Design System — Design tokens](https://atlassian.design/foundations/tokens/design-tokens)：値ではなく意味で選ぶ
 - [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値
 - [WCAG 2.2 — 1.4.1 Use of Color、1.4.3 Contrast、1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/)：色だけに頼らない、明るさの差
+- [APCA in a Nutshell](https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell)：本文の目安 Lc 75、明るさの差は大きさと太さで必要な量が変わる
+- [Material Design 3 — Tone-based surface color](https://material.io/blog/tone-based-surface-color-m3)、[Radix Colors — Understanding the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)、[Vercel Geist — Colors](https://vercel.com/geist/colors)：読ませる文字の色を 2 段にする例
 - [taito-hasegawa.com](https://taito-hasegawa.com/)：Web の地の灰（`#EEEEEE`）。2026-12-03 にページの計算された背景色で確かめた
 
 ## 変更履歴
@@ -189,3 +217,5 @@ Web のページの地（`--elevation-surface`）は、白ではなく明るい�
 | 2026-12-02 | Atlassian の Color とその下のページから、まだ書いていなかった決まりを加えた（色の種類、名前の読み方、強さ、反転、操作の状態、accent の組み合わせ、色の呼び方） |
 | 2026-12-03 | Atlassian と照合し、accent の10色、役割を状況で選ぶこと、下のページへの案内を足した。accent の細かい決まりは [Accents](/design/foundations/color/accents/)、色の呼び方は [Color picker swatches](/design/foundations/color/color-picker-swatches/) へ移した（中身は変えていない） |
 | 2026-12-03 | Web の地を白から明るい灰（`#EEEEEE`、taito-hasegawa.com と同じ）にした。灰の上で明るさの差を保つため、補足の文字・リンク・入力欄の縁・フォーカスの枠を 1 段濃くした。スライドと印刷の地は白のまま |
+| 2026-12-03 | 文字の濃さを 2 段にした（`--color-text-subtle` を `--color-text-subtlest` と同じ `#505258` に）。2 段目の中の違いは大きさと太さで付ける |
+| 2026-12-03 | 青のアクセントをやめた。アクセントは橙 `#EF5600` の印だけにし、主ボタン・フォーカス・選択中・強調の語は黒、リンクは灰と下線、情報は中立の灰にした |

@@ -71,7 +71,7 @@ extended と full は、新しいページとの見分けがつきにくい。�
 |---|---|---|---|
 | `--elevation-surface-overlay` | `#FFFFFF` | `#2B2C2F` | ドロワーの地。Atlassian の `elevation.surface.overlay` |
 | `--color-blanket` | `#050C1F75` | `#10121499` | 後ろの暗い幕。Atlassian の `color.blanket` |
-| `--color-text-subtle` | `#3B3D42` | `#A9ABAF` | ドロワーの中の文字の既定 |
+| `--color-text-subtle` | `#505258` | `#A9ABAF` | ドロワーの中の文字の既定 |
 | 幅 | 360 ／ 480 ／ 600px ／ 95vw ／ 100vw | | narrow ／ medium ／ wide ／ extended ／ full |
 
 ## 根拠と出典
@@ -88,3 +88,4 @@ extended と full は、新しいページとの見分けがつきにくい。�
 | 2026-12-02 | 初版。Atlassian の Drawer をトレースした |
 | 2026-12-03 | Atlassian と照合し、部分の組み合わせ（中身・横の帯・閉じるボタン）を足した。暗い幕を Blanket のページにつないだ |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |

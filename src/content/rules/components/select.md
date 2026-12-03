@@ -101,7 +101,7 @@ Atlassian は、目的ごとに次の形を用意している。ふつうの形�
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | 開いた一覧の影 |
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | マウスを重ねた項目 |
 | `--color-background-neutral-subtle-pressed` | `#0B120E24` | 押した項目 |
-| `--color-border-focused` | `#1868DB` | キーボードで選んだときの枠 |
+| `--color-border-focused` | `#292A2E` | キーボードで選んだときの枠 |
 | 角の丸み | 8px | 一覧。Atlassian の `radius.large`。tokens.css の `--radius-8` |
 
 ## 根拠と出典

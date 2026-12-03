@@ -41,7 +41,7 @@ updated: 2026-12-03
 
 | 部分 | 見た目 |
 |---|---|
-| 選んでいるタブ | 青い文字と、青い下線 |
+| 選んでいるタブ | 黒の太字と、橙の下線（Atlassian は青い文字と青い下線） |
 | 選んでいないタブ | 少し薄い文字 |
 | 仕切り線 | タブの並びと中身を分ける、薄い線 |
 
@@ -52,10 +52,10 @@ updated: 2026-12-03
 | ふだん | `--color-text-subtle` |
 | マウスを重ねたとき | 灰色の下線（`--color-border`、2px）が出る |
 | 押している間 | 文字が `--color-text` |
-| 選んでいる | 文字 `--color-text-selected`、下線 `--color-border-selected`（2px） |
-| フォーカス | 2px の青い枠（`--color-border-focused`） |
+| 選んでいる | 文字 `--color-text-selected`（太さ 600）、下線 `--color-border-selected`（橙、2px） |
+| フォーカス | 2px の黒い枠（`--color-border-focused`） |
 
-下線はタブの左右から 8px ずつ内側に引く。タブの内側の余白は上下 6px、左右 8px。文字の太さは 500。——Convention
+下線はタブの左右から 8px ずつ内側に引く。タブの内側の余白は上下 6px、左右 8px。文字の太さは 500 で、選んでいるタブだけ 600 にする。——Convention
 
 ### 動き
 
@@ -93,10 +93,10 @@ updated: 2026-12-03
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-text-subtle` | `#3B3D42` | 選んでいないタブ |
+| `--color-text-subtle` | `#505258` | 選んでいないタブ |
 | `--color-text` | `#292A2E` | 押している間 |
-| `--color-text-selected` | `#1558BC` | 選んでいるタブの文字 |
-| `--color-border-selected` | `#1868DB` | 選んでいるタブの下線 |
+| `--color-text-selected` | `#292A2E` | 選んでいるタブの文字 |
+| `--color-border-selected` | `#EF5600` | 選んでいるタブの下線 |
 | `--color-border` | `#0B120E24` | マウスを重ねたときの下線、仕切り線 |
 | `--border-width-selected` | 2px | 下線の太さ |
 | `--border-width` | 1px | 仕切り線の太さ |
@@ -116,3 +116,5 @@ updated: 2026-12-03
 | 2026-12-02 | 初版。Atlassian の Tabs をトレースした |
 | 2026-12-03 | Atlassian と照合し、Tooltip との関係と、自分で組むタブにも同じ動きを付けることを足した |
 | 2026-12-03 | Web の地を灰（`#EEEEEE`）にしたのに合わせ、値の表の明るいときの値を tokens.css の新しい値にした（[Color](/design/foundations/color/) の「Web の地は明るい灰」） |
+| 2026-12-03 | 文字の濃さを 2 段にしたのに合わせ、`--color-text-subtle` の明るいときの値を `#505258` にした（[Color](/design/foundations/color/) の「文字の濃さは 2 段」） |
+| 2026-12-03 | 青のアクセントをやめたのに合わせ、選んでいるタブとフォーカスの見た目（青から、黒の太字と橙の下線、黒い枠へ）を書き直した（[Color](/design/foundations/color/) の「アクセントは橙の印だけ」） |
