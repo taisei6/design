@@ -55,17 +55,17 @@ updated: 2026-12-02
 
 ## 値
 
-`@atlaskit/calendar` が使っている色の役割。今日の日付は、太字・下線・青の文字で示す。そのほかの部分への当て方は、アプリを作るときに確かめる。——Convention
+`@atlaskit/calendar` が使っている色の役割。今日の日付は、太字・下線・ブランドの色の文字で示す。そのほかの部分への当て方は、アプリを作るときに確かめる。——Convention
 
 | 役割 | 明るいとき | 補足 |
 |---|---|---|
-| `--color-background-selected-bold` | `#1868DB` | `-hovered` `#1558BC`、`-pressed` `#123263` も使う |
-| `--color-background-selected-hovered` | `#CFE1FD` | |
+| `--color-background-selected-bold` | `#0B7A8F` | `-hovered` `#006B7F`、`-pressed` `#004855` も使う |
+| `--color-background-selected-hovered` | `#BAEFFF` | |
 | `--color-text` | `#292A2E` | |
 | `--color-text-subtle` | `#505258` | |
 | `--color-text-subtlest` | `#6B6E76` | |
 | `--color-text-inverse` | `#FFFFFF` | |
-| `--color-text-selected` | `#1868DB` | |
+| `--color-text-selected` | `#006B7F` | |
 | `--color-text-disabled` | `#080F214A` | |
 | `--color-border-focused` | `#4688EC`・2px | キーボードで選んだ日の枠 |
 
@@ -80,3 +80,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Calendar をトレースした |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

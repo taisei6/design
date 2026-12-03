@@ -66,7 +66,7 @@ updated: 2026-12-02
 |---|---|---|
 | `--color-border-input` | `#8C8F97` | 選んでいない枠 |
 | `--color-background-input` | `#FFFFFF` | 選んでいない面 |
-| `--color-background-selected-bold` | `#1868DB` | 選んだときの面 |
+| `--color-background-selected-bold` | `#0B7A8F` | 選んだときの面 |
 | `--color-icon-inverse` | `#FFFFFF` | 選んだときの印 |
 | `--color-border-danger` | `#E2483D` | 誤りのときの枠 |
 | `--color-text-danger` | `#AE2E24` | 必須の印（`*`） |
@@ -83,3 +83,4 @@ updated: 2026-12-02
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Checkbox をトレースした |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

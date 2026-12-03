@@ -99,7 +99,7 @@ Atlassian の Table の値（参考）。
 | 行の間の線 | `color.border`、`border.width` | 1px |
 | 行の高さ | — | 48px |
 | マウスを重ねた行 | `--color-background-neutral-subtle-hovered` | `#0515240F` |
-| 選んだ行 | `--color-background-selected` | `#E9F2FE`。マウスを重ねると `--color-background-selected-hovered` |
+| 選んだ行 | `--color-background-selected` | `#E7F9FF`。マウスを重ねると `--color-background-selected-hovered` |
 
 ## 根拠と出典
 
@@ -117,3 +117,4 @@ Atlassian の Table の値（参考）。
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Table をトレースし、Dynamic table と Table tree の表の決まりを足した |
 | 2026-12-03 | Wiki の節を、Atlassian に合わせた Wiki の今の値（_wiki 8838820）に書き直した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

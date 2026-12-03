@@ -14,7 +14,7 @@ updated: 2026-12-03
 
 ### 現在地は、地・文字・太さ・印の4つで示す
 
-いま開いているページの項目は、薄い青の地（`--color-background-selected`）、青い文字（`--color-text-selected`）、太字、左端の縦の印の4つで示す。色だけに頼らないよう、太字と印を必ず付ける。——Convention
+いま開いているページの項目は、ブランドの色の薄い地（`--color-background-selected`）、濃い文字（`--color-text-selected`）、太字、左端の縦の印の4つで示す。色だけに頼らないよう、太字と印を必ず付ける。——Convention
 
 ### フォーカスとは分ける
 
@@ -93,9 +93,9 @@ updated: 2026-12-03
 
 | 名前 | 値 | 補足 |
 |---|---|---|
-| `--color-background-selected` | `#E9F2FE`（マウスを重ねると `#CFE1FD`） | 現在地の地 |
-| `--color-text-selected` | `#1868DB` | 現在地の文字。太さは 600 |
-| `--color-background-selected-bold` | `#1868DB` | 左端の印。幅 2px、高さ 12px、上下の真ん中 |
+| `--color-background-selected` | `#E7F9FF`（マウスを重ねると `#BAEFFF`） | 現在地の地 |
+| `--color-text-selected` | `#006B7F` | 現在地の文字。太さは 600 |
+| `--color-background-selected-bold` | `#0B7A8F` | 左端の印。幅 2px、高さ 12px、上下の真ん中 |
 
 区画の寸法（Atlassian の既定・最小・最大の幅）は [Layout](/design/components/navigation-system/layout/) に、上のナビの項目の寸法は [Top nav items](/design/components/navigation-system/top-nav-items/) に書く。
 
@@ -126,3 +126,4 @@ Atlassian の Page layout、Side navigation、Atlassian navigation は非推奨�
 | 2026-12-03 | このルールブックの節を、atlassian.design に合わせた今の寸法に書き直した |
 | 2026-12-03 | このルールブックの節を、TK Wiki と同じ骨格に戻した今の寸法に書き直した |
 | 2026-12-03 | 下のページ（Layout、Top nav items）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

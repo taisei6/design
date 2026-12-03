@@ -80,9 +80,9 @@ updated: 2026-12-03
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | 番号にマウスを重ねたとき |
-| `--color-background-selected` | `#E9F2FE` | いまのページの番号の地 |
-| `--color-text-selected` | `#1868DB` | いまのページの番号の文字 |
-| `--color-border-selected` | `#1868DB` | いまのページの番号の縁。太さ 1px（`--border-width`） |
+| `--color-background-selected` | `#E7F9FF` | いまのページの番号の地 |
+| `--color-text-selected` | `#006B7F` | いまのページの番号の文字 |
+| `--color-border-selected` | `#0B7A8F` | いまのページの番号の縁。太さ 1px（`--border-width`） |
 | 見せる数の既定 | 7 | `@atlaskit/pagination` の `max` の既定値 |
 
 ## 根拠と出典
@@ -98,3 +98,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Pagination をトレースした |
 | 2026-12-03 | Atlassian と照合し、はじめに選ぶページと、表（Dynamic table）との関係を足した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

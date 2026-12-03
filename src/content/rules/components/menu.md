@@ -104,8 +104,8 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 | 名前 | 値 | 補足 |
 |---|---|---|
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | 項目にマウスを重ねたとき |
-| `--color-background-selected` | `#E9F2FE` | 選んでいる項目の地 |
-| `--color-text-selected` | `#1868DB` | 選んでいる項目の文字 |
+| `--color-background-selected` | `#E7F9FF` | 選んでいる項目の地 |
+| `--color-text-selected` | `#006B7F` | 選んでいる項目の文字 |
 | `--color-border-focused` | `#4688EC` | キーボードで選んだときの枠 |
 
 ## 根拠と出典
@@ -120,3 +120,4 @@ Atlassian はこの部品をやめる予定にしている。横のナビには�
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Menu をトレースした |
 | 2026-12-03 | Atlassian と照合し、区切りの見出しの部分、リンクの項目が多いこと、詰めた並べ方、スクロール、読み込み中の骨組み、区切りの group の役割、関係する部品を足した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

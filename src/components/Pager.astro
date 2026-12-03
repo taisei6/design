@@ -22,7 +22,7 @@ const { prev, next } = Astro.props;
   }
   a:hover { background: var(--elevation-surface-hovered); }
   small { display: block; font: var(--font-body-small); color: var(--color-text-subtlest); margin-bottom: var(--space-1); }
-  /* 前後のページは移動の部品なので、文中のリンクの色（青）にしない */
+  /* 前後のページは移動の部品なので、文中のリンクの色にしない */
   b { font-weight: var(--font-weight-medium); color: var(--color-text); }
   .next { text-align: right; }
   @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager > span { display: none; } }

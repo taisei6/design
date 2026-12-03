@@ -121,7 +121,7 @@ Atlassian は、新しい版のドロップダウンメニューを beta とし�
 |---|---|---|
 | `--elevation-surface-overlay` | `#FFFFFF` | メニューの面（マウスを重ねると `#F0F1F2`、押すと `#DDDEE1`） |
 | `--elevation-shadow-overlay` | `0 8px 12px #1E1F2126, 0 0 1px #1E1F214F` | メニューの影 |
-| `--color-background-selected` | `#E9F2FE` | 選んでいる項目の面 |
+| `--color-background-selected` | `#E7F9FF` | 選んでいる項目の面 |
 | `--color-text` | `#292A2E` | 項目の文字 |
 | `--color-text-subtle` | `#505258` | |
 | `--color-text-danger` | `#AE2E24` | |
@@ -142,3 +142,4 @@ Atlassian は、新しい版のドロップダウンメニューを beta とし�
 | 2026-12-02 | 初版。Atlassian の Dropdown menu をトレースした |
 | 2026-12-03 | Atlassian と照合し、項目の折り返し・補足の文・前後の要素・押せない項目、読み込み中、横いっぱい、重なりの順、新しい版（beta）との違いを足した |
 | 2026-12-03 | 下のページ（Dropdown item、Dropdown item checkbox、Dropdown item radio、Dropdown menu (Beta)）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

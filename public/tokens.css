@@ -71,6 +71,18 @@
   --blue-850: #144794;
   --blue-900: #123263;
 
+  /* ブランドの色の段（2026-12-03）。Teal #0B7A8F を、Atlassian の custom theme の手順（@atlaskit/tokens 20.15.0 の UNSAFE_themeOptions.brandColor）に通して作った 10 段。700 が入力の色。役割への当て方も同じ手順に従う */
+  --brand-100: #E7F9FF;
+  --brand-200: #BAEFFF;
+  --brand-300: #86DCF3;
+  --brand-400: #6DC3DA;
+  --brand-500: #59B1C7;
+  --brand-600: #3C97AD;
+  --brand-700: #0B7A8F;
+  --brand-800: #006B7F;
+  --brand-900: #004855;
+  --brand-1000: #003944;
+
   --purple-100: #F8EEFE;
   --purple-200: #EED7FC;
   --purple-300: #D8A0F7;
@@ -166,12 +178,12 @@
   --color-text-subtle: var(--neutral-800);      /* 導入文、ナビの項目 */
   --color-text-subtlest: var(--neutral-700);    /* 補足、パンくず、目次、日付 */
   --color-text-inverse: var(--neutral-0);       /* 濃い面の上の文字 */
-  --color-text-selected: var(--blue-700);       /* 選択中・現在地の文字 */
-  --color-text-brand: var(--blue-700);          /* 強調したい語（太字と組にする。多用しない） */
+  --color-text-selected: var(--brand-800);       /* 選択中・現在地の文字 */
+  --color-text-brand: var(--brand-800);          /* 強調したい語（太字と組にする。多用しない） */
 
   /* リンク（文中では下線も付ける） */
-  --color-link: var(--blue-700);
-  --color-link-pressed: var(--blue-800);
+  --color-link: var(--brand-800);
+  --color-link-pressed: var(--brand-900);
   --color-link-visited: var(--purple-800);
   --color-link-visited-pressed: var(--purple-900);
 
@@ -179,12 +191,12 @@
   --color-background-neutral: var(--neutral-200a);                 /* 小札、コード */
   --color-background-neutral-subtle-hovered: var(--neutral-200a);  /* 押せるものに重ねる */
   --color-background-neutral-subtle-pressed: var(--neutral-300a);
-  --color-background-brand-bold: var(--blue-700);                  /* 主ボタン（1つの区画に1つ） */
-  --color-background-brand-bold-hovered: var(--blue-800);
-  --color-background-brand-bold-pressed: var(--blue-850);
-  --color-background-selected: var(--blue-100);                    /* 選択中・現在地の面 */
-  --color-background-selected-hovered: var(--blue-200);
-  --color-background-selected-bold: var(--blue-700);               /* 現在地の左端の印 */
+  --color-background-brand-bold: var(--brand-700);                  /* 主ボタン（1つの区画に1つ） */
+  --color-background-brand-bold-hovered: var(--brand-800);
+  --color-background-brand-bold-pressed: var(--brand-900);
+  --color-background-selected: var(--brand-100);                    /* 選択中・現在地の面 */
+  --color-background-selected-hovered: var(--brand-200);
+  --color-background-selected-bold: var(--brand-700);               /* 現在地の左端の印 */
   --color-background-success: var(--lime-100);                     /* よい例の説明 */
   --color-background-danger: var(--red-100);                       /* よくない例の説明 */
   --color-background-warning: var(--orange-100);
@@ -205,7 +217,7 @@
   --color-border: var(--neutral-300a);          /* 骨格の区切り、部品の縁 */
   --color-border-bold: var(--neutral-600);      /* 3:1 が要る線（表の見出しの下など） */
   --color-border-focused: var(--blue-500);      /* キーボードで選んだときの枠。2px と組にする */
-  --color-border-selected: var(--blue-700);     /* 選択中のタブの下線など。2px と組にする */
+  --color-border-selected: var(--brand-700);     /* 選択中のタブの下線など。2px と組にする */
   --color-border-success: var(--lime-600);
   --color-border-danger: var(--red-600);
   --color-border-warning: var(--orange-600);
@@ -241,7 +253,7 @@
   --color-text-discovery-bolder: var(--purple-900);
 
   /* グラフ（印だけに使う。軸・目盛・凡例は文字と線の役割を使う） */
-  --color-chart-brand: var(--blue-600);          /* 1色で足りるときの色 */
+  --color-chart-brand: var(--brand-600);          /* 1色で足りるときの色 */
   --color-chart-neutral: var(--neutral-500);     /* 強調しないもの、基準線 */
   --color-chart-categorical-1: var(--blue-600);  /* 分類の色は 1 から順に使う */
   --color-chart-categorical-2: var(--lime-500);
@@ -337,7 +349,7 @@
   --color-icon: var(--neutral-1000);  /* 意味のないアイコン */
   --color-icon-subtle: var(--neutral-800);
   --color-icon-subtlest: var(--neutral-700);
-  --color-icon-brand: var(--blue-700);
+  --color-icon-brand: var(--brand-700);
   --color-icon-inverse: var(--neutral-0);
   --color-icon-warning-inverse: var(--neutral-1000);
 
@@ -389,8 +401,8 @@
   --color-background-input-pressed: var(--neutral-0);
   --color-border-disabled: #0515240F;
   --color-icon-disabled: #080F214A;
-  --color-background-selected-bold-hovered: var(--blue-800);
-  --color-background-selected-bold-pressed: var(--blue-900);
+  --color-background-selected-bold-hovered: var(--brand-800);
+  --color-background-selected-bold-pressed: var(--brand-900);
   --color-background-warning-bold-hovered: #FCA700;
   --color-background-warning-bold-pressed: var(--orange-500);
   --color-background-danger-bold-hovered: var(--red-800);
@@ -499,7 +511,7 @@
   --color-border-accent-magenta-subtle: #F797D2;
   --color-border-accent-red-subtle: #FD9891;
   --color-border-accent-orange-subtle: #FBC828;
-  --color-chart-brand-hovered: #1868DB;
+  --color-chart-brand-hovered: var(--brand-700);
   --color-chart-neutral-hovered: #7D818A;
   --color-chart-categorical-1-hovered: #1868DB;
   --color-chart-categorical-2-hovered: #6A9A23;
@@ -634,12 +646,12 @@
   --color-text-subtle: #A9ABAF;            /* DN800 */
   --color-text-subtlest: #96999E;          /* DN700 */
   --color-text-inverse: #1F1F21;           /* DN100 */
-  --color-text-selected: #669DF1;          /* B400 */
-  --color-text-brand: #669DF1;             /* B400 */
+  --color-text-selected: var(--brand-300);
+  --color-text-brand: var(--brand-300);
 
   /* リンク */
-  --color-link: #669DF1;                   /* B400 */
-  --color-link-pressed: #8FB8F6;           /* B300 */
+  --color-link: var(--brand-300);
+  --color-link-pressed: var(--brand-200);
   --color-link-visited: #D8A0F7;           /* P300 */
   --color-link-visited-pressed: #EED7FC;   /* P200 */
 
@@ -647,12 +659,12 @@
   --color-background-neutral: #CECED912;                  /* DN200A */
   --color-background-neutral-subtle-hovered: #CECED912;   /* DN200A */
   --color-background-neutral-subtle-pressed: #E3E4F21F;   /* DN300A */
-  --color-background-brand-bold: #669DF1;                 /* B400 */
-  --color-background-brand-bold-hovered: #8FB8F6;         /* B300 */
-  --color-background-brand-bold-pressed: #ADCBFB;         /* B250 */
-  --color-background-selected: #1C2B42;                   /* B1000 */
-  --color-background-selected-hovered: #123263;           /* B900 */
-  --color-background-selected-bold: #669DF1;              /* B400 */
+  --color-background-brand-bold: var(--brand-400);
+  --color-background-brand-bold-hovered: var(--brand-300);
+  --color-background-brand-bold-pressed: var(--brand-200);
+  --color-background-selected: var(--brand-1000);
+  --color-background-selected-hovered: var(--brand-900);
+  --color-background-selected-bold: var(--brand-400);
   --color-background-success: #28311B;                    /* Lime1000 */
   --color-background-danger: #42221F;                     /* R1000 */
   --color-background-warning: #3A2C1F;                    /* O1000 */
@@ -669,7 +681,7 @@
   --color-border: #E3E4F21F;               /* DN300A */
   --color-border-bold: #7E8188;            /* DN600 */
   --color-border-focused: #8FB8F6;         /* B300 */
-  --color-border-selected: #669DF1;        /* B400 */
+  --color-border-selected: var(--brand-400);
   --color-border-success: #82B536;         /* Lime500 */
   --color-border-danger: #F15B50;          /* R500 */
   --color-border-warning: #F68909;         /* O500 */
@@ -701,7 +713,7 @@
   --color-text-discovery-bolder: #EED7FC;      /* P200 */
 
   /* グラフ */
-  --color-chart-brand: #4688EC;            /* B500 */
+  --color-chart-brand: var(--brand-500);
   --color-chart-neutral: #7E8188;          /* DN600 */
   --color-chart-categorical-1: #4688EC;    /* B500 */
   --color-chart-categorical-2: #94C748;    /* Lime400 */
@@ -758,7 +770,7 @@
   --color-icon: #CECFD2;
   --color-icon-subtle: #A9ABAF;
   --color-icon-subtlest: #96999E;
-  --color-icon-brand: #669DF1;
+  --color-icon-brand: var(--brand-400);
   --color-icon-inverse: #1F1F21;
   --color-icon-warning-inverse: #1F1F21;
   /* 線（色分け・反転） */
@@ -781,8 +793,8 @@
   --color-background-input-pressed: #242528;
   --color-border-disabled: #CECED912;
   --color-icon-disabled: #E5E9F640;
-  --color-background-selected-bold-hovered: #8FB8F6;
-  --color-background-selected-bold-pressed: #CFE1FD;
+  --color-background-selected-bold-hovered: var(--brand-300);
+  --color-background-selected-bold-pressed: var(--brand-200);
   --color-background-warning-bold-hovered: #FCA700;
   --color-background-warning-bold-pressed: #F68909;
   --color-background-danger-bold-hovered: #FD9891;
@@ -889,7 +901,7 @@
   --color-border-accent-magenta-subtle: #943D73;
   --color-border-accent-red-subtle: #AE2E24;
   --color-border-accent-orange-subtle: #9E4C00;
-  --color-chart-brand-hovered: #669DF1;
+  --color-chart-brand-hovered: var(--brand-400);
   --color-chart-neutral-hovered: #96999E;
   --color-chart-categorical-1-hovered: #669DF1;
   --color-chart-categorical-2-hovered: #B3DF72;

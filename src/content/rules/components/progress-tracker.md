@@ -73,11 +73,11 @@ updated: 2026-12-03
 
 | 部分 | トークン | 値（明るい / ダーク） | 補足 |
 |---|---|---|---|
-| 進みの棒、いまと済んだ点 | `--color-background-brand-bold` | `#1868DB` / `#669DF1` | 棒の高さ 8px、端は丸める |
+| 進みの棒、いまと済んだ点 | `--color-background-brand-bold` | `#0B7A8F` / `#6DC3DA` | 棒の高さ 8px、端は丸める |
 | まだの点 | `--color-background-neutral-bold` | `#292A2E` / `#CECFD2` | Atlassian の `color.background.neutral.bold` |
 | 戻れない点 | `--color-background-disabled` | `#0515240F` / `#E3E4F21F` | Atlassian の `color.background.disabled` |
 | 点の大きさ | — | 8px の丸 | |
-| いまの名前 | `--color-text-brand` | `#1868DB` / `#669DF1` | 太字 |
+| いまの名前 | `--color-text-brand` | `#006B7F` / `#86DCF3` | 太字 |
 | 済んだ名前 | `--color-text` | `#292A2E` / `#CECFD2` | 太字。マウスを重ねるとリンクの色と下線 |
 | まだの名前 | `--color-text-subtlest` | `#6B6E76` / `#96999E` | |
 | 戻れない名前 | `--color-text-disabled` | `#080F214A` / `#E5E9F640` | 太字。Atlassian の `color.text.disabled` |
@@ -97,3 +97,4 @@ updated: 2026-12-03
 |---|---|
 | 2026-12-02 | 初版。Atlassian の Progress tracker をトレースした |
 | 2026-12-03 | Atlassian と照合し、すべての段階を終えた姿と、言葉の書き方の参照を足した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

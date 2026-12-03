@@ -2,7 +2,7 @@
 group: Color
 title: Color
 nav: Overview
-lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System をそのまま使う。
+lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System を使い、ブランドの色だけ Teal にした。
 order: 6
 updated: 2026-12-03
 ---
@@ -15,13 +15,24 @@ updated: 2026-12-03
 
 文字、線、面は無彩色にする。見出しにも色を付けない。文字の階層は、濃さの3段（`text` → `text-subtle` → `text-subtlest`）と、大きさ・太さで作る。——Convention
 
-### 青は5つの役割だけに使う
+### ブランドの色は Teal
 
-青（Atlassian の brand）を使うのは、主ボタン、リンク、キーボードのフォーカス、選択中・現在地、情報の5つだけ。飾りや見出しには使わない。——Convention
+ブランドの色は Teal（`#0B7A8F`）にする。Atlassian の青から変えた（2026-12-03 にユーザーが決めた）。——Convention
+
+値は手で決めず、Atlassian の custom theme の手順（`@atlaskit/tokens` の `setGlobalTheme` に `UNSAFE_themeOptions.brandColor` を渡したときの計算）で作る。手順は次のとおり。——Convention
+
+1. 入力の色の色相と彩度を保ったまま、白との比が決まった 10 段を作る（tokens.css の `--brand-100`〜`--brand-1000`）。いちばん近い段（Teal では 700）を入力の色に置き換える。
+2. 入力が白に対して 4.5:1 以上なら、主ボタン・選択中の印・線はその段を、文字とリンクは 1 段濃い段（800）を使う。Teal は 5.0:1 なのでこちらに当たる。
+3. 薄い灰の地（`--elevation-surface-sunken`）や選択中の地との比が足りない役割は、1 段濃くする。
+4. ダークの値は、明るいときの段を上下に折り返して決める（700 → 400、800 → 300 など）。
+
+この手順で変わるのは、ブランド（brand）、選択中（selected）、リンク（link）、ブランドのグラフ（`--color-chart-brand`）の役割だけ。キーボードのフォーカスの枠、情報（information）、訪問済みのリンクは、Atlassian の青・紫のまま残す。Atlassian の手順もこれらを変えない。——Convention
+
+ブランドの色を使うのは、主ボタン、リンク、選択中・現在地の4つだけ。飾りや見出しには使わない。色を試すときは、手順を組み込んだ見本（Brand Color Tester）で、ルールブックの部品に当てた姿を確かめる。——Convention
 
 ### 値ではなく役割で選ぶ
 
-「この青がちょうどいい」で選ばない。「これはリンクだから `--color-link`」と、役割の名前で選ぶ。値で選ぶと、ダークモードや値の変更で崩れる。——Convention
+「この色がちょうどいい」で選ばない。「これはリンクだから `--color-link`」と、役割の名前で選ぶ。値で選ぶと、ダークモードや値の変更で崩れる。——Convention
 
 ### 色だけで意味を伝えない
 
@@ -99,7 +110,7 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 ### 選択中と現在地
 
-選択中は、薄い青の地と青い文字に、もう1つ形の手がかり（左端の印、下線、チェックなど）を加える。キーボードのフォーカス（2px の青い枠）とは別のものとして扱い、両方が重なったら両方を見せる。——Convention
+選択中は、ブランドの色の薄い地と濃い文字に、もう1つ形の手がかり（左端の印、下線、チェックなど）を加える。キーボードのフォーカス（2px の青い枠）とは別のものとして扱い、両方が重なったら両方を見せる。——Convention
 
 ### ダークモード
 
@@ -122,9 +133,9 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 
 ### スライド
 
-青は主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
+ブランドの色（Teal）は、主ボタンのような操作がないので、強調の語、図の主役、現在の章の印に使う。囲みの地は上の「まとまりを囲む地」に従う。グラフの色は [Figures](/design/tk/figures/) に従う。——Draft
 
-流れ図の要の箱と予定表の到達点は、薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
+流れ図の要の箱と予定表の到達点は、注記（information）と同じ薄い青の地（`--slide-highlight-background`）に、文字はふつうの色の太字にする。流れ図の箱には 2px の青い縁（`--slide-highlight-border`）を付ける。青い面（`--color-background-brand-bold`）と太い青い枠は使わない。手順の番号の丸や年の下線は灰色（`--color-border-bold`）にする。値は注記（information）と同じだが、意味が違うので、役割を足さずに `slides.css` の部品の値にした。——Draft
 
 ### 印刷する文書
 
@@ -139,13 +150,14 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 | `--color-text` | `#292A2E` | `#CECFD2` |
 | `--color-text-subtle` | `#505258` | `#A9ABAF` |
 | `--color-text-subtlest` | `#6B6E76` | `#96999E` |
-| `--color-text-brand` | `#1868DB` | `#669DF1` |
-| `--color-link` | `#1868DB` | `#669DF1` |
+| `--brand-100`〜`--brand-1000` | `#E7F9FF` `#BAEFFF` `#86DCF3` `#6DC3DA` `#59B1C7` `#3C97AD` `#0B7A8F` `#006B7F` `#004855` `#003944` | 同じ段を使う |
+| `--color-text-brand` | `#006B7F` | `#86DCF3` |
+| `--color-link` | `#006B7F` | `#86DCF3` |
 | `--color-border` | `#0B120E24` | `#E3E4F21F` |
 | `--color-border-bold` | `#7D818A` | `#7E8188` |
 | `--color-border-focused` | `#4688EC` | `#8FB8F6` |
-| `--color-background-brand-bold` | `#1868DB` | `#669DF1` |
-| `--color-background-selected` | `#E9F2FE` | `#1C2B42` |
+| `--color-background-brand-bold` | `#0B7A8F` | `#6DC3DA` |
+| `--color-background-selected` | `#E7F9FF` | `#003944` |
 | `--color-background-accent-yellow-subtler` | `#F5E989` | `#533F04` |
 | `--color-text-inverse` | `#FFFFFF` | `#1F1F21` |
 | `--color-background-neutral-subtle-hovered` | `#0515240F` | `#CECED912` |
@@ -167,7 +179,7 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 - [Atlassian Design System — Accents](https://atlassian.design/foundations/color/accents)：accent の10色（詳しくは [Accents](/design/foundations/color/accents/)）
 - [Atlassian Design System — Color picker swatches](https://atlassian.design/foundations/color/color-picker-swatches)：色を強さの言葉で呼ぶ（詳しくは [Color picker swatches](/design/foundations/color/color-picker-swatches/)）
 - [Atlassian Design System — Design tokens](https://atlassian.design/foundations/tokens/design-tokens)：値ではなく意味で選ぶ
-- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値
+- [@atlaskit/tokens 20.15.0](https://www.npmjs.com/package/@atlaskit/tokens)（Apache-2.0）：明るいときとダークの値。ブランドの色の作り方（`utils/generate-colors.js`、`utils/generate-token-map.js`、`utils/custom-theme-token-contrast-check.js`）
 - [WCAG 2.2 — 1.4.1 Use of Color、1.4.3 Contrast、1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/)：色だけに頼らない、明るさの差
 
 ## 変更履歴
@@ -179,3 +191,4 @@ accent の強さの段と組み合わせ、同じ色どうしで組むこと、�
 | 2026-12-02 | Atlassian の Color とその下のページから、まだ書いていなかった決まりを加えた（色の種類、名前の読み方、強さ、反転、操作の状態、accent の組み合わせ、色の呼び方） |
 | 2026-12-03 | Atlassian と照合し、accent の10色、役割を状況で選ぶこと、下のページへの案内を足した。accent の細かい決まりは [Accents](/design/foundations/color/accents/)、色の呼び方は [Color picker swatches](/design/foundations/color/color-picker-swatches/) へ移した（中身は変えていない） |
 | 2026-12-03 | Web の地を明るい灰（`#EEEEEE`）にし、青のアクセントを橙の印と黒の文字に替えたが、同じ日に Atlassian の色（白の地と青）に戻した。試した中身は git の履歴（a1b0797、d4ef53b）と TK Wiki の判断の記録にある |
+| 2026-12-03 | ブランドの色を Atlassian の青から Teal（`#0B7A8F`）にした。値は Atlassian の custom theme の手順で作った 10 段（`--brand-*`）。フォーカス・情報・訪問済みは青・紫のまま |

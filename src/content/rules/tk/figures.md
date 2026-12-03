@@ -80,7 +80,7 @@ Mermaid の図は、上の「流れ図・関係図」の値にそろえる。Qua
 
 | 名前 | 明るいとき | ダーク |
 |---|---|---|
-| `--color-chart-brand` | `#357DE8` | `#4688EC` |
+| `--color-chart-brand` | `#3C97AD` | `#59B1C7` |
 | `--color-chart-neutral` | `#8C8F97` | `#7E8188` |
 | `--color-chart-categorical-1`〜`8` | `#357DE8` `#82B536` `#BF63F3` `#F68909` `#1558BC` `#964AC0` `#42B2D7` `#BD5B00` | `#4688EC` `#94C748` `#C97CF4` `#FCA700` `#1558BC` `#964AC0` `#42B2D7` `#E06C00` |
 | `--color-chart-success` / `-bold` | `#82B536` / `#5B7F24` | `#82B536` / `#B3DF72` |
@@ -97,3 +97,4 @@ Mermaid の図は、上の「流れ図・関係図」の値にそろえる。Qua
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | グラフの色と、流れ図の線の色を加えた（Atlassian の chart の値） |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |

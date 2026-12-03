@@ -88,7 +88,7 @@ updated: 2026-12-03
 |---|---|---|
 | `--color-border-input` | `#8C8F97` | 選んでいない丸の縁 |
 | `--color-background-input` | `#FFFFFF` | 丸の地（マウスを重ねると `#F8F8F8`） |
-| `--color-background-selected-bold` | `#1868DB` | 選んだ丸（マウスを重ねると `#1558BC`、押すと `#123263`） |
+| `--color-background-selected-bold` | `#0B7A8F` | 選んだ丸（マウスを重ねると `#006B7F`、押すと `#004855`） |
 | `--color-icon-inverse` | `#FFFFFF` | 選んだ丸の中の点 |
 | `--color-icon-danger` | `#C9372C` | 誤りのとき |
 | `--color-background-disabled` | `#0515240F` | 押せない丸の地 |
@@ -110,3 +110,4 @@ updated: 2026-12-03
 | 2026-12-02 | 初版。Atlassian の Radio をトレースした |
 | 2026-12-03 | Atlassian と照合し、下のページ（Radio group）の決まり（縦に積む、矢印キー、まとまりごと押せなくする）を足した |
 | 2026-12-03 | 下のページ（Radio group）を別のページに分け、ここには要約とリンクを残した |
+| 2026-12-03 | ブランドの色を Teal（`#0B7A8F`）にしたのに合わせ、ブランド・選択中・リンクの値を書き直した（[Color](/design/foundations/color/) の「ブランドの色は Teal」） |
