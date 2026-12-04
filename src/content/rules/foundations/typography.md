@@ -190,19 +190,21 @@ Atlassian はアイコンの横の文字を 500（medium）にする。アイコ
 
 スライドの書体の基準は、和文を游ゴシック体、欧文を Helvetica Neue にする。Neue の付かない Helvetica ではない。太さは Regular と Bold の2つ。HTML から PDF にするスライドは、この組み合わせで組む。——Convention
 
-#### Figma では IBM Plex Sans JP × Inter
+#### Figma でも游ゴシック体 × Helvetica Neue
 
-Figma で作るスライドは、和文を含む文を IBM Plex Sans JP、欧文だけの文（小見出し、英語の副題、英語の表紙の題）を Inter にする。太さは Regular と Bold の2つ。Claude が Figma に書き込む仕組みでは游ゴシック体と Helvetica Neue が使えないので、ルールブックが「書体がない端末」用に決めている2つを使う。——Convention
+Figma で作るスライドも、仕上がりは基準と同じ書体にする。和文を含む文は游ゴシック体（本文は Medium、太字は Bold。Regular は画面で細く見えるので使わない）、欧文だけの文（小見出し、英語の副題、英語の表紙の題）は Helvetica Neue（Regular と Bold）。——Convention
 
-Figma の文字の書式は、1つのスタイルに1つの書体しか持てない。そのため、和文の文の中の英数字も IBM Plex Sans JP の字形になる。——Convention
+Figma の文字の書式は、1つのスタイルに1つの書体しか持てない。そのため、和文の文の中の英数字も游ゴシック体の字形になる。——Convention
+
+Claude が Figma に書き込む仕組み（MCP）はサーバー側で動き、Mac の書体が見えない（2026-12-02 の判断。試した記録はなく、推測を含む）。そこで Claude は IBM Plex Sans JP × Inter のテキストスタイルで組み、仕上げに Figma デスクトップアプリで動く開発用のプラグインで書体を付け替える（Plex Regular／Bold → 游ゴシック体 Medium／Bold、Inter Regular／Bold → Helvetica Neue Regular／Bold）。付け替えると字の幅が変わり、改行がずれることがあるので、仕上げの書体にしたあとで見て確かめる。手順は Slide Maker が受け持つ。——Draft
 
 #### 小見出しは欧文だけで書く
 
-小見出しには和文を入れず、欧文だけで書く（例：`POCORHYTHM / ISSUES`）。小見出しは「いまどこの話か」を示す目印なので、どのスライドでも同じ書式（Figma では Inter、太字、大文字、字間 0.12em）にそろえる。細かい内容は、すぐ下の和文の題名が伝える。——Convention
+小見出しには和文を入れず、欧文だけで書く（例：`POCORHYTHM / ISSUES`）。小見出しは「いまどこの話か」を示す目印なので、どのスライドでも同じ書式（Helvetica Neue、太字、大文字、字間 0.12em）にそろえる。細かい内容は、すぐ下の和文の題名が伝える。——Convention
 
 #### 小見出しの区切りは半角の「/」
 
-小見出しの中を区切るときは、前後に半角の空白を置いた半角の「/」を使う（例：`HYDROPHONE / 2`）。全角の「｜」は Inter にない字なので使わない。パンくずの区切りと同じ記号にそろえる。——Convention
+小見出しの中を区切るときは、前後に半角の空白を置いた半角の「/」を使う（例：`HYDROPHONE / 2`）。全角の「｜」は欧文の書体（Helvetica Neue）にない字なので使わない。パンくずの区切りと同じ記号にそろえる。——Convention
 
 #### 小見出しは灰色
 
@@ -278,5 +280,6 @@ Figma の文字の書式は、1つのスタイルに1つの書体しか持てな
 | 2026-12-02 | Web の書体と文字の段、使い分けを加えた。Atlassian の Typography をトレースした |
 | 2026-12-03 | スライドの文字を格子の行に乗せないことにした（本文の上端と下端にそろえる） |
 | 2026-12-04 | スライドの文字の段に特大（72/88、`--slide-font-hero`）を足し、7段にした。名前や締めの語のように、短い語がページの主役になるとき用（スライドの子の比較でユーザーが決めた） |
+| 2026-12-04 | Figma のスライドも游ゴシック体 × Helvetica Neue にした（2026-12-02 の「Figma だけ IBM Plex Sans JP × Inter」を置き換え）。Claude は Plex × Inter で組み、仕上げにプラグインで付け替える（スライドの子の提案でユーザーが決めた） |
 | 2026-12-03 | Atlassian と照合し、3つの原則、Atlassian のブランドの書体とアプリの書体、文字のスタイルとトークン、見出しと本文の段（Atlassian の値、段落の間）、コードの文字の大きさを足した。段の使い分け、書き方、1行の長さ、階層を [Applying typography](/design/foundations/typography/applying-typography/) に、大きさの比と行送りの決め方を [App typefaces and scale](/design/foundations/typography/product-typefaces-and-scale/) に移した |
 | 2026-12-03 | ブランドの色が Teal になったのに合わせ、スライドの小見出しの節の「強調の青」を「強調の色（Teal）」に直した |

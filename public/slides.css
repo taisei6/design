@@ -11,8 +11,10 @@
   書体（2026-12-02 決定）
   - 基準は Web と同じ：和文は游ゴシック体、欧文は Helvetica Neue（Neue なしの Helvetica ではない）。太さは Regular 400 と Bold 700。
     HTML から PDF にするスライドは、この CSS の --family-sans でこの組み合わせになる。
-  - Figma で作るスライドは、IBM Plex Sans JP（和文を含む文）× Inter（欧文だけの文）。Claude が Figma に書き込む仕組み（MCP）に
-    游ゴシック体と Helvetica Neue がないため。Figma の文字の書式は1スタイル1書体なので、和文の文の中の英数字も Plex の字形になる。
+  - Figma で作るスライドも、仕上がりは游ゴシック体（和文を含む文。本文 Medium、太字 Bold）× Helvetica Neue（欧文だけの文）（2026-12-04 決定）。
+    Figma の文字の書式は1スタイル1書体なので、和文の文の中の英数字も游ゴシック体の字形になる。
+    Claude が Figma に書き込む仕組み（MCP）には Mac の書体が見えないので、Claude は IBM Plex Sans JP × Inter のスタイルで組み、
+    仕上げにプラグインで付け替える（Plex → 游ゴシック体 Medium／Bold、Inter → Helvetica Neue）。改行のずれは付け替えたあとで確かめる。
 
   章の組み方（2026-12-03 決定）
   - スライドの決まりは3層：基礎（このファイルの数字。どのスライドでも変えない）、判断の原則（ルールブックの

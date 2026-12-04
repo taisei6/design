@@ -7,7 +7,7 @@ order: 7.2
 updated: 2026-12-03
 ---
 
-このルールブックの書体の決定（游ゴシック体 × Helvetica Neue、Figma のスライドは IBM Plex Sans JP × Inter）は [Typography](/design/foundations/typography/) に書く。このページは、書体の性質と、大きさの段をどう作るかを書く。
+このルールブックの書体の決定（游ゴシック体 × Helvetica Neue。Figma のスライドも同じ）は [Typography](/design/foundations/typography/) に書く。このページは、書体の性質と、大きさの段をどう作るかを書く。
 
 ## よい使い方
 
@@ -75,7 +75,7 @@ Atlassian の大きさの段は、短三度（minor third）の比で作る。16
 
 ### スライド
 
-書体は [Typography](/design/foundations/typography/) の「スライド」の決定（基準は游ゴシック体 × Helvetica Neue、Figma は IBM Plex Sans JP × Inter）に従う。スライドの7段は 1.2倍の比で作っていない。行送りは 4 ではなく 8 の倍数にそろえている。——Convention
+書体は [Typography](/design/foundations/typography/) の「スライド」の決定（游ゴシック体 × Helvetica Neue。Figma でも同じ）に従う。スライドの7段は 1.2倍の比で作っていない。行送りは 4 ではなく 8 の倍数にそろえている。——Convention
 
 ### 印刷する文書
 
@@ -96,3 +96,4 @@ Atlassian の大きさの段は、短三度（minor third）の比で作る。16
 | 日付 | 内容 |
 |---|---|
 | 2026-12-03 | 初版。Atlassian の App typefaces and scale をトレースした。[Typography](/design/foundations/typography/) にあった大きさの比と行送りをここへ移し、書体と字形の設定を足した |
+| 2026-12-04 | Figma のスライドの書体を游ゴシック体 × Helvetica Neue に直した（[Typography](/design/foundations/typography/) の「Figma でも游ゴシック体 × Helvetica Neue」） |
