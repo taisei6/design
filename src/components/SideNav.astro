@@ -3,9 +3,10 @@
 // 行の高さ 32、文字 14/20 の 500、入れ子の字下げ 12、現在地は選択の面＋選択の文字＋左端の印。
 // 章は、いまのページを含むものだけを開いておく（Atlassian と同じ）。
 import { CHAPTERS, url } from '../site';
-import { orderedRules, chapterOf } from '../nav';
+import { orderedRules, quickRules, chapterOf } from '../nav';
 
 const rules = await orderedRules();
+const quick = (await quickRules()).map((r) => ({ title: r.data.title, href: url(`${r.id}/`) }));
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 
 // indent：章の中での字下げの段（0 から）。まとまりの見出しとその直下のページは同じ段、2段目のまとまりは1段下げる。
@@ -22,7 +23,7 @@ const chapters = CHAPTERS.map((ch) => {
     });
     prev = path;
     const href = url(`${r.id}/`);
-    rows.push({ kind: 'page', title: r.data.nav ?? r.data.title, href, indent: Math.max(0, path.length - 1), current: here === href });
+    rows.push({ kind: 'page', title: r.data.title, href, indent: Math.max(0, path.length - 1), current: here === href });
   }
   const open = rows.some((row) => row.kind === 'page' && row.current);
   return { ...ch, rows, open };
@@ -33,6 +34,14 @@ const chapters = CHAPTERS.map((ch) => {
     <ul>
       <li><a class="row" href={url()} aria-current={here === url() ? 'page' : undefined}>README</a></li>
     </ul>
+    {quick.length > 0 && (
+      <ul class="quick" aria-label="Quick Access">
+        <li class="group">Quick Access</li>
+        {quick.map((q) => (
+          <li><a class="row" href={q.href} data-quick>{q.title}</a></li>
+        ))}
+      </ul>
+    )}
     {chapters.map((ch) => (
       <details open={ch.open}>
         <summary class="row">
@@ -126,6 +135,13 @@ const chapters = CHAPTERS.map((ch) => {
     height: 12px;
     margin-top: -6px;
     background: var(--color-background-selected-bold);
+  }
+
+  /* Quick Access：よく使うページへの近道。現在地の印は元の章の行だけに付ける（2か所に出さない）。下に区切りの線 */
+  .quick {
+    margin: var(--space-2) 0;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
   }
 
   /* まとまりの見出し：12/16 の太字、text-subtlest、上下 8・左 6（高さ 32） */

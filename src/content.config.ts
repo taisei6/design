@@ -13,6 +13,8 @@ const rules = defineCollection({
     order: z.number().default(100),
     // 章の中のまとまり（左ナビとパンくずに出るので英語）。2段なら「Layout/Web」
     group: z.string().optional(),
+    // 左ナビの一番上の Quick Access に載せるときの順番（載せないページは書かない）
+    quick: z.number().optional(),
     updated: z.coerce.date(),
   }),
 });

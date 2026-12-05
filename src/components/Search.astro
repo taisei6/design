@@ -1,0 +1,244 @@
+---
+// サイト内検索（TK Wiki の検索と同じ形）。ヘッダーの右の「Search」ボタンで、中央の窓を開く。
+// 索引はビルドの後に Pagefind が dist/pagefind/ に作る（package.json の build）。開発中（astro dev）は索引がないので結果は出ない。
+// 窓の値は Atlassian の検索（atlassian.design）と modal-dialog：幅 600、上 60、角丸 12、overlay の面と影、暗い幕。
+// 結果は1列で、題名と抜粋。一致した語は地を付けず太字。下にキー操作の案内
+import { url } from '../site';
+---
+<button class="search-button" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" lang="en" data-pagefind={url('pagefind/pagefind.js')} data-base={url()}>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5.25" /><path d="M11 11l3.5 3.5" /></svg>
+  <span class="label">Search</span>
+</button>
+
+<dialog class="search" aria-label="Search" lang="en">
+  <div class="field">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5.25" /><path d="M11 11l3.5 3.5" /></svg>
+    <input type="search" placeholder="Search TK Design Book" aria-label="Search TK Design Book" autocomplete="off" spellcheck="false"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
+  </div>
+  <ul class="results" id="search-results" role="listbox" aria-label="Results" lang="ja"></ul>
+  <p class="status" aria-live="polite"></p>
+  <p class="keys" aria-hidden="true">↑↓ Navigate　　↵ Select　　Esc Close</p>
+</dialog>
+
+<script>
+  type Hit = { url: string; meta: { title?: string; where?: string }; excerpt: string; content: string };
+  type Pagefind = {
+    options: (o: Record<string, unknown>) => Promise<void>;
+    debouncedSearch: (q: string, o?: object, ms?: number) => Promise<{ results: { data: () => Promise<Hit> }[] } | null>;
+  };
+
+  const button = document.querySelector<HTMLButtonElement>('.search-button')!;
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.search')!;
+  const input = dialog.querySelector('input')!;
+  const list = dialog.querySelector<HTMLUListElement>('.results')!;
+  const status = dialog.querySelector<HTMLParagraphElement>('.status')!;
+  const LIMIT = 8; // 一度に出す結果の数
+
+  let pagefind: Pagefind | null = null;
+  let active = -1;
+
+  // 索引は最初に開いたときに読む（ページを開くたびには読まない）
+  async function load(): Promise<Pagefind | null> {
+    if (pagefind) return pagefind;
+    try {
+      pagefind = (await import(/* @vite-ignore */ button.dataset.pagefind!)) as Pagefind;
+      // pageLength 0：長いページを下げない。ルールブックは主な章（Color、Spacing など）ほど長いので、短い部品のページが上に来すぎないようにする
+      await pagefind.options({ baseUrl: button.dataset.base, excerptLength: 24, ranking: { pageLength: 0 } });
+    } catch {
+      status.textContent = 'Search is available after the site is built.';
+    }
+    return pagefind;
+  }
+
+  function open() {
+    if (dialog.open) return;
+    dialog.showModal();
+    input.select();
+    load();
+  }
+  function close() { dialog.close(); }
+
+  function select(i: number) {
+    const items = list.querySelectorAll<HTMLAnchorElement>('a');
+    if (items.length === 0) return;
+    active = (i + items.length) % items.length;
+    items.forEach((a, n) => a.setAttribute('aria-selected', String(n === active)));
+    items[active].scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', items[active].id);
+  }
+
+  async function run() {
+    const q = input.value.trim();
+    const pf = await load();
+    if (!pf) return;
+    if (!q) { list.replaceChildren(); status.textContent = ''; input.setAttribute('aria-expanded', 'false'); return; }
+    const res = await pf.debouncedSearch(q, {}, 150);
+    if (res === null || input.value.trim() !== q) return; // 新しい入力で取り消された
+    // 日本語の索引では、Pagefind は知らない語を短く切って部分一致で返す（zzqx で「z」を含むページが出る）。
+    // 打った語がすべて本文にそのまま入っているページだけを残す。上から順に、LIMIT 件たまるまで見る
+    const terms = q.toLowerCase().split(/\s+/);
+    const hits: Hit[] = [];
+    for (let i = 0; i < res.results.length && i < 40 && hits.length < LIMIT; i += LIMIT) {
+      const chunk = await Promise.all(res.results.slice(i, i + LIMIT).map((r) => r.data()));
+      hits.push(...chunk.filter((h) => terms.every((t) => `${h.meta.title ?? ''} ${h.content}`.toLowerCase().includes(t))));
+    }
+    hits.splice(LIMIT);
+    if (input.value.trim() !== q) return;
+    list.replaceChildren(...hits.map((h, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = h.url;
+      a.id = `search-result-${i}`;
+      a.setAttribute('role', 'option');
+      // 1行目：題名と、どの章のページか（パンくず）。同じ名前の語が別の章にあっても見分けられる
+      const head = document.createElement('span');
+      head.className = 'head';
+      const title = document.createElement('b');
+      title.textContent = h.meta.title ?? h.url;
+      head.append(title);
+      if (h.meta.where) {
+        const where = document.createElement('small');
+        where.textContent = h.meta.where.replace(/\s*\/\s*/g, ' / ');
+        head.append(where);
+      }
+      const ex = document.createElement('span');
+      ex.className = 'excerpt';
+      ex.innerHTML = h.excerpt; // Pagefind が本文から作る抜粋。一致した語だけ <mark> で囲む
+      a.append(head, ex);
+      li.append(a);
+      return li;
+    }));
+    active = -1;
+    input.removeAttribute('aria-activedescendant');
+    input.setAttribute('aria-expanded', String(hits.length > 0));
+    status.textContent = hits.length > 0 ? '' : `No results for “${q}”`;
+    if (hits.length > 0) select(0);
+  }
+
+  button.addEventListener('click', open);
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); select(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(active - 1); }
+    else if (e.key === 'Enter') {
+      const a = list.querySelectorAll<HTMLAnchorElement>('a')[active];
+      if (a) { e.preventDefault(); location.href = a.href; }
+    }
+  });
+  // 幕（窓の外）を押したら閉じる
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+  // ⌘K / Ctrl+K で開く（Atlassian・Quartz と同じ）
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); dialog.open ? close() : open(); }
+  });
+</script>
+
+<style>
+  /* ヘッダーのボタン：Atlassian のヘッダーの「Search」と同じ控えめなボタン（TK Wiki と同じ値）。
+     枠と地なし、虫めがね 16 と文字、高さ 32、左右 12、間 6、文字 14/20・太さ 500・控えめな文字の色。重ねると地が付く */
+  .search-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-6);
+    font: 500 var(--size-14) / 20px var(--family-sans);
+    color: var(--color-text-subtle);
+  }
+  .search-button svg { flex: none; color: var(--color-icon); }
+  .search-button:hover { background: var(--color-background-neutral-subtle-hovered); }
+  .search-button:active { background: var(--color-background-neutral-subtle-pressed); }
+
+  /* 窓 */
+  .search {
+    box-sizing: border-box;
+    width: min(600px, calc(100vw - 2 * var(--space-4)));
+    max-width: none;
+    max-height: calc(100vh - 119px);
+    margin: 60px auto 0;
+    padding: 0;
+    border: 0;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--elevation-surface-overlay);
+    border-radius: var(--radius-12);
+    box-shadow: var(--elevation-shadow-overlay);
+    color: var(--color-text);
+  }
+  .search[open] { display: flex; }
+  .search::backdrop { background: var(--color-blanket); }
+
+  /* 入力欄：枠なし、左に虫めがね、文字 16/24 */
+  .field { position: relative; flex: none; margin: var(--space-6) var(--space-6) var(--space-2); }
+  .field svg { position: absolute; left: 0; top: 12px; color: var(--color-icon-subtle); pointer-events: none; }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 8px 6px 8px 24px;
+    font: 400 var(--size-16) / 24px var(--family-sans);
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    outline: none;
+  }
+  input::placeholder { color: var(--color-text-subtlest); opacity: 1; }
+  input::-webkit-search-cancel-button { display: none; }
+
+  /* 結果：題名（14/20・600）と抜粋（14/20・控えめな色・3行まで）。重ねた行と選んだ行に地 */
+  .results { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0; padding: 0 0 var(--space-2); list-style: none; }
+  .results:empty { display: none; }
+  .results :global(a) {
+    display: block;
+    padding: var(--space-3) var(--space-6);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .results :global(a:hover),
+  .results :global(a[aria-selected='true']) { background: var(--color-background-neutral-subtle-hovered); }
+  /* 題名の右に章の名前（12・いちばん控えめな色）。文字の流れとして並べるので、狭い画面では自然に折り返す */
+  .results :global(.head) { display: block; font: 600 var(--size-14) / 20px var(--family-sans); }
+  .results :global(small) { margin-left: var(--space-2); font: 400 var(--size-12) / 20px var(--family-sans); color: var(--color-text-subtlest); }
+  .results :global(.excerpt) {
+    display: -webkit-box;
+    margin-top: var(--space-1);
+    font: var(--font-ui);
+    line-height: 20px;
+    color: var(--color-text-subtle);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  /* 一致した語：地を付けず、太字（Atlassian の検索と同じ） */
+  .results :global(mark) { background: none; color: inherit; font-weight: 700; }
+
+  .status { margin: 0; padding: 0 var(--space-6); font: var(--font-ui); color: var(--color-text-subtle); }
+  .status:not(:empty) { padding-block: var(--space-3) var(--space-4); }
+
+  /* 下のキー操作の案内 */
+  .keys {
+    flex: none;
+    margin: 0;
+    padding: var(--space-3) var(--space-6);
+    border-top: 1px solid var(--color-border);
+    font: var(--font-caption);
+    color: var(--color-text-subtle);
+  }
+
+  /* 900px 以下：ボタンは虫めがねだけ（32×32）。名前は見えない文字で残す */
+  @media (max-width: 900px) {
+    .search-button { width: 32px; padding: 0; justify-content: center; }
+    .search-button .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+  }
+  /* 狭い画面（480px 未満）：まわりに幕を 16px 残す。指で使う画面ではキー操作の案内を出さない */
+  @media (max-width: 479px) {
+    .search { margin-top: var(--space-4); max-height: calc(100vh - 2 * var(--space-4)); }
+  }
+  @media (pointer: coarse) {
+    .keys { display: none; }
+  }
+</style>

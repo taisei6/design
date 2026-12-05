@@ -4,6 +4,7 @@ title: Spacing
 nav: Overview
 lead: 余白の尺度と、どこにどの余白を使うか。
 order: 4
+quick: 4
 updated: 2026-12-03
 ---
 

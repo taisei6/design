@@ -3,7 +3,8 @@ title: How to use
 nav: How to use
 lead: ルールブックの読み方と、AI がどう使うか。媒体ごとに変わる値の一覧。
 order: 3
-updated: 2026-12-02
+quick: 1
+updated: 2026-12-05
 ---
 
 ## よい使い方
@@ -19,6 +20,14 @@ AI（Claude Code、Codex）は、文書・図・スライド・Web ページを�
 | 図・グラフ | [Figures](/design/tk/figures/)、[Color](/design/foundations/color/) |
 | スライド | [Grid](/design/foundations/grid/)、[Typography](/design/foundations/typography/)、[Spacing](/design/foundations/spacing/) の「スライド」の節 |
 | Web ページ・アプリの画面 | 土台の全章と、使う部品のページ |
+
+### よく使うページは Quick Access に置く
+
+左ナビの一番上の Quick Access に、ふだんよく開く9ページへの近道を置く。How to use、[Color](/design/foundations/color/)、[Typography](/design/foundations/typography/)、[Spacing](/design/foundations/spacing/)、[Grid](/design/foundations/grid/)、[Content](/design/foundations/content/)、[Slides](/design/tk/patterns/slides/)、[Figures](/design/tk/figures/)、[Gallery](/design/tk/gallery/)。ページは元の章にも残る。約200ページのうち、いまの媒体（Wiki、スライド、図、文書）で使うのはこの一部なので、探す手間を減らすため。AI も迷ったら、まずこの9ページから読む。——Convention
+
+載せるページは、各ページの frontmatter の `quick`（Quick Access での順番）で決める。入れ替えるときは、その1行を足すか消す。——Convention
+
+それ以外のページは、右上の Search（⌘K / Ctrl+K）で探す。本文の語で探せて、結果には題名とどの章のページかが出る。索引はビルドのときに Pagefind が作る（`npm run build`）。——Convention
 
 ### 値はトークンの名前で使う
 
@@ -50,3 +59,5 @@ PDF・印刷の列は、まだ確かめていない値。——Draft
 | 日付 | 内容 |
 |---|---|
 | 2026-12-02 | 初版。共通デザインガイドライン（`~/Projects/_ai-principles/design-guidelines.md`）の「0. 媒体ごとの値」を移し、AI の読み方を書いた |
+| 2026-12-05 | 左ナビの一番上に Quick Access を置き、よく使う9ページを載せた（ユーザーが選んだ） |
+| 2026-12-05 | 右上にサイト内検索（Search、⌘K）を置いた。TK Wiki の検索と同じ形 |

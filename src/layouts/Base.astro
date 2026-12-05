@@ -2,6 +2,7 @@
 // 枠とヘッダー（TK Wiki と同じ形）。すべてのページがこれを使う。
 import '../styles/base.css';
 import { SITE_TITLE, SITE_DESCRIPTION, url } from '../site';
+import Search from '../components/Search.astro';
 
 interface Props { title?: string; description?: string; hasNav?: boolean }
 const { title, description = SITE_DESCRIPTION, hasNav = false } = Astro.props;
@@ -26,6 +27,8 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
       <header class="header">
         <a class="logo" lang="en" href={url()}><span class="mark" aria-hidden="true"></span>{SITE_TITLE}</a>
         <div class="bar">
+          <!-- サイト内検索（TK Wiki と同じ右上の「Search」。900px 以下では左ナビのボタンの左に並ぶ） -->
+          <Search />
           {hasNav && (
             <!-- アイコンボタン：名前は見えない文字でボタンの中に置き、同じ名前をツールチップで見せる（Icon button・Tooltip のページ） -->
             <button class="menu" type="button" aria-controls="sidenav" aria-expanded="false" lang="en">
@@ -111,7 +114,7 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     white-space: nowrap;
   }
   .mark { width: 20px; height: 20px; border: 1.5px solid var(--color-text); border-radius: 5px; }
-  .bar { display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--space-6); }
+  .bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-1); padding: 0 var(--space-6); }
   /* 左ナビを開くボタン（32×32、地なし。900px 以下で出す） */
   .menu {
     display: none;

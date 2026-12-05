@@ -3,6 +3,7 @@ title: Gallery
 nav: Gallery
 lead: 好きなデザインを観点ごとに集め、測った値と学んだことを残す。
 order: 41
+quick: 9
 updated: 2026-12-05
 group: Gallery
 ---

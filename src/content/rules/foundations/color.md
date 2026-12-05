@@ -4,6 +4,7 @@ title: Color
 nav: Overview
 lead: 役割ごとの色。形が決まった後に決める。値は Atlassian Design System を使い、ブランドの色だけ Teal にした。
 order: 6
+quick: 2
 updated: 2026-12-03
 ---
 

@@ -4,6 +4,7 @@ title: Typography
 nav: Overview
 lead: 書体、文字の段、大きさの単位。文字は決まった段だけで組む。
 order: 7
+quick: 3
 updated: 2026-12-03
 ---
 

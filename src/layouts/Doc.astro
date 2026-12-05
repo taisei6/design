@@ -22,7 +22,8 @@ const { title, lead, crumbs, updated, headings = [], prev, next } = Astro.props;
 <Base title={title} description={lead} hasNav>
   <div class="body">
     <SideNav />
-    <main>
+    <!-- サイト内検索（Pagefind）はこの中だけを索引にする。左ナビ・目次・前後のリンクは入れない -->
+    <main data-pagefind-body>
       <Band title={title} lead={lead} crumbs={crumbs} updated={updated} />
       <div class="content">
         <article class="prose"><slot /><Pager prev={prev} next={next} /></article>

@@ -5,6 +5,7 @@ title: Content
 nav: Overview
 lead: 原稿の書き方と、情報の階層。言葉の細かい決まりは、下の5つのページで決める。
 order: 3.0
+quick: 6
 updated: 2026-12-03
 ---
 

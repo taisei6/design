@@ -3,6 +3,7 @@ title: Figures
 nav: Figures
 lead: 学びを助ける図と、グラフの作り方。
 order: 31
+quick: 8
 updated: 2026-12-02
 group: Additions
 ---

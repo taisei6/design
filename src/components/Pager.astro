@@ -5,7 +5,7 @@ interface Props { prev?: Link; next?: Link }
 const { prev, next } = Astro.props;
 ---
 {(prev || next) && (
-  <nav class="pager" aria-label="Previous and next pages">
+  <nav class="pager" aria-label="Previous and next pages" data-pagefind-ignore>
     {prev ? <a href={prev.href}><small>Previous</small><b>{prev.title}</b></a> : <span />}
     {next ? <a href={next.href} class="next"><small>Next</small><b>{next.title}</b></a> : <span />}
   </nav>

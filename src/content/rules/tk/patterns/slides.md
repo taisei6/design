@@ -3,6 +3,7 @@ title: Slides
 nav: Slides
 lead: 変えない数字（基礎）、判断の仕方（原則）、目指す水準（見本）の3層で、1枚ずつ組む。
 order: 25
+quick: 7
 updated: 2026-12-03
 group: Patterns
 ---
