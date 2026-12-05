@@ -3,9 +3,13 @@ title: Gallery
 nav: Gallery
 lead: 好きなデザインを観点ごとに集め、測った値と学んだことを残す。
 order: 41
-updated: 2026-12-02
+updated: 2026-12-05
 group: Gallery
 ---
+
+## 評価した一覧
+
+2026-12-02 に見たデザインシステムとサイト44件の評価は、[Design System Ratings](https://claude.ai/artifact/143XXMFZZx8Xftg7vtFecB) にある。星（5段階）と一言メモを、ページの中で直せる。手本にしている3つ（Vercel Geist、Atlassian、Apple HIG）は ★5。claude.ai の非公開のページなので、開けるのは持ち主と、共有した人だけ。
 
 ## 分類
 
@@ -25,3 +29,10 @@ group: Gallery
 - 「なぜ好きか」と観点は自分で書く。測った値は AI が足す。
 
 項目はこれから書く。
+
+## 変更履歴
+
+| 日付 | 内容 |
+|---|---|
+| 2026-12-02 | 初版。分類と決まりを置いた |
+| 2026-12-05 | 44件の評価の一覧（Design System Ratings）へのリンクを足した |
